@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2018 Erik Duisters <e.duisters1@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -7,14 +8,24 @@ package org.kde.kdeconnect.ui
 
 import android.content.Context
 import android.os.Bundle
-import androidx.preference.PreferenceFragmentCompat
+import app.plait.connect.ui.PlaitPreferences
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory
+import org.kde.kdeconnect.plugins.remotekeyboardime.RemoteKeyboardIMEPlugin
 import org.kde.kdeconnect_tp.R
 
-open class PluginSettingsFragment : PreferenceFragmentCompat() {
+open class PluginSettingsFragment : PlaitPreferences() {
+    override val heading get() = when (plugin) {
+        is RemoteKeyboardIMEPlugin -> "Keyboard receiver"
+        else -> plugin.displayName
+    }
+    override val scopeLabel get() = when (plugin.settingsScope) {
+        Plugin.SettingsScope.PER_DEVICE -> device.name
+        else -> "All devices"
+    }
+
     private lateinit var pluginKey: String
     private lateinit var layouts: IntArray
 

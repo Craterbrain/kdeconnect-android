@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect · Android UI migration
 
-Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10, M3.01–M3.16 and M4.01–M4.25 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M5–M7 remain pending except for the M6 rows delivered with M4.
+Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10, M3.01–M3.16, M4.01–M4.25 and M5.01–M5.52 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M6–M7 remain pending except for the M6 rows delivered with M4.
 
 ## Surface register
 
@@ -91,8 +91,8 @@ M5.09 | TrustedNetworksActivity, trusted_network_list | Discovery settings, allo
 M5.10 | TrustedNetworksActivity location dialog | SSID unavailable without location permission | ACCESS_FINE_LOCATION result and retry
 M5.11 | TrustedNetworksActivity delete dialog | Select network and confirm removal | Update trustedNetworks
 M5.12 | PluginSettingsActivity, activity_plugin_settings, PluginSettingsListFragment, PluginPreference, preference_with_button, preference_widget_material_switch | Device plugins, sorted switches and separate settings affordance | PluginFactory.sortPluginList(supportedPlugins), isPluginEnabled, setPluginEnabled, getPluginIncludingWithoutPermissions
-M5.13 | PluginSettingsListFragment stats dialog | Plugin list overflow, selectable stats | DeviceStats.getStatsForDevice
-M5.14 | PluginSettingsFragment | Plugin detail from list, IME or tool, description and options | Plugin.getSettingsFragment, hasSettings, sharedPreferencesName and existing preference defaults
+M5.13 | PluginSettingsListFragment stats dialog | Plugin list info action, selectable stats | DeviceStats.getStatsForDevice
+M5.14 | PluginSettingsFragment | Plugin detail from list, IME or tool, scope and options with descriptions on the list | Plugin.getSettingsFragment, hasSettings, sharedPreferencesName and existing preference defaults
 M5.15 | ClipboardPlugin, clipboardplugin_preferences | Clipboard settings, skip sensitive content | Per-device plugin.preferences
 M5.16 | DigitizerPlugin, digitizer_preferences | Draw button visibility and side choice | App-wide preferences read by DigitizerActivity
 M5.17 | FindMyPhoneSettingsFragment, findmyphoneplugin_preferences | Ringtone summary, picker and flashlight switch | RingtoneManager picker URI, CAMERA permission and app-wide preferences
@@ -101,7 +101,7 @@ M5.19 | MousePadPlugin, mousepadplugin_preferences_tv | TV back, home, close and
 M5.20 | MprisPlugin, mprisplugin_preferences | Seek interval choice, notification, continue watching and volume keys | App-wide preferences used by player and media session
 M5.21 | NotificationsSettingsFragment, notificationsplugin_preferences | Screen-off only switch | NotificationsPlugin preferences
 M5.22 | NotificationsSettingsFragment, fragment_notification_filter | Search installed/profile apps, toggle all or individual | PackageManager, LauncherApps, AppDatabase.allEnabled and setEnabled
-M5.23 | NotificationsSettingsFragment, popup_notificationsfilter | Long press app, extra options | Select package for privacy, collapse redundant one-item menu into direct sheet
+M5.23 | NotificationsSettingsFragment, popup_notificationsfilter | Tap the app row for privacy options | Select package for privacy, collapse redundant one-item menu into direct sheet
 M5.24 | NotificationsSettingsFragment, privacy_options | Block contents and images dialog | AppDatabase.getPrivacy/setPrivacy per package
 M5.25 | PresenterPlugin, presenterplugin_preferences | Hardware volume keys and pointer sensitivity | App-wide preferences and presenter listener
 M5.26 | RemoteKeyboardIMEPlugin, remotekeyboardplugin_preferences | Editing-only input | App-wide remote keyboard preference
@@ -182,11 +182,11 @@ M4.22 | ComposeSendActivity | Peer unavailable on send | Device reachability
 M4.23 | MprisNowPlayingFragment | Cannot open URL | Missing handler or launch failure
 M4.24 | SinkItemHolder | Long press or Info opens the full sink name sheet | Sink.name
 M4.25 | RunCommandActivity | Command link copied | Clipboard write
-M5.37 | SettingsFragment | Invalid name snackbar | Blank name rejected
+M5.37 | SettingsFragment | Inline name validation | Blank name rejected
 M5.38 | SettingsFragment | No file browser for logs | Document launcher failure
 M5.39 | CustomDevicesScreen | Deleted host snackbar with undo | CustomDevicesViewModel restore and persist
-M5.40 | FindMyPhoneSettingsFragment | Camera explanation | Flashlight permission request
-M5.41 | FindMyPhoneSettingsFragment | Open app settings for camera | Permission denial path
+M5.40 | FindMyPhoneSettingsFragment | Camera explanation sheet | Flashlight permission request
+M5.41 | FindMyPhoneSettingsFragment | App settings sheet for camera | Permission denial path
 M5.42 | AboutScreen | Version copied | Clipboard write
 M6.32 | PingPlugin | Incoming ping text | POST_NOTIFICATIONS unavailable
 M6.33 | **Delivered in M4** · ClipboardFloatingActivity | Clipboard sent | KEY_SHOW_TOAST on focus

@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2018 Erik Duisters <e.duisters1@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -14,15 +15,16 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
-import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.*
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.preference.Preference
 import androidx.preference.SwitchPreference
+import app.plait.connect.ui.CameraFeedback
 import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
 
@@ -41,14 +43,25 @@ class FindMyPhoneSettingsFragment : PluginSettingsFragment() {
             return@registerForActivityResult
         }
         if (!shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
-            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                data = Uri.fromParts("package", requireContext().packageName, null)
-            }
-            Toast.makeText(requireContext(), R.string.findmyphone_open_settings_for_camera, Toast.LENGTH_LONG).show()
-            startActivity(intent)
+            showSettings = true
             return@registerForActivityResult
         }
-        Toast.makeText(requireContext(), R.string.findmyphone_camera_explanation, Toast.LENGTH_SHORT).show()
+        explainCamera = true
+    }
+
+    private var showSettings by mutableStateOf(false)
+    private var explainCamera by mutableStateOf(false)
+
+    @Composable
+    override fun Extras() {
+        if (showSettings || explainCamera) CameraFeedback(showSettings, {
+            showSettings = false
+            explainCamera = false
+        }) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = Uri.fromParts("package", requireContext().packageName, null)
+            })
+        }
     }
 
     private val selectRingtoneLauncher = registerForActivityResult(

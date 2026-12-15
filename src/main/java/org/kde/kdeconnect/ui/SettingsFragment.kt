@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -10,35 +11,23 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.res.Configuration
-import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.text.InputFilter
-import android.text.InputFilter.LengthFilter
-import android.text.Spanned
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
+import androidx.compose.runtime.*
 import androidx.core.content.ContextCompat
 import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreference
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
+import app.plait.connect.ui.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.kde.kdeconnect.BackgroundService
-import org.kde.kdeconnect.extensions.setupBottomPadding
 import org.kde.kdeconnect.helpers.CreateFileParams
 import org.kde.kdeconnect.helpers.CreateFileResultContract
 import org.kde.kdeconnect.helpers.DeviceHelper
@@ -48,56 +37,49 @@ import org.kde.kdeconnect.ui.ThemeUtil.applyTheme
 import org.kde.kdeconnect_tp.BuildConfig
 import org.kde.kdeconnect_tp.R
 
-class SettingsFragment : PreferenceFragmentCompat() {
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        if (activity != null) {
-            (activity as? MainActivity)?.supportActionBar?.setTitle(R.string.settings)
-            (activity as? MainActivity)?.supportActionBar?.subtitle = null
+class SettingsFragment : PlaitPreferences() {
+    private var missingPicker by mutableStateOf(false)
+    private var requestBluetooth by mutableStateOf(false)
+    private val permissions = arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
+
+    @Composable
+    override fun Extras() {
+        if (missingPicker) MissingPicker { missingPicker = false }
+        if (requestBluetooth) PermissionSheet(R.string.enable_bluetooth, R.string.bluetooth_permission_needed_desc,
+            { requestBluetooth = false }, {
+                requestBluetooth = false
+                bluetoothPermissionsLauncher.launch(permissions)
+            })
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            permissions.any { ContextCompat.checkSelfPermission(requireContext(), it) != PackageManager.PERMISSION_GRANTED }) {
+            findPreference<SwitchPreference>(KEY_BLUETOOTH_ENABLED)?.isChecked = false
         }
-        return super.onCreateView(inflater, container, savedInstanceState)
     }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         val context = preferenceManager.context
         val screen = preferenceManager.createPreferenceScreen(context)
 
-        listOf(
-            deviceNamePref(context),
-            themePref(context),
-            persistentNotificationPref(context),
-            trustedNetworkPref(context),
-            devicesByIpPref(context),
-            bluetoothSupportPref(context),
-            exportLogsPref(context),
-            moreSettingsPref(context),
-        ).forEach(screen::addPreference)
+        fun section(label: String, vararg items: Preference) {
+            val category = PreferenceCategory(context).apply { title = label }
+            screen.addPreference(category)
+            items.forEach(category::addPreference)
+        }
+        section("This phone", deviceNamePref(context), themePref(context))
+        section("Connectivity", trustedNetworkPref(context), devicesByIpPref(context), bluetoothSupportPref(context))
+        section("Notifications and logs", persistentNotificationPref(context), exportLogsPref(context))
+        screen.addPreference(moreSettingsPref(context))
 
         preferenceScreen = screen
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        listView.setupBottomPadding()
-    }
-
-    override fun onDestroyView() {
-        bluetoothPermissionsDialog?.dismiss()
-        bluetoothPermissionsDialog = null
-        super.onDestroyView()
     }
 
     private fun deviceNamePref(context: Context) = EditTextPreference(context).apply {
         key = DeviceHelper.KEY_DEVICE_NAME_PREFERENCE
         isSelectable = true
-        setOnBindEditTextListener { editText: EditText ->
-            editText.setSingleLine()
-            editText.filters = arrayOf(
-                InputFilter { source: CharSequence, start: Int, end: Int, _: Spanned?, _: Int, _: Int ->
-                    DeviceHelper.filterDeviceNameInput(source, start, end)
-                },
-                LengthFilter(DeviceHelper.MAX_DEVICE_NAME_LENGTH),
-            )
-        }
         val deviceName = getDeviceName(context)
         setTitle(R.string.settings_rename)
         summary = deviceName
@@ -108,15 +90,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
         onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _: Preference?, new: Any? ->
             val name = new as String?
             if (name.isNullOrBlank()) {
-                if (view != null) {
-                    val snackbar = Snackbar.make(requireView(), R.string.invalid_device_name, Snackbar.LENGTH_LONG)
-                    val currentTheme = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-                    if (currentTheme != Configuration.UI_MODE_NIGHT_YES) {
-                        // white color is set to the background of snackbar if dark mode is off
-                        snackbar.view.setBackgroundColor(Color.WHITE)
-                    }
-                    snackbar.show()
-                }
                 false
             }
             else {
@@ -164,7 +137,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 val isChecked = new as Boolean
                 NotificationHelper.setPersistentNotificationEnabled(context, isChecked)
                 BackgroundService.instance?.changePersistentNotificationVisibility(isChecked)
-                NotificationHelper.setPersistentNotificationEnabled(context, isChecked)
                 true
             }
         }
@@ -208,8 +180,6 @@ class SettingsFragment : PreferenceFragmentCompat() {
         ))
     }
 
-    private var bluetoothPermissionsDialog: AlertDialog? = null
-
     private val bluetoothPermissionsLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             results[Manifest.permission.BLUETOOTH_CONNECT] == true &&
@@ -225,15 +195,9 @@ class SettingsFragment : PreferenceFragmentCompat() {
         setTitle(R.string.enable_bluetooth)
         onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _: Preference?, newValue: Any ->
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && newValue as Boolean) {
-                val permissions = arrayOf(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN)
                 val permissionsGranted = permissions.all { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
                 if (!permissionsGranted) {
-                    bluetoothPermissionsDialog = MaterialAlertDialogBuilder(requireContext())
-                        .setTitle(R.string.location_permission_needed_title)
-                        .setMessage(R.string.bluetooth_permission_needed_desc)
-                        .setPositiveButton(R.string.ok) { _, _ -> bluetoothPermissionsLauncher.launch(permissions) }
-                        .setNegativeButton(R.string.cancel, null)
-                        .show()
+                    requestBluetooth = true
                     return@OnPreferenceChangeListener false
                 }
             }
@@ -251,7 +215,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
             try {
                 exportLogs.launch(CreateFileParams("text/plain", "connect-log.txt"))
             } catch (_: ActivityNotFoundException) {
-                Toast.makeText(context, R.string.no_file_browser, Toast.LENGTH_SHORT).show()
+                missingPicker = true
             }
             true
         }

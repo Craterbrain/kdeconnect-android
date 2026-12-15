@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -8,18 +9,14 @@ package org.kde.kdeconnect.ui
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.MenuItem
+import android.widget.FrameLayout
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
 import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.ui.PluginPreference.PluginPreferenceCallback
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivityPluginSettingsBinding
 
-class PluginSettingsActivity : BaseActivity<ActivityPluginSettingsBinding>(), PluginPreferenceCallback {
-
-    override val binding by lazy { ActivityPluginSettingsBinding.inflate(layoutInflater) }
-
+class PluginSettingsActivity : AppCompatActivity() {
     private lateinit var settingsDeviceId: String
 
     public override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,9 +27,8 @@ class PluginSettingsActivity : BaseActivity<ActivityPluginSettingsBinding>(), Pl
         val deviceReachable = KdeConnect.getInstance().getDevice(settingsDeviceId)?.isReachable == true
         super.onCreate(if (deviceReachable) savedInstanceState else null)
 
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
+        enableEdgeToEdge()
+        setContentView(FrameLayout(this).apply { id = R.id.fragmentPlaceHolder })
 
         var fragment = supportFragmentManager.findFragmentById(R.id.fragmentPlaceHolder)
         if (fragment == null) {
@@ -53,20 +49,7 @@ class PluginSettingsActivity : BaseActivity<ActivityPluginSettingsBinding>(), Pl
         }
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) {
-            val fm = supportFragmentManager
-
-            if (fm.backStackEntryCount > 0) {
-                fm.popBackStack()
-                return true
-            }
-        }
-
-        return super.onOptionsItemSelected(item)
-    }
-
-    override fun onStartPluginSettingsFragment(plugin: Plugin) {
+    fun onStartPluginSettingsFragment(plugin: Plugin) {
         title = getString(R.string.plugin_settings_with_name, plugin.displayName)
 
         val fragment = plugin.getSettingsFragment(this)
@@ -84,14 +67,6 @@ class PluginSettingsActivity : BaseActivity<ActivityPluginSettingsBinding>(), Pl
             .commit()
     }
 
-    override fun onSupportNavigateUp(): Boolean {
-        onBackPressedDispatcher.onBackPressed()
-        return true
-    }
-
-    override fun onFinish() {
-        finish()
-    }
 
     companion object {
         const val EXTRA_DEVICE_ID: String = "deviceId"

@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect fork merge ledger
 
-Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M4. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
+Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M5. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
 
 ## M2 upstream changes
 
@@ -155,6 +155,42 @@ Path | Reason
 - Used desktop command setup to run a harmless echo/sleep command from the list and again via its URL. Confirmed both completions in the desktop log. Verified the missing-device error. The desktop did not advertise command output, the launcher did not offer pinning and the emulator lacked speech recognition. The eight `fixture-` PNGs show running output, the pin menu, hidden mouse buttons and the microphone rationale using temporary inputs. No real pin, voice transcription or remote stop was verified. The transparent clipboard focus window has no screen to capture. No personal clipboard content was sent manually.
 - Rang the emulator from the desktop in the foreground and with the screen asleep. Found it dismissed the alarm and Android recorded stopped playback. Dropped the relayed connection with the player sheet open and while holding the presenter pointer. The sheet closed, controls were covered, and playback worked again on reconnect. Checked sensor and presenter session cleanup after leaving.
 - Removed the instrumentation APK, temporary peer, relay, audio sink and isolated test session. Restored the AVD keyboard setting, reconnected the original desktop and removed UDP forwarding. No fixture hooks or test credentials ship.
+
+## M5 upstream changes
+
+Paths below are relative to `src/main/java/org/kde/kdeconnect/` except the root build script.
+
+| File | Reason |
+| --- | --- |
+| `build.gradle.kts` | Track COPYING and the existing GPLv3 and KDE licence files as inputs to the offline licence report, followed by the generated dependency notices. |
+| `ui/MainActivity.kt` | Retire the activity toolbar and retain the existing Back dispatcher for all destinations. |
+| `ui/SettingsFragment.kt` | Group the existing preference objects, keep name, theme, notification and log callbacks and route permission and picker feedback to Plait. |
+| `ui/CustomDevicesActivity.kt` | Host the Plait list and editor with the upstream saved-state view model. Keep the LAN address parser and storage format. |
+| `ui/TrustedNetworksActivity.kt` | Host the network controls backed by TrustedNetworkHelper. |
+| `ui/PluginSettingsActivity.kt` | Replace the toolbar layout with an edge-to-edge fragment host. Keep direct intents and fragment back stack. |
+| `ui/PluginSettingsListFragment.kt` | Route the device to Plait plugin toggles, detail actions and selectable stats. |
+| `ui/PluginSettingsFragment.kt` | Use the common renderer and label the scope while preserving XML inflation and plugin.sharedPreferencesName. |
+| `plugins/findmyphone/FindMyPhoneSettingsFragment.kt` | Show Plait camera denial and app settings sheets. Keep the ringtone result and camera checks. |
+| `plugins/notifications/NotificationsSettingsFragment.kt` | Supply installed and work-profile apps to searchable Plait rows and AppDatabase privacy controls. |
+| `plugins/sftp/SftpSettingsFragment.kt` | Bind Plait tree editing and selection to the existing peer JSON and plugin reload. Retain getStorageInfoList for the service. |
+| `ui/about/AboutFragment.kt` | Present Connect, KDE credits and upstream links. Remove the easter egg entry. |
+| `ui/about/AboutKDEActivity.kt` | Render the existing KDE community and support text with links. |
+| `ui/about/LicensesActivity.kt` | Show selectable offline licence text with top and end navigation. |
+
+### M5 fork files and merge checks
+
+- `app/plait/connect/ui/Preferences.kt` renders the AndroidX preference objects in a ComposeView. The framework initializes a detached list for preference dependency and adapter callbacks. Only Plait controls join the window. Check change listeners, XML types and scopes again when merging. The descriptions are on the plugin list. The detail heading identifies the plugin and the scope label identifies the peer or all devices.
+- `NetworkSettings.kt`, `PluginOptions.kt` and `About.kt` implement discovery settings, specialist controls and credits. Compare the URI checks against Plugin.sharedPreferencesName and the share destination key on upgrades. Keep grants used by another peer or by Share.
+- `src/test/java/app/plait/connect/ui/PreferenceXmlTest.kt` flags new XML control types. All 14 preference XMLs and the Share and ringtone picker contracts remain in place. No new dependencies or glyphs. The six explicit PlaitIcon names were checked against the design catalogue.
+- Remove unused layouts, preference view holders, old Compose routes and easter egg activity in M7. No temporary capture hooks belong in production.
+
+### M5 verification
+
+- `assembleDebug` and `testDebugUnitTest` passed with 152 tests. Light and dark captures from plait36 are in [shots/m5](shots/m5/). The TV rows combine the two upstream XMLs in a temporary fixture. The SFTP folder screens use the actual SAF fragment opened directly on API 36. The no-picker sheets simulate ActivityNotFoundException. Temporary routes and test overrides were removed before the final build.
+- The paired desktop saw the renamed emulator after a cold start. The dark preference overrode a light system. Confirmed the manually added host after undo and restart, SSID restriction after restart, and denied Bluetooth, camera and location requests. Verified Android notification settings and exported a log through the system picker.
+- Checked per-peer clipboard protection separately from the global presenter switch and sensitivity, the plugin-wide screen-off flag and per-package privacy. Cold launches reloaded the changed controls. The desktop sent a test file to the chosen share folder after restart. Verified the file content.
+- On Android 16, all-files access removed the Filesystem access warning. Revocation and cold reconnection brought it back. The SAF test saved and reloaded a peer folder, then deleted it. Android dropped its persisted URI grant while retaining the distinct Share grant. No pre-30 OS or managed profile was available for a native run.
+- Restored the original identity, theme, discovery, plugin settings, permissions and share defaults. Removed temporary grants and test files. The emulator remains paired.
 
 ## Merging the next upstream tag
 

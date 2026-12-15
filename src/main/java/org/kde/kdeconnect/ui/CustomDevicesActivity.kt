@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2026 Tanish Ranjan <tanishranjan4@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -8,12 +9,12 @@ package org.kde.kdeconnect.ui
 
 import android.content.Context
 import android.os.Bundle
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import app.plait.connect.ui.*
 import org.kde.kdeconnect.DeviceHost
-import org.kde.kdeconnect.ui.compose.KdeTheme
-import org.kde.kdeconnect.ui.compose.screen.customdevices.CustomDevicesRoute
+import org.kde.kdeconnect.ui.compose.screen.customdevices.CustomDevicesViewModel
+import org.kde.kdeconnect_tp.R
 
 class CustomDevicesActivity : AppCompatActivity() {
 
@@ -21,15 +22,8 @@ class CustomDevicesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        enableEdgeToEdge()
-
-        setContent {
-            KdeTheme(this) {
-                CustomDevicesRoute(
-                    onNavigateUp = { onBackPressedDispatcher.onBackPressed() }
-                )
-            }
-        }
+        val model by viewModels<CustomDevicesViewModel>()
+        tool(R.string.custom_devices_settings) { CustomDevices(model) }
     }
 
     companion object {

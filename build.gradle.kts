@@ -344,10 +344,13 @@ licenseReport {
 
 tasks.named("generateLicenseReport") {
     val outputFile = file("$licenseResDir/raw/license")
-    val inputFiles = files(
+    val licences = files(
         layout.projectDirectory.file("COPYING"),
-        layout.buildDirectory.file("reports/dependency-license/THIRD-PARTY-NOTICES.txt")
+        layout.projectDirectory.file("LICENSES/GPL-3.0-only.txt"),
+        layout.projectDirectory.file("LICENSES/LicenseRef-KDE-Accepted-GPL.txt"),
     )
+    inputs.files(licences)
+    val inputFiles = licences + files(layout.buildDirectory.file("reports/dependency-license/THIRD-PARTY-NOTICES.txt"))
     outputs.file(outputFile)
     doLast {
         outputFile.apply {

@@ -1,5 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2026 PlaitOS contributors
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -60,14 +61,13 @@ class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, app.
         super.onCreate(savedInstanceState)
         DeviceHelper.initializeDeviceId(this)
         setContentView(binding.root)
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        binding.toolbarLayout.toolbar.setNavigationOnClickListener { onDeviceSelected(null) }
+        binding.toolbarLayout.root.isVisible = false
         onBackPressedDispatcher.addCallback(this, goHome)
         PreferenceManager.getDefaultSharedPreferences(this).registerOnSharedPreferenceChangeListener(this)
         if (savedInstanceState == null) {
             if (!showScreenFromIntent(intent)) onDeviceSelected(null)
         } else {
-            showToolbar(currentFragment)
+            updateBackNavigation(currentFragment)
         }
 
         val missingPermissions = mutableListOf<String>()
@@ -166,17 +166,12 @@ class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, app.
     fun openAbout() = show(AboutFragment.newInstance())
 
     private fun show(fragment: Fragment) {
-        showToolbar(fragment)
+        updateBackNavigation(fragment)
         supportFragmentManager.beginTransaction().replace(R.id.container, fragment).commit()
     }
 
-    // Only the destinations awaiting migration use the legacy toolbar.
-    private fun showToolbar(fragment: Fragment?) {
+    private fun updateBackNavigation(fragment: Fragment?) {
         goHome.isEnabled = fragment != null && fragment !is PairingFragment
-        val legacy = goHome.isEnabled && fragment !is DeviceFragment
-        binding.toolbarLayout.root.isVisible = legacy
-        supportActionBar?.setDisplayHomeAsUpEnabled(legacy)
-        if (legacy) binding.toolbarLayout.toolbar.setNavigationIcon(app.plait.design.PlaitIcon.Back)
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
