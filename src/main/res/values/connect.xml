@@ -4,6 +4,12 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 -->
 <resources>
     <item type="mipmap" name="connect">@drawable/ps_devices</item>
+    <string name="connect_works_with">Works with KDE Connect</string>
+    <string name="connect_copyright">© 2026 PlaitOS contributors. Based on KDE Connect for Android by the KDE community.</string>
+    <string name="connect_not_affiliated">Connect is an independent app. It is not affiliated with or endorsed by KDE or the KDE Connect project.</string>
+    <string name="connect_acknowledgements">Acknowledgements</string>
+    <string name="connect_acknowledgements_summary">Thank you to the creators of KDE Connect</string>
+    <string name="connect_acknowledgements_thanks">Connect is built on KDE Connect for Android. Thank you to everyone who created it and keeps it going: the people below, its translators, and the whole KDE community.</string>
     <string name="connect_nearby">Nearby</string>
     <string name="connect_empty">No devices nearby</string>
     <string name="connect_hint">Connect both devices to the same Wi-Fi network, then open KDE Connect on the other device.</string>

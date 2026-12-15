@@ -32,26 +32,40 @@ import kotlinx.coroutines.withContext
 import org.kde.kdeconnect.ui.about.AboutData
 
 @Composable
-internal fun AboutConnect(data: AboutData, open: (String) -> Unit, licenses: () -> Unit, community: () -> Unit) {
+internal fun AboutConnect(
+    data: AboutData,
+    licenses: () -> Unit,
+    community: () -> Unit,
+    acknowledgements: () -> Unit,
+) {
     val context = LocalContext.current
     var copied by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TonalTile(PlaitIcon.Devices, size = 80.dp)
         Text("Connect", style = MaterialTheme.typography.headlineMedium)
-        Text("Works with KDE Connect")
+        Text(stringResource(R.string.connect_works_with))
         PlaitTextButton(if (copied) "Version copied" else stringResource(R.string.version, data.versionName), {
             context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Version", data.versionName))
             copied = true
         })
         if (copied) LaunchedEffect(Unit) { delay(2500); copied = false }
     }
-    Text("© 2026 PlaitOS contributors. Based on KDE Connect for Android by the KDE community.")
+    Text(stringResource(R.string.connect_copyright))
+    Text(stringResource(R.string.connect_not_affiliated), color = MaterialTheme.colorScheme.onSurfaceVariant)
     SettingsGroup(sidePadding = 0.dp) {
+        row { SettingsRow(stringResource(R.string.connect_acknowledgements), icon = PlaitIcon.Favorite,
+            subtitle = stringResource(R.string.connect_acknowledgements_summary), onClick = acknowledgements) }
         row { SettingsRow(stringResource(R.string.licenses), icon = PlaitIcon.Code,
             subtitle = "GPL 2, GPL 3, KDE accepted licences and dependencies", onClick = licenses) }
         row { SettingsRow(stringResource(R.string.about_kde), icon = PlaitIcon.Info, onClick = community) }
     }
+}
+
+/** Thanks to the people behind KDE Connect for Android: its links, and everyone who made it. */
+@Composable
+internal fun Acknowledgements(data: AboutData, open: (String) -> Unit) {
+    Text(stringResource(R.string.connect_acknowledgements_thanks))
     SectionLabel("KDE Connect for Android")
     SettingsGroup(sidePadding = 0.dp, inset = 16.dp) {
         for ((id, url) in listOf(R.string.website to data.websiteURL, R.string.source_code to data.sourceCodeURL,

@@ -23,9 +23,10 @@ class AboutFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) =
         settingsView(getString(R.string.about)) {
-            AboutConnect(applicationAboutData, ::openUrl,
-                { startActivity(Intent(requireContext(), LicensesActivity::class.java)) },
-                { startActivity(Intent(requireContext(), AboutKDEActivity::class.java)) })
+            AboutConnect(applicationAboutData,
+                licenses = { startActivity(Intent(requireContext(), LicensesActivity::class.java)) },
+                community = { startActivity(Intent(requireContext(), AboutKDEActivity::class.java)) },
+                acknowledgements = { startActivity(Intent(requireContext(), AcknowledgementsActivity::class.java)) })
         }
 
     private fun openUrl(url: String) {

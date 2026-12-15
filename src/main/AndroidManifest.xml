@@ -444,6 +444,15 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         </activity>
 
         <activity
+            android:name="org.kde.kdeconnect.ui.about.AcknowledgementsActivity"
+            android:label="@string/connect_acknowledgements"
+            android:parentActivityName="org.kde.kdeconnect.ui.MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="org.kde.kdeconnect.ui.MainActivity" />
+        </activity>
+
+        <activity
             android:name="org.kde.kdeconnect.ui.about.LicensesActivity"
             android:label="@string/licenses"
             android:parentActivityName="org.kde.kdeconnect.ui.MainActivity">
