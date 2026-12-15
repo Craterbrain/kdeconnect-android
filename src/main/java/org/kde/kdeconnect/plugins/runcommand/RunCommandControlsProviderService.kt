@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2021 Maxim Leshchenko <cnmaks90@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -23,6 +24,7 @@ import androidx.preference.PreferenceManager
 import io.reactivex.Flowable
 import io.reactivex.processors.ReplayProcessor
 import kotlinx.serialization.SerializationException
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.helpers.JsonHelper.json
@@ -39,13 +41,15 @@ class RunCommandControlsProviderService : ControlsProviderService() {
     private lateinit var updatePublisher: ReplayProcessor<Control>
     private lateinit var sharedPreferences: SharedPreferences
 
+
     override fun createPublisherForAllAvailable(): Flow.Publisher<Control> {
         return FlowAdapters.toFlowPublisher(Flowable.fromIterable(getAllCommandsList().map { commandEntry ->
             Control.StatelessBuilder("${commandEntry.device.deviceId}:${commandEntry.info.key}", getIntent(commandEntry.device))
                 .setTitle(commandEntry.info.name)
                 .setSubtitle(commandEntry.info.command)
                 .setStructure(commandEntry.device.name)
-                .setCustomIcon(Icon.createWithResource(this, R.drawable.run_command_plugin_icon_24dp))
+                .setDeviceType(DeviceTypes.TYPE_ROUTINE)
+                .setCustomIcon(Icon.createWithResource(this, PlaitIcon.Terminal))
                 .build()
         }))
     }
@@ -169,7 +173,7 @@ class RunCommandControlsProviderService : ControlsProviderService() {
                 .setStructure(commandEntry.device.name)
                 .setControlTemplate(StatelessTemplate(commandEntry.info.key))
                 .setDeviceType(DeviceTypes.TYPE_ROUTINE)
-                .setCustomIcon(Icon.createWithResource(this, R.drawable.run_command_plugin_icon_24dp))
+                .setCustomIcon(Icon.createWithResource(this, PlaitIcon.Terminal))
     }
 
     private fun getIntent(device: Device?): PendingIntent {

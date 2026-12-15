@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2020 Vincent Blücher <vincent.bluecher@gmail.com>
  * SPDX-FileCopyrightText: 2026 Albert Vaca Cintora <albertvaka@gmail.com>
  *
@@ -17,6 +18,7 @@ import android.os.SystemClock
 import android.webkit.URLUtil
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.extensions.getParcelableArrayListCompat
 import org.kde.kdeconnect.extensions.getParcelableCompat
 import org.kde.kdeconnect.helpers.LifecycleHelper.isInForeground
@@ -39,7 +41,7 @@ object IntentHelper {
                 .setFullScreenIntent(pendingIntent, true)
                 .setContentTitle(title)
                 .setContentText(context.getString(R.string.tap_to_open))
-                .setSmallIcon(R.drawable.ic_notification)
+                .setSmallIcon(PlaitIcon.OpenInNew)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true)
                 .build()

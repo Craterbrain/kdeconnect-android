@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -19,6 +20,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.NotificationHelper
@@ -408,7 +410,7 @@ class MprisPlugin : Plugin() {
                         val notificationManager = context.getSystemService<NotificationManager>()!!
                         val builder = NotificationCompat.Builder(context, NotificationHelper.Channels.CONTINUEWATCHING)
                             .setContentTitle(context.resources.getString(R.string.kde_connect))
-                            .setSmallIcon(R.drawable.ic_play_white)
+                            .setSmallIcon(PlaitIcon.Play)
                             .setTimeoutAfter(3000)
                             .setContentIntent(pendingIntent)
                             .setContentText(context.resources.getString(R.string.mpris_keepwatching) + " " + playerStatus.title)

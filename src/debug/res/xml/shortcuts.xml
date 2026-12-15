@@ -7,7 +7,7 @@
     <shortcut
         android:shortcutId="quit"
         android:enabled="true"
-        android:icon="@drawable/ic_quit_shortcut"
+        android:icon="@drawable/ps_power"
         android:shortcutShortLabel="@string/quit_app_shortcut">
         <intent
             android:action="android.intent.action.VIEW"

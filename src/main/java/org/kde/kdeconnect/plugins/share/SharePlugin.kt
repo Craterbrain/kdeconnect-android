@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2026 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -24,6 +25,7 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
+import app.plait.connect.ui.glyph
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.FilesHelper.uriToNetworkPacket
 import org.kde.kdeconnect.helpers.IntentHelper
@@ -69,7 +71,7 @@ class SharePlugin : Plugin() {
 
     private fun createOrUpdateDynamicShortcut(shortcutToUpdate: ShortcutInfoCompat? = null) {
         val icon = IconCompat.createWithResource(
-            context, device.deviceType.toShortcutDrawableId()
+            context, device.deviceType.glyph()
         )
         val shortcutIntent: Intent = shortcutToUpdate?.intent
             ?: Intent(context, MainActivity::class.java).apply {

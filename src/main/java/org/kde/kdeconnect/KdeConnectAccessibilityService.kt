@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2021 SohnyBohny <sohny.bean@streber24.de>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -219,7 +220,7 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
         swipeStoke = stroke
         val builder = GestureDescription.Builder()
         builder.addStroke(stroke)
-        (cursorView?.findViewById<View>(R.id.mouse_cursor) as? ImageView)?.setImageResource(R.drawable.mouse_pointer_clicked)
+        (cursorView?.findViewById<View>(R.id.mouse_cursor) as? ImageView)?.isPressed = true
         return dispatchGesture(builder.build(), null, null)
     }
 
@@ -245,7 +246,7 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
         val builder = GestureDescription.Builder()
         builder.addStroke(finalStroke)
         swipeStoke = null
-        (cursorView?.findViewById<View>(R.id.mouse_cursor) as? ImageView)?.setImageResource(R.drawable.mouse_pointer)
+        (cursorView?.findViewById<View>(R.id.mouse_cursor) as? ImageView)?.isPressed = false
         return dispatchGesture(builder.build(), null, null)
     }
 

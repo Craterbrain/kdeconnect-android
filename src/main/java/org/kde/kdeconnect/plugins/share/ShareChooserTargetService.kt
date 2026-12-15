@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2017 Nicolas Fella <nicolas.fella@gmx.de>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -12,9 +13,9 @@ import android.os.Bundle
 import android.service.chooser.ChooserTarget
 import android.service.chooser.ChooserTargetService
 import android.util.Log
+import app.plait.connect.ui.glyph
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect_tp.R
 
 class ShareChooserTargetService : ChooserTargetService() {
     override fun onGetChooserTargets(targetActivityName: ComponentName?, matchedFilter: IntentFilter?): MutableList<ChooserTarget> {
@@ -25,7 +26,7 @@ class ShareChooserTargetService : ChooserTargetService() {
             .onEach { d -> Log.d("DirectShare", d.name) }
             .map { d ->
                 val targetName = d.name
-                val targetIcon = Icon.createWithResource(this, R.drawable.icon)
+                val targetIcon = Icon.createWithResource(this, d.deviceType.glyph())
                 val targetRanking = 1f
                 val targetComponentName = ComponentName(packageName, ShareActivity::class.java.canonicalName!!)
                 val targetExtras = Bundle().apply {

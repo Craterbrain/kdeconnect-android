@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2019 Erik Duisters <e.duisters1@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -14,6 +15,7 @@ import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import androidx.preference.PreferenceManager
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.helpers.NotificationHelper
 
@@ -22,7 +24,7 @@ internal class UploadNotification(private val device: Device, private val jobId:
     private val notificationId: Int = SystemClock.elapsedRealtime().toInt()
     private var builder: NotificationCompat.Builder =
         NotificationCompat.Builder(device.context, NotificationHelper.Channels.FILETRANSFER_UPLOAD)
-            .setSmallIcon(android.R.drawable.stat_sys_upload)
+            .setSmallIcon(PlaitIcon.Upload)
             .setAutoCancel(true)
             .setOngoing(true)
             .setProgress(100, 0, true)
@@ -55,7 +57,7 @@ internal class UploadNotification(private val device: Device, private val jobId:
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        builder.addAction(org.kde.kdeconnect_tp.R.drawable.ic_reject_pairing_24dp, device.context.getString(org.kde.kdeconnect_tp.R.string.cancel), cancelPendingIntent)
+        builder.addAction(PlaitIcon.Close, device.context.getString(org.kde.kdeconnect_tp.R.string.cancel), cancelPendingIntent)
     }
 
     fun setTitle(title: String) {
@@ -73,7 +75,7 @@ internal class UploadNotification(private val device: Device, private val jobId:
         builder = NotificationCompat.Builder(device.context, NotificationHelper.Channels.FILETRANSFER_UPLOAD)
         builder.setContentTitle(message)
             .setTicker(message)
-            .setSmallIcon(android.R.drawable.stat_sys_upload_done)
+            .setSmallIcon(PlaitIcon.CheckCircle)
             .setAutoCancel(true)
             .setOngoing(false)
 
@@ -89,7 +91,7 @@ internal class UploadNotification(private val device: Device, private val jobId:
 
     fun setFailed(message: String) {
         setFinished(message)
-        builder.setSmallIcon(android.R.drawable.stat_notify_error)
+        builder.setSmallIcon(PlaitIcon.Error)
             .setChannelId(NotificationHelper.Channels.FILETRANSFER_ERROR)
     }
 

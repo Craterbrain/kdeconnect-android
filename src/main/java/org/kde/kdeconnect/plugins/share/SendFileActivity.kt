@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -67,6 +68,8 @@ class SendFileActivity : AppCompatActivity() {
         deviceId = intent.getStringExtra(EXTRA_DEVICE_ID)
             ?: return finish()
 
+        // ActivityResultRegistry reconnects the outstanding picker after recreation.
+        if (savedInstanceState != null) return
         val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
             type = "*/*"
             putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)

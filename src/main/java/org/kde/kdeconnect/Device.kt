@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2025 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -30,6 +31,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.DeviceStats.countReceived
 import org.kde.kdeconnect.DeviceStats.countSent
 import org.kde.kdeconnect.PairingHandler.PairingCallback
@@ -307,10 +309,10 @@ class Device : PacketReceiver {
             .setContentTitle(res.getString(R.string.pairing_request_from, name))
             .setContentText(res.getString(R.string.pairing_verification_code, verificationKey))
             .setTicker(res.getString(R.string.pair_requested))
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(PlaitIcon.VerifiedUser)
             .setContentIntent(pendingIntent)
-            .addAction(R.drawable.ic_accept_pairing_24dp, res.getString(R.string.pairing_accept), acceptedPendingIntent)
-            .addAction(R.drawable.ic_reject_pairing_24dp, res.getString(R.string.pairing_reject), rejectedPendingIntent)
+            .addAction(PlaitIcon.Check, res.getString(R.string.pairing_accept), acceptedPendingIntent)
+            .addAction(PlaitIcon.Close, res.getString(R.string.pairing_reject), rejectedPendingIntent)
             .setAutoCancel(true)
             .setDefaults(Notification.DEFAULT_ALL)
             .build()

@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2015 Aleix Pol Gonzalez <aleixpol@kde.org>
  * SPDX-FileCopyrightText: 2015 Albert Vaca Cintora <albertvaka@gmail.com>
  *
@@ -19,6 +20,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
+import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.JsonHelper.json
 import org.kde.kdeconnect.plugins.Plugin
@@ -130,6 +132,8 @@ class RunCommandPlugin : Plugin() {
             }
 
             forceRefreshWidgets(context)
+            // The command list can arrive after the connection notification.
+            BackgroundService.instance?.updateForegroundNotification()
 
             for (aCallback in callbacks) {
                 aCallback.update()

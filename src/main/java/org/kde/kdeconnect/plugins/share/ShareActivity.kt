@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2026 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -9,60 +10,34 @@ package org.kde.kdeconnect.plugins.share
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.widget.Toast
-import androidx.appcompat.app.ActionBar
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
+import app.plait.connect.ui.PeerPicker
+import app.plait.connect.ui.tool
 import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
 import org.kde.kdeconnect.helpers.IntentHelper
 import org.kde.kdeconnect.plugins.Plugin
-import org.kde.kdeconnect.ui.compose.KdeTheme
-import org.kde.kdeconnect.ui.compose.extensions.device.toUiModel
-import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
-import org.kde.kdeconnect.ui.compose.screen.share.ShareScreen
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivityShareBinding
 
-class ShareActivity : BaseActivity<ActivityShareBinding>() {
-
-    override val binding: ActivityShareBinding by lazy { ActivityShareBinding.inflate(layoutInflater) }
-
-    override val isScrollable: Boolean = true
-
+class ShareActivity : AppCompatActivity() {
     private var isRefreshing by mutableStateOf(value = false)
-    private var uiDevices by mutableStateOf<List<DeviceUiModel>>(value = emptyList())
+    private var uiDevices by mutableStateOf<List<Device>>(value = emptyList())
     private var intentHasUrl by mutableStateOf(value = false)
     private var shareStarted = false
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        val inflater = menuInflater
-        inflater.inflate(R.menu.refresh, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return if (item.itemId == R.id.menu_refresh) {
-            refreshDevicesAction()
-            true
-        } else {
-            super.onOptionsItemSelected(item)
-        }
-    }
 
     private fun refreshDevicesAction() {
         isRefreshing = true
 
         BackgroundService.ForceRefreshConnections(context = this)
 
-        binding.devicesListLayout.composeView.postDelayed({
+        window.decorView.postDelayed({
             isRefreshing = false
         }, 1500)
     }
@@ -79,7 +54,7 @@ class ShareActivity : BaseActivity<ActivityShareBinding>() {
         val sharePluginKey = Plugin.getPluginKey(SharePlugin::class.java)
         this.uiDevices = devices
             .filter { device -> device.isPaired && (intentHasUrl || device.isReachable) && device.isPluginEnabled(sharePluginKey) }
-            .map { it.toUiModel() }
+            .toList()
     }
 
     private fun shareToDeviceAndFinish(
@@ -126,28 +101,9 @@ class ShareActivity : BaseActivity<ActivityShareBinding>() {
 
         shareStarted = savedInstanceState?.getBoolean(KEY_SHARE_STARTED) ?: false
 
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(true)
-            setDisplayShowHomeEnabled(true)
-            displayOptions =
-                ActionBar.DISPLAY_SHOW_HOME or ActionBar.DISPLAY_SHOW_TITLE or ActionBar.DISPLAY_SHOW_CUSTOM
-        }
-
-        binding.devicesListLayout.composeView.setContent {
-            KdeTheme(this) {
-                ShareScreen(
-                    devices = uiDevices,
-                    intentHasUrl = intentHasUrl,
-                    isRefreshing = isRefreshing,
-                    onDeviceClick = { deviceId ->
-                        shareToDeviceAndFinish(
-                            deviceId = deviceId,
-                            intent = intent
-                        )
-                    },
-                    onRefresh = { refreshDevicesAction() }
-                )
+        tool(R.string.manifest_label_share) {
+            PeerPicker(uiDevices, intentHasUrl, isRefreshing, ::refreshDevicesAction) {
+                shareToDeviceAndFinish(it.deviceId, intent)
             }
         }
     }

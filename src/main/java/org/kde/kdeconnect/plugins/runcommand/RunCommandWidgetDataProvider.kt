@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -39,7 +40,8 @@ internal class RunCommandWidgetDataProvider(private val context: Context, val in
     override fun onDestroy() {}
 
     private fun getPlugin(): RunCommandPlugin? {
-        return KdeConnect.getInstance().getDevicePlugin<RunCommandPlugin>(deviceId)
+        val device = KdeConnect.getInstance().getDevice(deviceId) ?: return null
+        return if (device.isPaired && device.isReachable) device.getPlugin<RunCommandPlugin>() else null
     }
 
     override fun getCount(): Int {

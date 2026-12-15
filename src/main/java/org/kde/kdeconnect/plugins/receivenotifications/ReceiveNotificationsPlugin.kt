@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -17,6 +18,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import androidx.core.graphics.scale
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect.plugins.Plugin
@@ -75,7 +77,7 @@ class ReceiveNotificationsPlugin : Plugin() {
                 .setContentText(np.getString("ticker"))
                 .setContentIntent(resultPendingIntent)
                 .setTicker(np.getString("ticker"))
-                .setSmallIcon(R.drawable.ic_notification)
+                .setSmallIcon(PlaitIcon.Notifications)
                 .setLargeIcon(largeIcon)
                 .setAutoCancel(true)
                 .setLocalOnly(true) // to avoid bouncing the notification back to other kdeconnect nodes

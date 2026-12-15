@@ -106,11 +106,12 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         <service
             android:name="org.kde.kdeconnect.BackgroundService"
             android:foregroundServiceType="connectedDevice"
-            android:icon="@drawable/icon"
+            android:icon="@drawable/ps_devices"
             android:enabled="true" />
 
         <service
             android:name="org.kde.kdeconnect.plugins.remotekeyboardime.RemoteKeyboardService"
+            android:icon="@drawable/ps_keyboard"
             android:label="@string/remote_keyboard_service"
             android:exported="true"
             android:permission="android.permission.BIND_INPUT_METHOD">
@@ -239,6 +240,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         </activity>
         <activity
             android:name="org.kde.kdeconnect.plugins.runcommand.RunCommandWidgetConfigActivity"
+            android:exported="true"
             android:excludeFromRecents="true"
             android:label="@string/pref_plugin_runcommand"
             android:launchMode="singleTask"
@@ -253,7 +255,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         <receiver
             android:name="org.kde.kdeconnect.plugins.runcommand.RunCommandWidgetProvider"
             android:label="@string/pref_plugin_runcommand"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -381,6 +383,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
         <service
             android:name="org.kde.kdeconnect.plugins.notifications.NotificationReceiver"
+            android:icon="@drawable/ps_notifications"
             android:exported="true"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
@@ -397,6 +400,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         </service>
         <service
             android:name="org.kde.kdeconnect.KdeConnectAccessibilityService"
+            android:icon="@drawable/ps_mouse"
             android:exported="true"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             tools:ignore="AccessibilityPolicy">
@@ -459,7 +463,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
         <service
             android:name="org.kde.kdeconnect.plugins.clipboard.ClipboardTileService"
-            android:icon="@drawable/ic_baseline_content_paste_24"
+            android:icon="@drawable/ps_paste"
             android:exported="true"
             android:label="@string/send_clipboard"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
@@ -469,6 +473,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         </service>
 
         <service android:name="org.kde.kdeconnect.plugins.runcommand.RunCommandControlsProviderService"
+            android:icon="@drawable/ps_terminal"
             android:label="@string/kde_connect"
             android:exported="true"
             android:permission="android.permission.BIND_CONTROLS">

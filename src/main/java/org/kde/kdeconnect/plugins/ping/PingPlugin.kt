@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -20,6 +21,7 @@ import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect.plugins.Plugin
@@ -69,7 +71,7 @@ class PingPlugin : Plugin() {
             .setContentText(message)
             .setContentIntent(resultPendingIntent)
             .setTicker(message)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(PlaitIcon.NetworkPing)
             .setAutoCancel(true)
             .setDefaults(Notification.DEFAULT_ALL)
             .setStyle(NotificationCompat.BigTextStyle().bigText(message))

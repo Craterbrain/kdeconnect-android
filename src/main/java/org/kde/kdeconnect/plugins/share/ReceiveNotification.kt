@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2017 Nicolas Fella <nicolas.fella@gmx.de>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -17,6 +18,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.FileProvider
 import androidx.core.content.getSystemService
 import androidx.preference.PreferenceManager
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect_tp.BuildConfig
@@ -30,7 +32,7 @@ internal class ReceiveNotification(private val device: Device, private val jobId
     private val notificationId: Int = SystemClock.elapsedRealtime().toInt()
     private var builder: NotificationCompat.Builder =
         NotificationCompat.Builder(device.context, NotificationHelper.Channels.FILETRANSFER_DOWNLOAD)
-            .setSmallIcon(android.R.drawable.stat_sys_download)
+            .setSmallIcon(PlaitIcon.Download)
             .setAutoCancel(true)
             .setOngoing(true)
             .setProgress(100, 0, true)
@@ -62,7 +64,7 @@ internal class ReceiveNotification(private val device: Device, private val jobId
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        builder.addAction(R.drawable.ic_reject_pairing_24dp, device.context.getString(R.string.cancel), cancelPendingIntent)
+        builder.addAction(PlaitIcon.Close, device.context.getString(R.string.cancel), cancelPendingIntent)
     }
 
     fun setTitle(title: String) {
@@ -80,7 +82,7 @@ internal class ReceiveNotification(private val device: Device, private val jobId
         builder = NotificationCompat.Builder(device.context, NotificationHelper.Channels.FILETRANSFER_COMPLETE)
         builder.setContentTitle(message)
             .setTicker(message)
-            .setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setSmallIcon(PlaitIcon.CheckCircle)
             .setAutoCancel(true)
             .setOngoing(false)
 
@@ -96,7 +98,7 @@ internal class ReceiveNotification(private val device: Device, private val jobId
 
     fun setFailed(message: String) {
         setFinished(message)
-        builder.setSmallIcon(android.R.drawable.stat_notify_error)
+        builder.setSmallIcon(PlaitIcon.Error)
             .setChannelId(NotificationHelper.Channels.FILETRANSFER_ERROR)
     }
 
@@ -173,7 +175,7 @@ internal class ReceiveNotification(private val device: Device, private val jobId
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val shareAction = NotificationCompat.Action.Builder(
-            R.drawable.ic_share_white,
+            PlaitIcon.Share,
             device.context.getString(R.string.share),
             sharePendingIntent
         )

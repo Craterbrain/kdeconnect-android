@@ -55,7 +55,7 @@ internal fun AboutConnect(data: AboutData, open: (String) -> Unit, licenses: () 
     SectionLabel("KDE Connect for Android")
     SettingsGroup(sidePadding = 0.dp, inset = 16.dp) {
         for ((id, url) in listOf(R.string.website to data.websiteURL, R.string.source_code to data.sourceCodeURL,
-            R.string.report_bug to data.bugURL, R.string.donate to data.donateURL)) {
+            R.string.donate to data.donateURL)) {
             if (url != null) row { SettingsRow(stringResource(id), onClick = { open(url) }) }
         }
     }
@@ -86,16 +86,19 @@ internal fun ColumnScope.LicenseText() {
     val resources = LocalContext.current.resources
     val chunks by produceState<List<String>>(emptyList()) {
         value = withContext(Dispatchers.IO) {
-            resources.openRawResource(R.raw.license).bufferedReader().useLines { lines ->
-                lines.chunked(18).map { it.joinToString("\n") }.toList()
+            resources.openRawResource(R.raw.license).bufferedReader().use { reader ->
+                licenseParagraphs(reader.readText())
             }
         }
     }
     val scroll = rememberLazyListState()
     val scope = rememberCoroutineScope()
     SelectionContainer(Modifier.weight(1f)) {
-        LazyColumn(Modifier.fillMaxSize(), state = scroll, contentPadding = PaddingValues(16.dp)) {
-            items(chunks) { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        LazyColumn(Modifier.fillMaxSize(), state = scroll, contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            items(chunks) { paragraph ->
+                Text(paragraph, style = MaterialTheme.typography.bodyMedium)
+            }
         }
     }
     if (chunks.isNotEmpty()) ToolRow {
@@ -103,3 +106,11 @@ internal fun ColumnScope.LicenseText() {
         PlaitTextButton("End", { scope.launch { scroll.scrollToItem(chunks.lastIndex, 10000) } })
     }
 }
+
+
+// Keep the packaged report intact. Reflow print-width prose for a phone and
+// retain paragraph boundaries, headings and structured notice fields.
+internal fun licenseParagraphs(text: String): List<String> =
+    text.replace("\r\n", "\n").split(Regex("\n[ \t]*\n+"))
+        .map { block -> block.lineSequence().map { it.trim() }.joinToString(" ").trim() }
+        .filter { it.isNotEmpty() && !it.all { char -> char == '-' || char == '*' } }

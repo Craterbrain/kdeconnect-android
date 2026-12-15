@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -28,6 +29,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.backends.BaseLinkProvider
 import org.kde.kdeconnect.backends.BaseLinkProvider.ConnectionReceiver
 import org.kde.kdeconnect.backends.bluetooth.BluetoothLinkProvider
@@ -37,6 +39,7 @@ import org.kde.kdeconnect.plugins.clipboard.ClipboardFloatingActivity
 import org.kde.kdeconnect.plugins.clipboard.ClipboardPlugin
 import org.kde.kdeconnect.plugins.runcommand.RunCommandActivity
 import org.kde.kdeconnect.plugins.runcommand.RunCommandPlugin
+import org.kde.kdeconnect.plugins.runcommand.forceRefreshWidgets
 import org.kde.kdeconnect.plugins.share.SendFileActivity
 import org.kde.kdeconnect.ui.MainActivity
 import org.kde.kdeconnect_tp.R
@@ -105,7 +108,10 @@ class BackgroundService : Service() {
         this.applicationInstance = KdeConnect.getInstance()
         instance = this
 
-        KdeConnect.getInstance().addDeviceListChangedCallback("BackgroundService", this::updateForegroundNotification)
+        KdeConnect.getInstance().addDeviceListChangedCallback("BackgroundService") {
+            updateForegroundNotification()
+            forceRefreshWidgets(this)
+        }
 
         // Register screen on listener
         val filter = IntentFilter(Intent.ACTION_SCREEN_ON)
@@ -189,7 +195,7 @@ class BackgroundService : Service() {
         }
         val pi = PendingIntent.getActivity(this, 0, intent, UPDATE_IMMUTABLE_FLAGS)
         val notification = NotificationCompat.Builder(this, NotificationHelper.Channels.PERSISTENT).apply {
-            setSmallIcon(R.drawable.ic_notification)
+            setSmallIcon(PlaitIcon.Devices)
             setOngoing(true)
             setContentIntent(pi)
             setPriority(NotificationCompat.PRIORITY_MIN) //MIN so it's not shown in the status bar before Oreo, on Oreo it will be bumped to LOW
@@ -215,7 +221,7 @@ class BackgroundService : Service() {
                 val sendClipboard = ClipboardFloatingActivity.getIntent(this, true)
                 sendClipboard.action = "org.kde.kdeconnect.FOREGROUND_NOTIFICATION_SEND_CLIPBOARD"
                 val sendPendingClipboard = PendingIntent.getActivity(this, 0, sendClipboard, UPDATE_IMMUTABLE_FLAGS)
-                notification.addAction(0, getString(R.string.foreground_notification_send_clipboard), sendPendingClipboard)
+                notification.addAction(PlaitIcon.Paste, getString(R.string.foreground_notification_send_clipboard), sendPendingClipboard)
             }
 
             if (connectedDeviceIds.size == 1) {
@@ -229,7 +235,7 @@ class BackgroundService : Service() {
                         putExtra(SendFileActivity.EXTRA_DEVICE_ID, deviceId)
                     }
                     val sendPendingFile = PendingIntent.getActivity(this, 0, sendFileIntent, UPDATE_IMMUTABLE_FLAGS)
-                    notification.addAction(0, getString(R.string.send_files), sendPendingFile)
+                    notification.addAction(PlaitIcon.Upload, getString(R.string.send_files), sendPendingFile)
 
                     // Checking if there are registered commands and adding the button.
                     val plugin = device.getPlugin<RunCommandPlugin>()
@@ -239,7 +245,7 @@ class BackgroundService : Service() {
                             putExtra(RunCommandActivity.EXTRA_DEVICE_ID, connectedDeviceIds[0])
                         }
                         val runPendingCommand = PendingIntent.getActivity(this, 0, runCommandIntent, UPDATE_IMMUTABLE_FLAGS)
-                        notification.addAction(0, getString(R.string.pref_plugin_runcommand), runPendingCommand)
+                        notification.addAction(PlaitIcon.Terminal, getString(R.string.pref_plugin_runcommand), runPendingCommand)
                     }
                 }
             }

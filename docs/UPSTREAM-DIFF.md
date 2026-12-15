@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect fork merge ledger
 
-Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M5. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
+Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M6. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
 
 ## M2 upstream changes
 
@@ -191,6 +191,42 @@ Paths below are relative to `src/main/java/org/kde/kdeconnect/` except the root 
 - Checked per-peer clipboard protection separately from the global presenter switch and sensitivity, the plugin-wide screen-off flag and per-package privacy. Cold launches reloaded the changed controls. The desktop sent a test file to the chosen share folder after restart. Verified the file content.
 - On Android 16, all-files access removed the Filesystem access warning. Revocation and cold reconnection brought it back. The SAF test saved and reloaded a peer folder, then deleted it. Android dropped its persisted URI grant while retaining the distinct Share grant. No pre-30 OS or managed profile was available for a native run.
 - Restored the original identity, theme, discovery, plugin settings, permissions and share defaults. Removed temporary grants and test files. The emulator remains paired.
+
+## M6 upstream changes
+
+The M5 follow-up in `app/plait/connect/ui/About.kt` reflows the offline licences and dependency notices at paragraph boundaries. The packaged report remains unchanged. About retains KDE’s website, source and donation links. It omits Report Bug so issues with the fork do not go to KDE. There is no replacement tracker.
+
+### M6 path ledger
+
+Paths below are relative to `src/main/java/org/kde/kdeconnect/` unless prefixed by `src/`.
+
+| Files | Merge guidance |
+|---|---|
+| `src/main/AndroidManifest.xml`, `src/debug/res/xml/shortcuts.xml` | Keep the Plait service, tile, controls and debug shortcut icons. The widget configuration activity accepts launcher requests for owned IDs. Keep the widget receiver private and the service binding permissions intact. |
+| `plugins/share/ShareActivity.kt`, `plugins/share/SendFileActivity.kt` | Plait destination picker and refresh, existing shortcut IDs, offline URL store, system picker restoration and URI grant lifetime. |
+| `plugins/share/ShareChooserTargetService.kt`, `plugins/share/SharePlugin.kt` | Use the peer glyph for legacy targets and dynamic shortcuts. Keep transport and queue handling upstream. |
+| `BackgroundService.kt`, `plugins/runcommand/RunCommandPlugin.kt` | Connection and action icons. Refresh widgets on device changes throughout the service lifetime. Rebuild the notification when commands arrive after connection. Keep the command decoder unchanged. |
+| `Device.kt`, `helpers/IntentHelper.kt`, `plugins/ping/PingPlugin.kt`, `plugins/receivenotifications/ReceiveNotificationsPlugin.kt` | Pairing, background launches, ping and mirrored notification icons. |
+| `plugins/findmyphone/FindMyPhonePlugin.kt` | Alarm icon and content intent. A tap uses the same pending intent as the full-screen path. |
+| `plugins/mpris/MprisMediaSession.kt`, `plugins/mpris/MprisPlugin.kt` | Transport, media and continue-watching glyphs. Preserve session actions, URL transforms and timeout. |
+| `plugins/share/ReceiveNotification.kt`, `plugins/share/UploadNotification.kt` | Progress, success, error, cancel and reshare icons. Keep job IDs and grants. |
+| `src/main/res/values/strings.xml` | English channel labels and pairing code. Keep NotificationHelper channel IDs, importance and user choices. |
+| `plugins/remotekeyboardime/RemoteKeyboardService.kt` | Compose input view with service lifecycle and saved state. Finish the framework input view before destroying its lifecycle. |
+| `KdeConnectAccessibilityService.kt`, `src/main/res/layout/mouse_receiver_cursor.xml` | Pressed state and Plait arrow selector. Keep overlay positioning and gesture dispatch. |
+| `plugins/runcommand/RunCommandControlsProviderService.kt` | Terminal glyph and matching routine type in discovery and live controls. |
+| `plugins/runcommand/RunCommandWidgetConfigActivity.kt`, `plugins/runcommand/RunCommandWidgetProvider.kt`, `plugins/runcommand/RunCommandWidgetDataProvider.kt` | Plait peer selection, per-widget state, live rows, explicit empty states and validation of cached launcher taps against the current peer and command. |
+| `src/main/res/xml/remotecommandplugin_widget.xml`, `src/main/res/layout/widget_remotecommandplugin.xml`, `src/main/res/layout/list_item_entry.xml` | Reconfiguration, resize, preview and RemoteViews for the title and commands. |
+
+Fork additions include `src/main/java/app/plait/connect/ui/ExternalTools.kt` for the picker and IME strip, `src/test/java/app/plait/connect/ui/LicenseTextTest.kt` for reflow, and `src/main/res/` resources `color/connect_cursor.xml`, `drawable/connect_command.xml`, `drawable/connect_widget.xml` and `connect_remote.xml` in `values`, `values-night`, `values-v31` and `values-night-v31`. RemoteViews use Plait palette roles and system wallpaper colours where available. Android owns the notification templates, tile chrome, controls and document picker.
+
+### M6 verification
+
+- `assembleDebug` and `testDebugUnitTest` passed with 154 tests. [Light and dark captures](shots/m6/) use plait36 at 448 dp. Studio was a real KDE Connect daemon in an isolated D-Bus session. The physical phone was not used.
+- A separate sender granted temporary read access to one URI and then two. All three desktop files matched the generated bytes. The received PNG matched SHA-256 and opened in Gallery. Share launched Android’s chooser. The offline URL appeared in the target peer’s queue and cleared on reconnection. Browser display on the headless peer was not verified.
+- Exercised `persistent` clipboard, files and commands, `default` reject, accept and ping, `highpriority` URL and alarm dismissal, `media_control` previous, play, pause and next with VLC, and `continuewatching` opening the browser. Verified `filetransfer` and `filetransfer_upload` cancellation, `filetransfer_complete` open and share, and `filetransfer_error` with an unavailable transfer port. The `receive` notification and tap used a synthetic mirrored packet. A temporary debug receiver invoked Android pending intents and positioned the cursor. It and its manifest entry were removed before the final build.
+- The clipboard tile opened the clipboard activity. The remote IME entered desktop text and switched back to LatinIME without restarting Connect. Resized and reconfigured the Launcher3 widget, verified offline rows cleared and confirmed command execution by a desktop marker file.
+
+- Saved a command in Android device controls and verified the marker changed on tap after a cold boot. SystemUI uses a dark picker in both themes and renders the terminal glyph at low contrast even with explicit tinting. Restored the original launcher, keyboard, tiles, accessibility state and desktop connection. The installed APK matched the final build by SHA-256.
 
 ## Merging the next upstream tag
 

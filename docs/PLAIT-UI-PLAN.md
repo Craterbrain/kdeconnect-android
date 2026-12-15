@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect · Android UI migration
 
-Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10, M3.01–M3.16, M4.01–M4.25 and M5.01–M5.52 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M6–M7 remain pending except for the M6 rows delivered with M4.
+Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10, M3.01–M3.16, M4.01–M4.25, M5.01–M5.52 and M6.01–M6.45 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M7 remains pending. [M6 captures](shots/m6/) include system-hosted surfaces. Rows marked M4 retain that implementation.
 
 ## Surface register
 
@@ -131,7 +131,7 @@ M5.49 | mprisplugin_preferences ListPreference | Seek time interval | Write mpri
 M5.50 | smsplugin_preferences ListPreference | Long message conversion threshold | Write convert_to_mms_after
 M5.51 | FindMyPhoneSettingsFragment ringtone result | Choose or cancel system ringtone | RingtoneManager.EXTRA_RINGTONE_PICKED_URI and plugin preferences
 M5.52 | ShareSettingsFragment destination result | Choose or cancel system folder | OpenDocumentTree and takePersistableUriPermission
-M6.45 | ui/list/ListAdapter, DeviceItem, SectionItem | Device and section rows in keystroke and widget pickers | Bind peer name/icon and selection callback
+M6.45 | PeerPicker replaces ui/list/ListAdapter, DeviceItem, SectionItem | Device and section rows in keystroke and widget pickers | Bind peer name/icon and selection callback
 M7.02 | list_item_plugin_header | Legacy header layout without a live binding found | Delete after reference check
 
 ### Android integrations and notifications
@@ -233,7 +233,7 @@ M2 | Identity, design link, launcher, discovery, pairing and error states. Keep 
 M3 | Replace device detail, action mapping, permission sheets and disconnected overlay. Existing tool activities still handle launches | Capability subsets, missing plugin, consent cancellation, offline transition, encryption info and unpair
 M4 | Replace remote tools, command links and alarm in place | Peer transport and volume, keyboard/gyro/stylus, stop output, shortcut, lock screen and cleanup after disconnect
 M5 | Replace global and plugin settings, network management, About and licences | Restart and compare per-peer versus global values, denied grants, undo, privacy, storage revocation, credits and generated notices
-M6 | Replace external entry points, notifications, IME, cursor, widgets, controls and share targets | Single/multiple URI grants, offline URL queue, cancellation, all channels and actions, widget resize/reconfigure, IME switch and tile
+M6 | Implemented · Replace external entry points, notifications, IME, cursor, widgets, controls and share targets | Single/multiple URI grants, offline URL queue, cancellation, all channels and actions, widget resize/reconfigure, IME switch and tile
 M7 | Remove orphan UI, easter egg, assets and dependencies. Finalize docs/UPSTREAM-DIFF.md | Repeat full register, inspect merged manifests and dependency reports, scan translations/icons and validate unsigned release build, compare backend diff to baseline
 
 Maintain `docs/UPSTREAM-DIFF.md` from M2 onward with each changed upstream path, rationale and test. At M7 reconcile with `git diff --name-status 46dcdb12` and untracked files. For upgrades, begin from a clean reviewed branch, fetch upstream tags, compare old and candidate manifests, plugins, resources and build files, then merge the new tag on an integration branch. Preserve upstream protocol/security changes, reapply only documented host and identity seams, inventory any new surfaces, rerun all gates against desktop and Android peers and record the new tag and exceptions before review.

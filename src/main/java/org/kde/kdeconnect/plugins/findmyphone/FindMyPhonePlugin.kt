@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2015 David Edmundson <david@davidedmundson.co.uk>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -23,6 +24,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.DeviceType
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.DeviceHelper
@@ -164,8 +166,9 @@ class FindMyPhonePlugin : Plugin() {
 
     private fun createNotification(pendingIntent: PendingIntent) {
         val notification = NotificationCompat.Builder(context, NotificationHelper.Channels.HIGHPRIORITY)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(PlaitIcon.NotificationsActive)
             .setOngoing(true)
+            .setContentIntent(pendingIntent)
             .setFullScreenIntent(pendingIntent, true)
             .setDeleteIntent(pendingIntent)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

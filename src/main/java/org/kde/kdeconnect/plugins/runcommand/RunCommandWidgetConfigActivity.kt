@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -11,14 +12,13 @@ import android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.Window
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
+import app.plait.connect.ui.PeerPicker
+import app.plait.connect.ui.tool
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.ui.list.DeviceItem
-import org.kde.kdeconnect.ui.list.ListAdapter
-import org.kde.kdeconnect_tp.databinding.WidgetRemoteCommandPluginDialogBinding
+import org.kde.kdeconnect_tp.R
 
 class RunCommandWidgetConfigActivity : AppCompatActivity() {
 
@@ -30,21 +30,14 @@ class RunCommandWidgetConfigActivity : AppCompatActivity() {
         setResult(RESULT_CANCELED) // Default result
 
         appWidgetId = intent.extras?.getInt(EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID) ?: AppWidgetManager.INVALID_APPWIDGET_ID
-        if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID) {
+        if (appWidgetId == AppWidgetManager.INVALID_APPWIDGET_ID || appWidgetId !in getAllWidgetIds(this)) {
             finish()
             return
         }
 
-        supportRequestWindowFeature(Window.FEATURE_NO_TITLE)
-
-        val binding = WidgetRemoteCommandPluginDialogBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        val pairedDevices = KdeConnect.getInstance().devices.values.asSequence().filter(Device::isPaired).toList()
-
-        val list = ListAdapter(this, pairedDevices.map { DeviceItem(it, ::deviceClicked) })
-        binding.runCommandsDeviceList.adapter = list
-        binding.runCommandsDeviceList.emptyView = binding.noDevices
+        tool(R.string.pref_plugin_runcommand) {
+            PeerPicker(KdeConnect.getInstance().devices.values.filter(Device::isPaired), select = ::deviceClicked)
+        }
     }
 
     fun deviceClicked(device: Device) {

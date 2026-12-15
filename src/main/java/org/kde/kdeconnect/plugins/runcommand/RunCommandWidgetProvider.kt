@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2023 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -14,6 +15,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import android.view.View
 import android.widget.RemoteViews
 import androidx.core.net.toUri
 import org.kde.kdeconnect.Device
@@ -39,28 +41,19 @@ class RunCommandWidgetProvider : AppWidgetProvider() {
         }
     }
 
-    override fun onEnabled(context: Context) {
-        super.onEnabled(context)
-        KdeConnect.getInstance().addDeviceListChangedCallback("RunCommandWidget") {
-            forceRefreshWidgets(context)
-        }
-    }
-
-    override fun onDisabled(context: Context) {
-        KdeConnect.getInstance().removeDeviceListChangedCallback("RunCommandWidget")
-        super.onDisabled(context)
-    }
-
     override fun onReceive(context: Context, intent: Intent) {
         Log.d("WidgetProvider", "onReceive ${intent.action}")
 
         if (intent.action == RUN_COMMAND_ACTION) {
-            val targetCommand = intent.getStringExtra(TARGET_COMMAND)
+            val widgetId = intent.getIntExtra(EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+            val targetCommand = intent.getStringExtra(TARGET_COMMAND) ?: return
             val targetDevice = intent.getStringExtra(TARGET_DEVICE)
+            // A launcher can retain fill-in intents from before the user switched peers.
+            if (targetDevice == null || loadWidgetDeviceIdPref(context, widgetId) != targetDevice) return
             val device = KdeConnect.getInstance().getDevice(targetDevice)
             val plugin = device?.getPlugin<RunCommandPlugin>()
             // The plugin is kept while the device is unreachable, but we can't run commands then
-            if (plugin != null && device?.isReachable == true) {
+            if (device?.isPaired == true && device.isReachable && plugin?.commandList?.any { it.key == targetCommand } == true) {
                 try {
                     plugin.runCommand(targetCommand)
                 } catch (ex: Exception) {
@@ -82,9 +75,11 @@ fun getAllWidgetIds(context : Context) : IntArray {
 }
 
 fun forceRefreshWidgets(context : Context) {
+    val ids = getAllWidgetIds(context)
+    if (ids.isEmpty()) return
     val intent = Intent(context, RunCommandWidgetProvider::class.java).apply {
         action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-        putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, getAllWidgetIds(context))
+        putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
     }
     context.sendBroadcast(intent)
 }
@@ -119,35 +114,25 @@ internal fun updateAppWidget(
 
     Log.d("WidgetProvider", "updateAppWidget device: ${device?.name}")
 
-    // Android should automatically toggle between the command list and the error text
-    views.setEmptyView(R.id.widget_command_list, R.id.widget_error_text)
-
-    if (device == null) {
-        // There are two reasons we reach this condition:
-        // 1. there is no preference string for this widget id
-        // 2. the string id does not match any devices in KdeConnect.getInstance()
-        // In both cases, we want the user to assign a device to this widget
-        views.setTextViewText(R.id.widget_title_text, context.getString(R.string.kde_connect))
-        views.setTextViewText(R.id.widget_error_text, context.getString(R.string.runcommand_widget_no_device))
-    } else {
-        views.setTextViewText(R.id.widget_title_text, device.name)
-        val plugin = device.getPlugin<RunCommandPlugin>()
-        if (device.isReachable) {
-            val message: String = if (plugin == null) {
-                context.getString(R.string.runcommand_noruncommandplugin)
-            } else {
-                context.getString(R.string.addcommand_explanation)
-            }
-            views.setTextViewText(R.id.widget_error_text, message)
-            assignListAdapter(context, appWidgetId, views)
-            assignListIntent(context, appWidgetId, views)
-        } else {
-            views.setTextViewText(R.id.widget_error_text, context.getString(R.string.runcommand_notreachable))
-        }
+    val plugin = device?.getPlugin<RunCommandPlugin>()
+    val empty = when {
+        device == null || !device.isPaired -> R.string.runcommand_widget_no_device
+        !device.isReachable -> R.string.runcommand_notreachable
+        plugin == null -> R.string.runcommand_noruncommandplugin
+        plugin.commandList.isEmpty() -> R.string.addcommand_explanation
+        else -> null
     }
-
-    appWidgetManager.notifyAppWidgetViewDataChanged(appWidgetId, R.id.widget_command_list)
+    views.setTextViewText(R.id.widget_title_text, device?.name ?: context.getString(R.string.pref_plugin_runcommand))
+    views.setViewVisibility(R.id.widget_command_list, if (empty == null) View.VISIBLE else View.GONE)
+    views.setViewVisibility(R.id.widget_error_text, if (empty == null) View.GONE else View.VISIBLE)
+    if (empty != null) {
+        views.setTextViewText(R.id.widget_error_text, context.getString(empty))
+    } else {
+        assignListAdapter(context, appWidgetId, views)
+        assignListIntent(context, appWidgetId, views)
+    }
     appWidgetManager.updateAppWidget(appWidgetId, views)
+    appWidgetManager.notifyAppWidgetViewDataChanged(appWidgetId, R.id.widget_command_list)
 }
 
 /**

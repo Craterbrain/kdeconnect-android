@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2017 Holger Kaelberer <holger.k@elberer.de>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -8,9 +9,6 @@ package org.kde.kdeconnect.plugins.remotekeyboardime
 
 import android.content.Intent
 import android.inputmethodservice.InputMethodService
-import android.inputmethodservice.Keyboard
-import android.inputmethodservice.KeyboardView
-import android.inputmethodservice.KeyboardView.OnKeyboardActionListener
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -19,43 +17,37 @@ import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
-import androidx.annotation.VisibleForTesting
-import androidx.core.content.ContextCompat
+import androidx.compose.runtime.*
+import androidx.compose.ui.platform.ComposeView
 import androidx.core.content.getSystemService
-import org.kde.kdeconnect.extensions.setupBottomPadding
+import androidx.lifecycle.*
+import androidx.savedstate.*
+import app.plait.connect.ui.KeyboardStrip
 import org.kde.kdeconnect.ui.MainActivity
 import org.kde.kdeconnect.ui.PluginSettingsActivity
 import org.kde.kdeconnect_tp.R
 
-open class RemoteKeyboardService :
-    InputMethodService(),
-    OnKeyboardActionListener {
+open class RemoteKeyboardService : InputMethodService(), LifecycleOwner, SavedStateRegistryOwner {
+    private val registry = LifecycleRegistry(this)
+    private val savedState = SavedStateRegistryController.create(this)
+    override val lifecycle: Lifecycle get() = registry
+    override val savedStateRegistry get() = savedState.savedStateRegistry
+    private var connected by mutableStateOf(false)
 
     /**
      * Whether this InputMethod is currently visible.
      */
     var visible: Boolean = false
 
-    private var inputView: KeyboardView? = null
-
     val handler: Handler = Handler(Looper.getMainLooper())
 
     fun updateInputView() {
-        val view = inputView ?: return
-        val currentKeyboard = view.keyboard ?: return
-        val keys = currentKeyboard.keys ?: return
-        val connected = RemoteKeyboardIMEPlugin.isConnected()
-//        Log.d("RemoteKeyboardService", "Updating keyboard connection icon, connected=" + connected);
-        val disconnectedIcon = R.drawable.ic_phonelink_off_36dp
-        val connectedIcon = R.drawable.ic_phonelink_36dp
-        val statusKeyIdx = 3
-        if (statusKeyIdx < keys.size) {
-            keys[statusKeyIdx].icon = ContextCompat.getDrawable(this, if (connected) connectedIcon else disconnectedIcon)
-            view.invalidateKey(statusKeyIdx)
-        }
+        connected = RemoteKeyboardIMEPlugin.isConnected()
     }
 
     override fun onCreate() {
+        savedState.performRestore(null)
+        registry.currentState = Lifecycle.State.CREATED
         super.onCreate()
         visible = false
         instance = this
@@ -64,28 +56,29 @@ open class RemoteKeyboardService :
 
     override fun onDestroy() {
         super.onDestroy()
+        // InputMethodService can finish a visible input view during super.onDestroy().
+        registry.currentState = Lifecycle.State.DESTROYED
         visible = false
         instance = null
         Log.d("RemoteKeyboardService", "Destroyed")
     }
 
     override fun onCreateInputView(): View {
-//        Log.d("RemoteKeyboardService", "onCreateInputView connected=" + RemoteKeyboardPlugin.isConnected());
-        val view = KeyboardView(this, null).apply {
-            keyboard = Keyboard(this@RemoteKeyboardService, R.xml.remotekeyboardplugin_keyboard)
-            isPreviewEnabled = false
-            setOnKeyboardActionListener(this@RemoteKeyboardService)
-            // targetSdk 35+ draws the IME edge-to-edge, so keep the keys above the navigation bar
-            setupBottomPadding()
-        }
-        inputView = view
         updateInputView()
-        return view
+        window.window?.decorView?.apply {
+            setViewTreeLifecycleOwner(this@RemoteKeyboardService)
+            setViewTreeSavedStateRegistryOwner(this@RemoteKeyboardService)
+        }
+        return ComposeView(this).apply {
+            setContent { KeyboardStrip(connected, ::onPress) }
+        }
     }
 
     override fun onStartInputView(attribute: EditorInfo, restarting: Boolean) {
 //        Log.d("RemoteKeyboardService", "onStartInputView");
         super.onStartInputView(attribute, restarting)
+        registry.currentState = Lifecycle.State.RESUMED
+        updateInputView()
         visible = true
         val instances = RemoteKeyboardIMEPlugin.acquireInstances()
         try {
@@ -102,6 +95,7 @@ open class RemoteKeyboardService :
     override fun onFinishInputView(finishingInput: Boolean) {
 //        Log.d("RemoteKeyboardService", "onFinishInputView");
         super.onFinishInputView(finishingInput)
+        registry.currentState = Lifecycle.State.CREATED
         visible = false
         val instances = RemoteKeyboardIMEPlugin.acquireInstances()
         try {
@@ -115,7 +109,7 @@ open class RemoteKeyboardService :
         window?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
-    override fun onPress(primaryCode: Int) {
+    private fun onPress(primaryCode: Int) {
         when (primaryCode) {
             0 -> { // "hide keyboard"
                 requestHideSelf(0)
@@ -158,20 +152,6 @@ open class RemoteKeyboardService :
             }
         }
     }
-
-    override fun onKey(primaryCode: Int, keyCodes: IntArray?) { }
-
-    override fun onText(text: CharSequence?) { }
-
-    override fun swipeRight() { }
-
-    override fun swipeLeft() { }
-
-    override fun swipeDown() { }
-
-    override fun swipeUp() { }
-
-    override fun onRelease(primaryCode: Int) { }
 
     companion object {
         /**

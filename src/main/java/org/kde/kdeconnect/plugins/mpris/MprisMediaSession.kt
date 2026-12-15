@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2017 Matthijs Tijink <matthijstijink@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -26,6 +27,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.media.VolumeProviderCompat
 import androidx.preference.PreferenceManager
+import app.plait.design.PlaitIcon
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.helpers.NotificationHelper
@@ -283,7 +285,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val aPlay = NotificationCompat.Action.Builder(
-            R.drawable.ic_play_white, context.getString(R.string.mpris_play), piPlay
+            PlaitIcon.Play, context.getString(R.string.mpris_play), piPlay
         )
 
         val iPause = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
@@ -298,7 +300,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val aPause = NotificationCompat.Action.Builder(
-            R.drawable.ic_pause_white, context.getString(R.string.mpris_pause), piPause
+            PlaitIcon.Pause, context.getString(R.string.mpris_pause), piPause
         )
 
         val iPrevious = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
@@ -313,7 +315,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val aPrevious = NotificationCompat.Action.Builder(
-            R.drawable.ic_previous_white, context.getString(R.string.mpris_previous), piPrevious
+            PlaitIcon.SkipPrevious, context.getString(R.string.mpris_previous), piPrevious
         )
 
         val iNext = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
@@ -328,7 +330,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val aNext = NotificationCompat.Action.Builder(
-            R.drawable.ic_next_white, context.getString(R.string.mpris_next), piNext
+            PlaitIcon.SkipNext, context.getString(R.string.mpris_next), piNext
         )
 
         val iOpenActivity = Intent(context, MprisActivity::class.java).apply {
@@ -345,7 +347,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         notification
             .setAutoCancel(false)
             .setContentIntent(piOpenActivity)
-            .setSmallIcon(R.drawable.ic_play_white)
+            .setSmallIcon(PlaitIcon.Music)
             .setShowWhen(false)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setSubText(device.name)
