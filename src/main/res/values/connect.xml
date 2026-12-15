@@ -25,4 +25,30 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="connect_online">Connected</string>
     <string name="connect_offline_label">Offline</string>
     <string name="connect_invitation">Pairing request</string>
+    <string name="connect_media">Media</string>
+    <string name="connect_commands">Run commands</string>
+    <string name="connect_slides">Presenter</string>
+    <string name="connect_ring">Ring device</string>
+    <string name="connect_access">Permissions</string>
+    <string name="connect_required">Required for these plugins</string>
+    <string name="connect_optional">Optional features</string>
+    <plurals name="connect_missing">
+        <item quantity="one">%d plugin needs access</item>
+        <item quantity="other">%d plugins need access</item>
+    </plurals>
+    <string name="connect_actions">Actions</string>
+    <string name="connect_no_actions">No actions available</string>
+    <string name="connect_no_actions_hint">Check which plugins are enabled on both devices.</string>
+    <string name="connect_more">More options</string>
+    <string name="connect_security">Encryption details</string>
+    <string name="connect_local_cert">This phone</string>
+    <string name="connect_fingerprints">SHA-256 certificate fingerprints</string>
+    <string name="connect_protocol">Protocol version %1$d</string>
+    <string name="connect_forget_title">Unpair %1$s?</string>
+    <string name="connect_forget_body">These devices will stop sharing. You can pair them again later.</string>
+    <string name="connect_continue">Continue</string>
+    <string name="connect_share_contacts">Share contacts</string>
+    <string name="connect_clipboard_sent">Clipboard sent</string>
+    <string name="connect_lost">Connection lost</string>
+    <string name="connect_lost_body">Check that %1$s is online. Controls will return when it reconnects.</string>
 </resources>

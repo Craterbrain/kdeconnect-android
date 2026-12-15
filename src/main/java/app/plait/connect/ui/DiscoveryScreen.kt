@@ -24,7 +24,7 @@ import org.kde.kdeconnect.PairingHandler.PairState
 import org.kde.kdeconnect.ui.compose.screen.pairing.PairingUiState
 import org.kde.kdeconnect_tp.R
 
-private fun DeviceType?.glyph() = when (this) {
+internal fun DeviceType?.glyph() = when (this) {
     DeviceType.PHONE -> PlaitIcon.PhoneAndroid
     DeviceType.TABLET -> PlaitIcon.Tablet
     DeviceType.LAPTOP -> PlaitIcon.Laptop

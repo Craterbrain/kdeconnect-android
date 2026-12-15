@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect · Android UI migration
 
-Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M3–M7 remain pending.
+Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10 and M3.01–M3.16 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M4–M7 remain pending.
 
 ## Surface register
 
@@ -27,6 +27,8 @@ M2.09 | DeviceFragment, DeviceErrorScreen | Lost paired/unpaired peer or missing
 M2.10 | ThemeUtil, KdeTheme, KdeTopAppBar, Buttons, Menus, TextFields and compose/components | Shared window, toolbar, menu, fields, cards, headers and text on migrated screens | Read theme_pref and system appearance, no protocol calls
 
 ### Device and permission routes
+
+M3.01–M3.16 complete. [Light and dark captures](shots/m3/) include labelled fixtures for platform and peer variants. See [M3 verification](UPSTREAM-DIFF.md#m3-verification) for the live desktop checks and the distinction between advertised support and desktop plugin enablement. Device detail keeps the active peer during a disconnect. Opening a previously offline peer from discovery still uses the M2 sheet.
 
 ID | Upstream surface | Entry and visible behavior | Backend or platform boundary
 ---|---|---|---

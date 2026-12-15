@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2019 Erik Duisters <e.duisters1@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -6,84 +7,92 @@
 
 package org.kde.kdeconnect.ui
 
-import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.DialogInterface
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import androidx.annotation.LayoutRes
+import android.view.Gravity
+import android.view.ViewGroup
+import android.view.Window
+import androidx.activity.ComponentDialog
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AlertDialog
+import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.WindowCompat
 import androidx.fragment.app.DialogFragment
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import app.plait.connect.ui.AccessRequest
+import app.plait.connect.ui.AccessSheet
+import app.plait.design.PlaitTheme
+import org.kde.kdeconnect.KdeConnect
+import org.kde.kdeconnect_tp.R
 
 open class AlertDialogFragment : DialogFragment() {
-
-    @StringRes
-    private var titleResId = 0
-    private var title: String? = null
-    @StringRes
-    private var messageResId = 0
-    @StringRes
-    private var positiveButtonResId = 0
-    @StringRes
-    private var negativeButtonResId = 0
-    @LayoutRes
-    private var customViewResId = 0
-
     var callback: Callback? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        val args = arguments
-            ?: throw RuntimeException("You need to instantiate a new AlertDialogFragment using AlertDialogFragment.Builder")
-
-        titleResId = args.getInt(KEY_TITLE_RES_ID)
-        title = args.getString(KEY_TITLE)
-        messageResId = args.getInt(KEY_MESSAGE_RES_ID)
-        positiveButtonResId = args.getInt(KEY_POSITIVE_BUTTON_TEXT_RES_ID)
-        negativeButtonResId = args.getInt(KEY_NEGATIVE_BUTTON_TEXT_RES_ID)
-        customViewResId = args.getInt(KEY_CUSTOM_VIEW_RES_ID)
+    internal fun bindRequest(request: AccessRequest, id: String) {
+        requireArguments().apply {
+            putString(KEY_PEER, id)
+            putString(KEY_PLUGIN, request.key)
+            putString(KEY_NAME, request.name)
+            putBoolean(KEY_OPTIONAL, request.optional)
+        }
     }
 
-    @SuppressLint("ResourceType")
+    private fun accept() {
+        val args = requireArguments()
+        val key = args.getString(KEY_PLUGIN)
+        if (key != null) {
+            val peer = KdeConnect.getInstance().getDevice(args.getString(KEY_PEER)) ?: return dismiss()
+            val request = AccessRequest(key, args.getString(KEY_NAME).orEmpty(), args.getBoolean(KEY_OPTIONAL))
+            val plugin = request.plugin(peer) ?: return dismiss()
+            // Consent callbacks belong to the current plugin instance and cannot survive recreation.
+            if (javaClass == AlertDialogFragment::class.java) {
+                val fresh = plugin.permissionExplanationDialog as? AlertDialogFragment ?: return dismiss()
+                if (fresh.javaClass != javaClass ||
+                    fresh.requireArguments().getInt(KEY_MESSAGE_RES_ID) != args.getInt(KEY_MESSAGE_RES_ID)
+                ) return dismiss()
+                callback = fresh.callback
+            }
+        }
+        if (callback?.onPositiveButtonClicked() != false) dismiss()
+    }
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val titleString = if (titleResId > 0) getString(titleResId) else title
-
-        val builder = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(titleString)
-            // Set listeners to null so dialog does not auto-dismiss
-            .setPositiveButton(positiveButtonResId, null)
-
-        if (negativeButtonResId != 0) {
-            builder.setNegativeButton(negativeButtonResId, null)
+        val args = requireArguments()
+        val message = args.getInt(KEY_MESSAGE_RES_ID)
+        val consent = message == R.string.contacts_per_device_confirmation
+        val title = if (consent) KdeConnect.getInstance().getDevice(args.getString(KEY_PEER))?.name
+            else args.getInt(KEY_TITLE_RES_ID).takeIf { it != 0 }?.let { getString(it) } ?: args.getString(KEY_TITLE)
+        val positive = when {
+            consent -> R.string.connect_share_contacts
+            this is PermissionsAlertDialogFragment -> R.string.connect_continue
+            else -> args.getInt(KEY_POSITIVE_BUTTON_TEXT_RES_ID)
         }
-        if (customViewResId != 0) {
-            builder.setView(customViewResId)
-        } else {
-            builder.setMessage(messageResId)
+        val negative = args.getInt(KEY_NEGATIVE_BUTTON_TEXT_RES_ID).takeIf { it != 0 }?.let { getString(it) }
+        return ComponentDialog(requireContext()).apply {
+            requestWindowFeature(Window.FEATURE_NO_TITLE)
+            window?.let {
+                it.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+                it.setGravity(Gravity.BOTTOM)
+                WindowCompat.setDecorFitsSystemWindows(it, false)
+            }
+            setCanceledOnTouchOutside(true)
+            setContentView(ComposeView(context).apply {
+                setContent {
+                    PlaitTheme {
+                        AccessSheet(title, getString(message), getString(positive), negative, ::accept) {
+                            callback?.onNegativeButtonClicked()
+                            this@AlertDialogFragment.dismiss()
+                        }
+                    }
+                }
+            })
         }
-
-        return builder.create()
     }
 
     override fun onStart() {
         super.onStart()
-        val dialog = dialog as? AlertDialog ?: return
-        // Set custom click listeners to prevent auto-dismiss
-        if (positiveButtonResId != 0) {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                if (callback?.onPositiveButtonClicked() != false) {
-                    dismiss()
-                }
-            }
-        }
-        if (negativeButtonResId != 0) {
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener {
-                callback?.onNegativeButtonClicked()
-                dismiss()
-            }
-        }
+        dialog?.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
     override fun onCancel(dialog: DialogInterface) {
@@ -126,11 +135,6 @@ open class AlertDialogFragment : DialogFragment() {
             return getThis()
         }
 
-        fun setView(@LayoutRes customViewResId: Int): B {
-            args.putInt(KEY_CUSTOM_VIEW_RES_ID, customViewResId)
-            return getThis()
-        }
-
         protected abstract fun createFragment(): F
 
         fun create(): F {
@@ -160,6 +164,9 @@ open class AlertDialogFragment : DialogFragment() {
         private const val KEY_MESSAGE_RES_ID = "MessageResId"
         private const val KEY_POSITIVE_BUTTON_TEXT_RES_ID = "PositiveButtonResId"
         private const val KEY_NEGATIVE_BUTTON_TEXT_RES_ID = "NegativeButtonResId"
-        private const val KEY_CUSTOM_VIEW_RES_ID = "CustomViewResId"
+        private const val KEY_PEER = "accessPeer"
+        private const val KEY_NAME = "accessName"
+        private const val KEY_PLUGIN = "accessPlugin"
+        private const val KEY_OPTIONAL = "accessOptional"
     }
 }

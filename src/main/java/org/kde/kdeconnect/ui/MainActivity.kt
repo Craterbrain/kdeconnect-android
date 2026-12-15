@@ -31,7 +31,11 @@ import org.kde.kdeconnect.ui.about.AboutFragment
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect_tp.databinding.ActivityMainBinding
 
-class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
+class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, app.plait.connect.ui.ClipboardFeedback {
+    override fun clipboardSent() {
+        (currentFragment as? DeviceFragment)?.clipboardSent()
+    }
+
     private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
     private val currentFragment get() = supportFragmentManager.findFragmentById(R.id.container)
     private val goHome = object : OnBackPressedCallback(false) {
@@ -150,7 +154,7 @@ class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
     fun onDeviceSelected(deviceId: String?) {
         val device = KdeConnect.getInstance().getDevice(deviceId)
         if (device != null && device.isPaired && device.isReachable) {
-            show(DeviceFragment.newInstance(device.deviceId, false))
+            show(DeviceFragment.newInstance(device.deviceId))
         } else {
             show(PairingFragment().apply {
                 arguments = Bundle().apply { putString(EXTRA_DEVICE_ID, deviceId) }
@@ -168,8 +172,8 @@ class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener {
 
     // Only the destinations awaiting migration use the legacy toolbar.
     private fun showToolbar(fragment: Fragment?) {
-        val legacy = fragment != null && fragment !is PairingFragment
-        goHome.isEnabled = legacy
+        goHome.isEnabled = fragment != null && fragment !is PairingFragment
+        val legacy = goHome.isEnabled && fragment !is DeviceFragment
         binding.toolbarLayout.root.isVisible = legacy
         supportActionBar?.setDisplayHomeAsUpEnabled(legacy)
         if (legacy) binding.toolbarLayout.toolbar.setNavigationIcon(app.plait.design.PlaitIcon.Back)

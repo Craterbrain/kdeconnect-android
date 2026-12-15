@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect fork merge ledger
 
-Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M2. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
+Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M3. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
 
 ## M2 upstream changes
 
@@ -90,6 +90,32 @@ Use SDK 37 and an installed JDK 21 test toolchain. Here the Gradle daemon runs o
 - The actual local KDE Connect daemon and the emulator paired in both directions. A temporary emulator UDP redirection forwarded the desktop's own discovery announcement through NAT. TCP, TLS, code comparison, pairing and reconnection used the real implementations. The forwarding rule was removed. Fresh discovery may need that relay again. The test peer remains paired.
 - Exercised rejection on both devices, local cancellation, real 30-second timeout and retry, incoming notification open and reject, offline remembered device after process restart, reconnection, Settings, About and detail navigation. Captured a stale device ID via an explicit intent for the unavailable state. No simulated peer. The API 37 local network permission prompt cannot run on this API 36 AVD.
 - Reviewed the light and dark PNGs in `docs/shots/m2/`. Drawer and launcher images show Android surfaces. Prompt images show the Android notification permission request. Remaining images show app states. No release signing or release install.
+
+## M3 upstream changes
+
+Paths below are relative to `src/main/java/org/kde/kdeconnect/`. This section supersedes the M2 detail routing notes.
+
+Path | Reason
+---|---
+`ui/MainActivity.kt` | Hide the old toolbar for device detail, retain system Back to discovery and route clipboard feedback to the visible device.
+`ui/DeviceFragment.kt` | Host the Plait screen in the existing ComposeView. Observe peer and plugin changes, resolve live actions and permissions, retain the screen through connection loss and return home on unpair.
+`ui/AlertDialogFragment.kt` | Replace the shared alert renderer with a Plait sheet. Retain result launchers in the existing subclasses and resolve peer-specific consent again after recreation. The unused custom XML view builder was removed.
+`ui/compose/components/DeviceDisconnectedOverlay.kt` | Keep the Compose and CoordinatorLayout entry points and lifecycle-aware reachability. Show Plait recovery over existing tools.
+`plugins/clipboard/ClipboardPlugin.kt` | Route manual-send feedback through the invoking activity for a Plait snackbar. Clipboard reads, propagation and packet handling are unchanged.
+
+### M3 fork files and merge checks
+
+- Under `src/main/java/app/plait/connect/ui/`, `DeviceScreen.kt` renders detail, settings entry, access, encryption, unpair and reconnection. `DiscoveryScreen.kt` shares the device glyph mapping. `DeviceActions.kt` maps plugin classes to keys and original button resource IDs or per-plugin menu slots, then resolves the live callback at tap time. Resource IDs here identify upstream actions only. All displayed glyphs were checked against Design's `design/icons.txt`.
+- `src/main/res/values/connect.xml` holds additional UI text. `src/test/java/app/plait/connect/ui/DeviceActionsTest.kt` covers duplicate captions, TV subsets, stale callbacks, disabled or missing plugins, one-way capabilities, clipboard placements and access grouping.
+- On merge, compare all overrides of `getUiButtons` and `getUiMenuEntries` to the adapter. Ping, Ring and automatic-sync Clipboard currently have one menu action each at slot zero. Recheck any change in ordering, button IDs, capability declarations or permission builders. The tool activities and plugin settings still use their original entry points until M4 and M5. Remove unused upstream Compose screens in M7.
+
+### M3 verification
+
+- Both Gradle gates passed, 151 tests with no skips or failures. Installed the final debug APK on plait36. Reviewed 28 pairs of light and dark PNGs in `docs/shots/m3/`.
+- The real desktop exposed eight default actions. Enabling Drawing tablet and disabling Find remote device exchanged the corresponding tiles. Restored both. Verified Android storage settings and return, contact permission followed by per-peer consent cancellation, optional notifications access, encryption and unpair. Re-paired with matching codes and confirmed the desktop reported paired. Restored notification access and revoked the temporary emulator contacts grant.
+- Disabling Presenter and Ping on the desktop removed them from its loaded plugins but Android still reported compatible actions after reconnect. The UI can only use the capabilities and callbacks exposed by KDE Connect. Both desktop plugins were restored. Missing and receive-only cases are covered in unit tests.
+- A temporary localhost relay carried the real encrypted emulator connection so it could be interrupted without stopping the desktop daemon. Detail and Run Command both showed recovery and returned to live controls on reconnect. Removed the relay and emulator UDP forwarding.
+- Files prefixed `fixture-` used temporary presentation inputs for the pre-Android 11 folder setup, TV microphone rationale, battery and mobile signal with a reduced action set, no actions and clipboard feedback. No clipboard contents were sent for this check. Fixture code is absent from the source and final APK. The `runtime-` images show Android's own contacts prompt.
 
 ## Merging the next upstream tag
 

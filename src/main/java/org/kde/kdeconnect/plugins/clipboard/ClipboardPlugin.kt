@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -12,7 +13,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
-import android.widget.Toast
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
@@ -115,8 +115,8 @@ class ClipboardPlugin : Plugin() {
 
     override fun getUiButtons(): List<PluginUiButton> {
         return if (!canSyncAutomatically(context)) {
-            listOf(PluginUiButton(context.getString(R.string.send_clipboard), R.drawable.ic_baseline_content_paste_24) { _: Activity? ->
-                userInitiatedSendClipboard()
+            listOf(PluginUiButton(context.getString(R.string.send_clipboard), R.drawable.ic_baseline_content_paste_24) { host ->
+                userInitiatedSendClipboard(host)
             })
         } else {
             emptyList()
@@ -126,15 +126,15 @@ class ClipboardPlugin : Plugin() {
     override fun getUiMenuEntries(): List<PluginUiMenuEntry> {
         return if (canSyncAutomatically(context)) {
             // If automatic sync is supported, add the manual action less prominently, as a menu entry instead of a button.
-            listOf(PluginUiMenuEntry(context.getString(R.string.send_clipboard)) { _: Activity? ->
-                userInitiatedSendClipboard()
+            listOf(PluginUiMenuEntry(context.getString(R.string.send_clipboard)) { host ->
+                userInitiatedSendClipboard(host)
             })
         } else {
             emptyList()
         }
     }
 
-    private fun userInitiatedSendClipboard() {
+    private fun userInitiatedSendClipboard(host: Activity) {
         if (isDeviceInitialized) {
             val clipboardManager = context.getSystemService<ClipboardManager>()!!
             val item: ClipData.Item
@@ -143,7 +143,7 @@ class ClipboardPlugin : Plugin() {
                 val content = item.coerceToText(this.context).toString()
                 // Don't check if the content is sensitive, just send it
                 this.propagateClipboard(content)
-                Toast.makeText(this.context, R.string.pref_plugin_clipboard_sent, Toast.LENGTH_SHORT).show()
+                (host as? app.plait.connect.ui.ClipboardFeedback)?.clipboardSent()
             }
         }
     }
