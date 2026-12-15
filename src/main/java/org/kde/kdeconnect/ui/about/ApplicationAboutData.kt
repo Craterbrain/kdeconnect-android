@@ -16,7 +16,7 @@ val applicationAboutData = AboutData(
         name = R.string.kde_connect,
         icon = R.drawable.icon,
         versionName = BuildConfig.VERSION_NAME,
-        bugURL = "https://bugs.kde.org/enter_bug.cgi?product=kdeconnect&amp;component=android-application",
+        // PlaitOS: no bug link: Connect's own bugs are not KDE Connect's to receive
         websiteURL = "https://kdeconnect.kde.org/",
         sourceCodeURL = "https://invent.kde.org/network/kdeconnect-android/",
         donateURL = "https://kde.org/community/donations/?app=kdeconnect-android&source=in-app",

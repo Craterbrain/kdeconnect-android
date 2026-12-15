@@ -194,7 +194,7 @@ Paths below are relative to `src/main/java/org/kde/kdeconnect/` except the root 
 
 ## M6 upstream changes
 
-The M5 follow-up in `app/plait/connect/ui/About.kt` reflows the offline licences and dependency notices at paragraph boundaries. The packaged report remains unchanged. About retains KDE’s website, source and donation links. It omits Report Bug so issues with the fork do not go to KDE. There is no replacement tracker.
+The M5 follow-up in `app/plait/connect/ui/About.kt` reflows the offline licences and dependency notices at paragraph boundaries. The packaged report remains unchanged. About retains KDE’s website, source and donation links. It omits Report Bug so issues with the fork do not go to KDE. There is no replacement tracker. Nothing in the app sends bug reports to KDE: `ui/about/ApplicationAboutData.kt` drops KDE's `bugURL`, and the About KDE page leaves out KDE's "Report Bugs or Wishes" section (`about_kde_report_bugs_or_wishes` stays in the string resources, unused, so translations merge cleanly). About's authors and KDE links are on the Acknowledgements page (`ui/about/AcknowledgementsActivity.kt`), with a line saying Connect is not affiliated with KDE.
 
 ### M6 path ledger
 

@@ -88,8 +88,9 @@ internal fun Acknowledgements(data: AboutData, open: (String) -> Unit) {
 internal fun KdeCommunity() {
     Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        for (id in listOf(R.string.about_kde_about, R.string.about_kde_report_bugs_or_wishes,
-            R.string.about_kde_join_kde, R.string.about_kde_support_kde)) {
+        // KDE's "Report Bugs or Wishes" section is left out: it sends reports to KDE's tracker, and
+        // Connect's bugs are not KDE Connect's to receive
+        for (id in listOf(R.string.about_kde_about, R.string.about_kde_join_kde, R.string.about_kde_support_kde)) {
             Text(AnnotatedString.fromHtml(stringResource(id)), style = MaterialTheme.typography.bodyLarge)
         }
     }
