@@ -1,98 +1,69 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2018 Nicolas Fella <nicolas.fella@gmx.de>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
  */
 package org.kde.kdeconnect.plugins.systemvolume
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.ListAdapter
+import androidx.compose.runtime.*
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.fragment.app.Fragment
+import app.plait.connect.ui.*
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseFragment
-import org.kde.kdeconnect.extensions.setupBottomPadding
 import org.kde.kdeconnect.helpers.calculateNewVolume
 import org.kde.kdeconnect.plugins.mpris.VolumeKeyListener
 import org.kde.kdeconnect.plugins.systemvolume.SystemVolumePlugin.SinkListener
-import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ListItemSystemvolumeBinding
-import org.kde.kdeconnect_tp.databinding.SystemVolumeFragmentBinding
 
-class SystemVolumeFragment : BaseFragment<SystemVolumeFragmentBinding>(),
-    Sink.UpdateListener, SinkListener, VolumeKeyListener {
-
+class SystemVolumeFragment : Fragment(), Sink.UpdateListener, SinkListener, VolumeKeyListener {
     private lateinit var plugin: SystemVolumePlugin
-    private lateinit var recyclerAdapter: RecyclerSinkAdapter
-    private var tracking = false
+    private var outputs by mutableStateOf<List<AudioOutput>>(emptyList())
+    private var observed = emptyList<Sink>()
 
-    override fun onInflateBinding(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): SystemVolumeFragmentBinding {
-        return SystemVolumeFragmentBinding.inflate(inflater, container, false)
-    }
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) =
+        ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+        }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val deviceId = arguments?.getString(EXTRA_DEVICE_ID)!!
-        recyclerAdapter = RecyclerSinkAdapter()
-        binding.audioDevicesRecycler.apply {
-            layoutManager = LinearLayoutManager(requireContext())
-            addItemDecoration(ItemGapDecoration(resources.getDimensionPixelSize(R.dimen.activity_vertical_margin)))
-            adapter = recyclerAdapter
-            setupBottomPadding()
-        }
-        val device = KdeConnect.getInstance().getDevice(deviceId)
-        setActionBarText(getString(R.string.open_mpris_controls), device?.name)
-        plugin = device?.getPlugin<SystemVolumePlugin>() ?: return
-        registerPluginHandlers()
+        val id = requireArguments().getString(EXTRA_DEVICE_ID)
+        val volume = KdeConnect.getInstance().getDevice(id)?.getPlugin<SystemVolumePlugin>()
+        (view as ComposeView).setContent { ToolTheme { Outputs(outputs, volume) } }
+        plugin = volume ?: return
+        plugin.addSinkListener(this)
         sinksChanged()
         plugin.requestSinkList()
     }
 
     override fun onDestroyView() {
-        unregisterPluginHandlers()
+        if (::plugin.isInitialized) plugin.removeSinkListener(this)
+        observed.forEach { it.removeListener(this) }
+        observed = emptyList()
         super.onDestroyView()
     }
 
-    @SuppressLint("NotifyDataSetChanged")
     override fun updateSink(sink: Sink) {
-        // Don't set progress while the slider is moved
-        if (!tracking) {
-            requireActivity().runOnUiThread {
-                if (::recyclerAdapter.isInitialized) {
-                    recyclerAdapter.notifyDataSetChanged()
-                }
-            }
-        }
-    }
-
-    private fun registerPluginHandlers() {
-        plugin.addSinkListener(this@SystemVolumeFragment)
-    }
-
-    private fun unregisterPluginHandlers() {
-        if (::plugin.isInitialized) {
-            plugin.removeSinkListener(this@SystemVolumeFragment)
-        }
+        activity?.runOnUiThread { if (view != null) render() }
     }
 
     override fun sinksChanged() {
-        if (!::plugin.isInitialized || !::recyclerAdapter.isInitialized) {
-            return
+        activity?.runOnUiThread {
+            if (view == null) return@runOnUiThread
+            observed.forEach { it.removeListener(this) }
+            observed = plugin.sinks.toList()
+            observed.forEach { it.addListener(this) }
+            render()
         }
-        val sinks = plugin.sinks.toList()
-        for (sink in sinks) {
-            sink.addListener(this@SystemVolumeFragment)
-        }
-        requireActivity().runOnUiThread {
-            recyclerAdapter.submitList(sinks)
-        }
+    }
+
+    private fun render() {
+        outputs = observed.map { AudioOutput(it.name, it.description, it.volume, it.maxVolume, it.mute, it.isDefault) }
     }
 
     override fun onVolumeUp() {
@@ -119,19 +90,6 @@ class SystemVolumeFragment : BaseFragment<SystemVolumeFragmentBinding>(),
         if (defaultSink.volume == newVolume) return
 
         plugin.sendVolume(defaultSink.name, newVolume)
-    }
-
-    private inner class RecyclerSinkAdapter : ListAdapter<Sink, SinkItemHolder>(SinkItemCallback()) {
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SinkItemHolder {
-            val viewBinding = ListItemSystemvolumeBinding.inflate(layoutInflater, parent, false)
-            return SinkItemHolder(viewBinding, plugin) { isUserTracking -> tracking = isUserTracking }
-        }
-
-        override fun onBindViewHolder(holder: SinkItemHolder, position: Int) {
-            val sink = getItem(position)
-            holder.bind(sink)
-        }
     }
 
     companion object {

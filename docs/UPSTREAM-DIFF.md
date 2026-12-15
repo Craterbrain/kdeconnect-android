@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect fork merge ledger
 
-Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M3. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
+Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M4. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
 
 ## M2 upstream changes
 
@@ -116,6 +116,45 @@ Path | Reason
 - Disabling Presenter and Ping on the desktop removed them from its loaded plugins but Android still reported compatible actions after reconnect. The UI can only use the capabilities and callbacks exposed by KDE Connect. Both desktop plugins were restored. Missing and receive-only cases are covered in unit tests.
 - A temporary localhost relay carried the real encrypted emulator connection so it could be interrupted without stopping the desktop daemon. Detail and Run Command both showed recovery and returned to live controls on reconnect. Removed the relay and emulator UDP forwarding.
 - Files prefixed `fixture-` used temporary presentation inputs for the pre-Android 11 folder setup, TV microphone rationale, battery and mobile signal with a reduced action set, no actions and clipboard feedback. No clipboard contents were sent for this check. Fixture code is absent from the source and final APK. The `runtime-` images show Android's own contacts prompt.
+
+## M4 upstream changes
+
+- `src/main/java/org/kde/kdeconnect/plugins/clipboard/ClipboardPlugin.kt` retains the Plait snackbar for ClipboardFeedback hosts and restores the upstream short confirmation toast for every other host.
+
+Other paths below are relative to `src/main/java/org/kde/kdeconnect/plugins/` except where noted.
+
+Path | Reason
+---|---
+`clipboard/ClipboardFloatingActivity.kt` | Replace the invisible XML button with a transparent Plait composition. Keep the focus callback, optional system toast and immediate finish.
+`digitizer/DigitizerActivity.kt` | Host the app bar, finger modifier and loss overlay. Retain session dimensions, DPI, corner preferences, event forwarding and shutdown. Back exits fullscreen only while fullscreen is active.
+`digitizer/DrawingPadView.kt` | Take grid and surface colours from Plait instead of Material view attributes. Stylus, finger, hover and pressure calculations are unchanged.
+`src/main/res/layout/activity_digitizer.xml` (repository root) | Keep split motion dispatch between the drawing surface and button. Replace old toolbar and FAB with Compose hosts.
+`findmyphone/FindMyPhoneActivity.kt` | Use the ringing screen with bottom dismissal. Retain the window flags, playback, flashlight and notification lifecycle.
+`mousepad/BigscreenActivity.kt` | Render the TV control pad and conditional buttons. Reuse recognition, microphone permission and pad navigation.
+`mousepad/ComposeSendActivity.kt` | Bind the editor to the existing cached draft, clear and send actions.
+`mousepad/MousePadActivity.kt` | Embed the existing key connection and feed pad events into the original detectors. Keep gyro, preferences, pointer acceleration, drag and keyboard lifetimes.
+`mousepad/SendKeystrokesToHostActivity.kt` | Replace the legacy list and editor. Retain MIME, preference, safety and single-device gates. Editing cancels pending auto-send. The confirmation omits the text.
+`mpris/MprisActivity.kt` | Use a Plait bar, pager and segmented selector. The existing fragment adapter still routes volume keys to the selected page.
+`mpris/MprisNowPlayingFragment.kt` | Present player callbacks, progress, artwork and capability-aware controls in Compose. Retain activity visibility, media session selection, time preference, browser handoff and handler removal.
+`systemvolume/SystemVolumeFragment.kt` | Adapt sink callbacks to output cards, remove old sink listeners on replacement and teardown, preserve default-sink volume keys.
+`presenter/PresenterActivity.kt` | Pass the existing sensor listener, preferences and media controls to Plait slides, timer and zoom. Release the pointer on up, cancellation or disposal.
+`runcommand/RunCommandActivity.kt` | Host the command UI, preserve URI construction, clipboard and platform pin support. Use the Design terminal glyph for the shortcut.
+`runcommand/RunCommandScreen.kt` | Retire the upstream Compose screen. The callback registration, output and menu UI now live in CommandTools.
+`runcommand/RunCommandUrlActivity.kt` | Present invalid, missing, unpaired, unavailable or unsupported targets with a close action. Valid links still run by key, vibrate and finish.
+
+### M4 fork files and merge checks
+
+- In `src/main/java/app/plait/connect/ui/`, `ToolScreen.kt` hosts shared bars, menus, connection recovery and the alarm. `MediaTools.kt`, `InputTools.kt`, `DrawingTools.kt`, `PresenterTools.kt` and `CommandTools.kt` own tool presentation. Additional strings are in `src/main/res/values/tools.xml`. Checked glyphs against Design's icon list, including `volume_off` for muted outputs. No dependency or Design changes.
+- At the next merge compare plugin callbacks, hardware volume routing, input lifetimes, shortcut URI and alarm flags. Keep the existing pager ID when removing unused layouts in M7. The old sink holder and other inactive views can be removed then. Tool settings still use the M5 destinations.
+
+### M4 verification
+
+- `./gradlew assembleDebug` and `./gradlew testDebugUnitTest` passed with 151 tests and zero failures, errors or skips. Installed the final debug APK on plait36. Reviewed 30 light/dark pairs at 1008 × 2244 in [shots/m4](shots/m4/).
+- Used the installed KDE Connect desktop daemon in a separate D-Bus session, X display and temporary home paired as Studio. A temporary NAT relay forwarded discovery. VLC played silent local media on a temporary audio sink. Confirmed pause, resume, seek, player volume, hardware volume and system output volume and mute through desktop state. The normal output stayed selected.
+- A desktop test window recorded pointer movement, all three mouse clicks, wheel and two-finger scroll events, keyboard input, composed text and the keystroke share target. Presenter advanced slide 1 to 2. A temporary Android instrumentation APK sent a two-finger gesture and opened the private TV activity against the real mouse plugin. The right arrow reached the desktop. The digitizer received emulated finger and stylus input in the AVD. Physical pen pressure and gyro motion were not measured.
+- Used desktop command setup to run a harmless echo/sleep command from the list and again via its URL. Confirmed both completions in the desktop log. Verified the missing-device error. The desktop did not advertise command output, the launcher did not offer pinning and the emulator lacked speech recognition. The eight `fixture-` PNGs show running output, the pin menu, hidden mouse buttons and the microphone rationale using temporary inputs. No real pin, voice transcription or remote stop was verified. The transparent clipboard focus window has no screen to capture. No personal clipboard content was sent manually.
+- Rang the emulator from the desktop in the foreground and with the screen asleep. Found it dismissed the alarm and Android recorded stopped playback. Dropped the relayed connection with the player sheet open and while holding the presenter pointer. The sheet closed, controls were covered, and playback worked again on reconnect. Checked sensor and presenter session cleanup after leaving.
+- Removed the instrumentation APK, temporary peer, relay, audio sink and isolated test session. Restored the AVD keyboard setting, reconnected the original desktop and removed UDP forwarding. No fixture hooks or test credentials ship.
 
 ## Merging the next upstream tag
 

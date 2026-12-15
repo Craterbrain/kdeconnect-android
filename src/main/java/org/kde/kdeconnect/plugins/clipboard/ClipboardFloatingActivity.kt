@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2020 Anjani Kumar <anjanik012@gmail.com>
  * SPDX-FileCopyrightText: 2021 Ilmaz Gumerov <ilmaz1309@gmail.com>
  *
@@ -12,7 +13,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import android.widget.Toast
+import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import app.plait.design.PlaitTheme
 import org.kde.kdeconnect_tp.R
 
 /*
@@ -51,7 +54,7 @@ class ClipboardFloatingActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_clipboard_floating)
+        setContent { PlaitTheme { /* Transparent focus window. */ } }
         val wlp = window.attributes
         wlp.dimAmount = 0f
         wlp.flags = WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or

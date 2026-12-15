@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2021 Daniel Weigl <DanielWeigl@gmx.at>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -9,38 +10,28 @@ package org.kde.kdeconnect.plugins.mousepad
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.*
 import androidx.preference.PreferenceManager
+import app.plait.connect.ui.*
 import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
-import org.kde.kdeconnect.extensions.setupBottomPadding
 import org.kde.kdeconnect.helpers.SafeTextChecker
-import org.kde.kdeconnect.ui.list.DeviceItem
-import org.kde.kdeconnect.ui.list.ListAdapter
-import org.kde.kdeconnect.ui.list.SectionItem
 import org.kde.kdeconnect_tp.R
-import org.kde.kdeconnect_tp.databinding.ActivitySendkeystrokesBinding
 
-class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>() {
+class SendKeystrokesToHostActivity : AppCompatActivity() {
 
     private var contentIsOkay: Boolean = false
 
-    private val lazyBinding by lazy { ActivitySendkeystrokesBinding.inflate(layoutInflater) }
-
-    override val binding: ActivitySendkeystrokesBinding
-        get() = lazyBinding
-
-    override val isScrollable: Boolean = true
+    private var draft by mutableStateOf("")
+    private var peers by mutableStateOf<List<Device>>(emptyList())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.setDisplayShowHomeEnabled(true)
-
-        binding.devicesList.setupBottomPadding()
+        tool(R.string.sendkeystrokes_textbox_hint) {
+            SendKeys(draft, { draft = it; contentIsOkay = false }, peers, ::deviceClicked)
+        }
     }
 
     override fun onStart() {
@@ -56,7 +47,7 @@ class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>
 
             if ("text/x-keystrokes" == type) {
                 val toSend = intent.getStringExtra(Intent.EXTRA_TEXT)
-                binding.textToSend.setText(toSend)
+                draft = toSend.orEmpty()
 
                 // if the preference send_safe_text_immediately is true, we will check if exactly one
                 // device is connected and send the text to it without user confirmation, to make sending of
@@ -103,8 +94,7 @@ class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>
     }
 
     private fun sendKeys(deviceId: Device) {
-        val text = binding.textToSend.text
-        val toSend = text?.toString()?.trim() ?: ""
+        val toSend = draft.trim()
         if (toSend.isNotEmpty()) {
             val plugin = KdeConnect.getInstance().getDevicePlugin(deviceId.deviceId, MousePadPlugin::class.java)
             if (plugin == null) {
@@ -114,33 +104,16 @@ class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>
             plugin.sendText(toSend)
             Toast.makeText(
                 applicationContext,
-                getString(R.string.sendkeystrokes_sent_text, toSend, deviceId.name),
+                getString(R.string.tool_sent, deviceId.name),
                 Toast.LENGTH_SHORT
             ).show()
         }
     }
 
     private fun updateDeviceList() {
-        val devices = KdeConnect.getInstance().devices.values
-        val devicesList = ArrayList<Device>()
-        val items = ArrayList<ListAdapter.Item>()
-
-        val section = SectionItem(getString(R.string.sendkeystrokes_send_to))
-        items.add(section)
-
-        for (d in devices) {
-            if (d.isReachable && d.isPaired) {
-                devicesList.add(d)
-                items.add(DeviceItem(d, ::deviceClicked))
-                section.isEmpty = false
-            }
-        }
-
-        binding.devicesList.adapter = ListAdapter(this@SendKeystrokesToHostActivity, items)
-
-        // Configure focus order for Accessibility, for touchpads, and for TV remotes
-        // (allow focus of items in the device list)
-        binding.devicesList.itemsCanFocus = true
+        if (isFinishing) return
+        val devicesList = KdeConnect.getInstance().devices.values.filter { it.isReachable && it.isPaired }
+        peers = devicesList
 
         // only one device is connected and we trust the text to send -> send it and close the activity.
         // Usually we already check it in `onStart` - but if the BackgroundService was not started/connected to the host

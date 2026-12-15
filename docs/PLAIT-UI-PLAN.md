@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect · Android UI migration
 
-Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10 and M3.01–M3.16 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M4–M7 remain pending.
+Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10, M3.01–M3.16 and M4.01–M4.25 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M5–M7 remain pending except for the M6 rows delivered with M4.
 
 ## Surface register
 
@@ -50,6 +50,8 @@ M3.15 | DeviceDisconnectedOverlay | Active tool loses its peer, block unavailabl
 
 ### Remote tools
 
+M4.01–M4.25 complete. Send Keystrokes and Clipboard Floating moved forward from M6 with their original IDs preserved. See the [M4 captures](shots/m4/) and [verification notes](UPSTREAM-DIFF.md#m4-verification) for device coverage and fixture limits. The QS tile, notification actions and widget remain in M6.
+
 ID | Upstream surface | Entry and visible behavior | Backend or platform boundary
 ---|---|---|---
 M4.01 | MprisActivity, activity_mpris, ExtendedFragmentAdapter | Device media or media notification. Player and output tabs, settings, hardware volume | Resolve device, route VolumeKeyListener to active tab and open plugin settings
@@ -69,7 +71,7 @@ M4.14 | DigitizerActivity, activity_digitizer, DrawingPadView, menu_digitizer | 
 M4.15 | RunCommandActivity, RunCommandScreen | Device or foreground action. Commands, empty/setup help and execute | RunCommandPlugin.commandList, add/removeCommandsUpdatedCallback, runCommand
 M4.16 | RunCommandScreen add dialog | Supported peer, request setup and acknowledge instructions | canAddCommand and sendSetupPacket
 M4.17 | RunCommandScreen.OutputCard | Output, no output, stop and clear | Device.canSendPacketType, plugin output state, sendStop and clearOutput
-M4.18 | RunCommandScreen command menu | Copy command URL or pin launcher shortcut | ClipboardManager, ShortcutManagerCompat, commandUrl and device icon
+M4.18 | RunCommandScreen command menu | Copy command URL or pin launcher shortcut | ClipboardManager, ShortcutManagerCompat, commandUrl and Plait terminal shortcut icon
 M4.19 | RunCommandUrlActivity, programmatic TextView | Pinned shortcut, VIEW or NFC NDEF kdeconnect://runcommand. Error for missing, unpaired, offline or disabled peer | Resolve peer and plugin, runCommand by key, success vibration and finish
 M4.20 | FindMyPhoneActivity, activity_find_my_phone | Incoming ring, lock-screen alarm and Found it | FindMyPhonePlugin.startPlaying/startFlashing, hideNotification, stopPlaying/stopFlashing on exit
 
@@ -141,9 +143,9 @@ M6.02 | ShareChooserTargetService | Legacy direct-share chooser targets | Filter
 M6.03 | SharePlugin, xml/shortcuts (main and debug) | Dynamic direct-share peer targets and disabled label | ShortcutManagerCompat, device ID, existing category, MainActivity launcher intent and ShareActivity share-target mapping
 M6.04 | SendFileActivity | Device or notification, Android multiple file picker, cancellation | ACTION_GET_CONTENT, SharePlugin.sendFiles on worker, retain activity until URI streams open
 M6.05 | SharePlugin and CompositeReceiveFileJob | Incoming URL or auto-open file, Android handler or fallback | ACTION_VIEW, IntentHelper, FileProvider URI and read grant
-M6.06 | SendKeystrokesToHostActivity, activity_sendkeystrokes, list_item_category, list_item_device_entry | SEND text/x-keystrokes, review/edit and select host or safe immediate delivery | Preference gates, SafeTextChecker, single reachable peer check, list callback and MousePadPlugin.sendText
+M6.06 | **Delivered in M4** · SendKeystrokesToHostActivity, activity_sendkeystrokes, list_item_category, list_item_device_entry | SEND text/x-keystrokes, review/edit and select host or safe immediate delivery | Preference gates, SafeTextChecker, single reachable peer check, list callback and MousePadPlugin.sendText
 M6.07 | ClipboardTileService | Quick Settings tile, availability and tap | Paired reachable devices, startActivityAndCollapse with ClipboardFloatingActivity
-M6.08 | ClipboardFloatingActivity, activity_clipboard_floating | Tile or foreground action, transparent focus window | ClipboardListener.instance.onClipboardChanged on focus, optional confirmation, finish
+M6.08 | **Delivered in M4** · ClipboardFloatingActivity, activity_clipboard_floating | Tile or foreground action, transparent focus window | ClipboardListener.instance.onClipboardChanged on focus, optional confirmation, finish
 M6.09 | RunCommandWidgetConfigActivity, widget_remote_command_plugin_dialog, DeviceItem | New widget/title tap, paired picker and empty state | Save peer per EXTRA_APPWIDGET_ID, updateAppWidget and return result or cancellation
 M6.10 | RunCommandWidgetProvider, remotecommandplugin_widget, widget_remotecommandplugin | Widget preview, title, missing peer, offline, disabled or empty list | AppWidgetManager, load/delete widget preferences, title configuration intent and RemoteViews adapter
 M6.11 | CommandsRemoteViewsService and RunCommandWidgetDataProvider, list_item_entry | Widget command rows and tap | commandList, fill-in intent to provider, resolve plugin and runCommand
@@ -178,7 +180,7 @@ M3.16 | ClipboardPlugin | Device clipboard sent | propagateClipboard after readi
 M4.21 | MousePadActivity | Keyboard unavailable from keyboard or compose | isKeyboardEnabled false
 M4.22 | ComposeSendActivity | Peer unavailable on send | Device reachability
 M4.23 | MprisNowPlayingFragment | Cannot open URL | Missing handler or launch failure
-M4.24 | SinkItemHolder | Long press shows full sink name | Sink.name
+M4.24 | SinkItemHolder | Long press or Info opens the full sink name sheet | Sink.name
 M4.25 | RunCommandActivity | Command link copied | Clipboard write
 M5.37 | SettingsFragment | Invalid name snackbar | Blank name rejected
 M5.38 | SettingsFragment | No file browser for logs | Document launcher failure
@@ -187,15 +189,15 @@ M5.40 | FindMyPhoneSettingsFragment | Camera explanation | Flashlight permission
 M5.41 | FindMyPhoneSettingsFragment | Open app settings for camera | Permission denial path
 M5.42 | AboutScreen | Version copied | Clipboard write
 M6.32 | PingPlugin | Incoming ping text | POST_NOTIFICATIONS unavailable
-M6.33 | ClipboardFloatingActivity | Clipboard sent | KEY_SHOW_TOAST on focus
+M6.33 | **Delivered in M4** · ClipboardFloatingActivity | Clipboard sent | KEY_SHOW_TOAST on focus
 M6.34 | SendFileActivity | No file browser | Picker launch failure
 M6.35 | ShareActivity | Unknown device | getDevice missing
 M6.36 | ShareActivity | Peer unreachable | Offline non-URL share
 M6.37 | ShareActivity | Delivery deferred | URL set stored
 M6.38 | SharePlugin | Received text saved | ClipboardManager.setPrimaryClip
-M6.39 | SendKeystrokesToHostActivity | Keystrokes disabled | Preference check
-M6.40 | SendKeystrokesToHostActivity | Wrong data | MIME check
-M6.41 | SendKeystrokesToHostActivity | Sent confirmation | sendText, avoid echoing sensitive text in new copy
+M6.39 | **Delivered in M4** · SendKeystrokesToHostActivity | Keystrokes disabled | Preference check
+M6.40 | **Delivered in M4** · SendKeystrokesToHostActivity | Wrong data | MIME check
+M6.41 | **Delivered in M4** · SendKeystrokesToHostActivity | Sent confirmation | sendText, avoid echoing sensitive text in new copy
 M6.42 | RemoteKeyboardService | No connection | Settings with zero instances or disconnected status key
 M6.43 | RemoteKeyboardService | Multiple connections | Settings with several instances
 M6.44 | RemoteKeyboardService | Connected | Status key and isConnected

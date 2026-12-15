@@ -13,6 +13,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.widget.Toast
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
@@ -143,7 +144,11 @@ class ClipboardPlugin : Plugin() {
                 val content = item.coerceToText(this.context).toString()
                 // Don't check if the content is sensitive, just send it
                 this.propagateClipboard(content)
-                (host as? app.plait.connect.ui.ClipboardFeedback)?.clipboardSent()
+                if (host is app.plait.connect.ui.ClipboardFeedback) {
+                    host.clipboardSent()
+                } else {
+                    Toast.makeText(context, R.string.pref_plugin_clipboard_sent, Toast.LENGTH_SHORT).show()
+                }
             }
         }
     }

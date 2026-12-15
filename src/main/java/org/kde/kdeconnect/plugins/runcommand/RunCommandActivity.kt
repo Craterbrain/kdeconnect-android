@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2015 Aleix Pol Gonzalez <aleixpol@kde.org>
  * SPDX-FileCopyrightText: 2015 Albert Vaca Cintora <albertvaka@gmail.com>
  * SPDX-FileCopyrightText: 2026 Johann Specht <sajeg.dev@gmail.com>
@@ -12,7 +13,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
-import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.platform.Clipboard
@@ -22,6 +22,8 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
+import app.plait.connect.ui.*
+import app.plait.design.PlaitIcon
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,24 +46,12 @@ class RunCommandActivity : AppCompatActivity() {
 
         commandList.addAll(plugin.commandList)
 
-        setContent {
-            val clipboardManager = LocalClipboard.current
-
-            RunCommandScreen(
-                plugin = plugin,
-                device = plugin.device,
-                commandList = commandList,
-                onBackPressedDispatcher = onBackPressedDispatcher,
-                onCopyUrlToClipboard = {
-                    copyCommandToClipboard(plugin.device, it, clipboardManager)
-                },
-                onAddToHomeScreen = if (ShortcutManagerCompat.isRequestPinShortcutSupported(this)) {
+        tool(R.string.connect_commands, plugin.device) {
+            val clipboard = LocalClipboard.current
+            Commands(plugin, commandList, { copyCommandToClipboard(plugin.device, it, clipboard) },
+                if (ShortcutManagerCompat.isRequestPinShortcutSupported(this@RunCommandActivity)) {
                     { addCommandToHomeScreen(plugin.device, it) }
-                } else null,
-                onUpdate = {
-                    updateList()
-                }
-            )
+                } else null, ::updateList)
         }
     }
 
@@ -92,7 +82,7 @@ class RunCommandActivity : AppCompatActivity() {
         )
         val shortcut = ShortcutInfoCompat.Builder(this, "runcommand-${device.deviceId}-${command.key}")
             .setIntent(intent)
-            .setIcon(IconCompat.createWithResource(this, device.deviceType.toShortcutDrawableId()))
+            .setIcon(IconCompat.createWithResource(this, PlaitIcon.Terminal))
             .setShortLabel(command.name)
             .build()
         ShortcutManagerCompat.requestPinShortcut(this, shortcut, null)

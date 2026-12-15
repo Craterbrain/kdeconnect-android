@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2025 Martin Sh <hemisputnik@proton.me>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -9,14 +10,11 @@ package org.kde.kdeconnect.plugins.digitizer
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
-import com.google.android.material.R
-import com.google.android.material.color.MaterialColors
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -32,12 +30,10 @@ class DrawingPadView(context: Context, attrs: AttributeSet?) : View(context, att
     val gridOffset = mmToPixels(2.5f)
 
     val backgroundPaint = Paint().apply {
-        color = MaterialColors.getColor(this@DrawingPadView, R.attr.colorSurfaceContainer, Color.WHITE)
         style = Paint.Style.FILL
     }
 
     val linePaint = Paint().apply {
-        color = MaterialColors.getColor(this@DrawingPadView, R.attr.colorOutlineVariant, Color.WHITE)
         style = Paint.Style.STROKE
         strokeWidth = 1.0f
     }

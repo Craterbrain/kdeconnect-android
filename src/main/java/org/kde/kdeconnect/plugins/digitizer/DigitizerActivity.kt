@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2025 Martin Sh <hemisputnik@proton.me>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -9,30 +10,30 @@ package org.kde.kdeconnect.plugins.digitizer
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.Gravity
-import android.view.Menu
-import android.view.MenuItem
-import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
+import androidx.compose.runtime.*
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import app.plait.connect.ui.*
+import kotlin.math.roundToInt
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.base.BaseActivity
 import org.kde.kdeconnect.extensions.viewBinding
 import org.kde.kdeconnect.ui.PluginSettingsActivity
-import org.kde.kdeconnect.ui.compose.components.addDeviceDisconnectedOverlay
+import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect_tp.databinding.ActivityDigitizerBinding
-import kotlin.math.roundToInt
 
 class DigitizerActivity : BaseActivity<ActivityDigitizerBinding>(), DrawingPadView.EventListener {
     override val binding: ActivityDigitizerBinding by viewBinding(ActivityDigitizerBinding::inflate)
 
     private lateinit var fullscreenBackCallback: OnBackPressedCallback
 
+    private var touching by mutableStateOf(false)
     private lateinit var plugin: DigitizerPlugin
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,30 +41,21 @@ class DigitizerActivity : BaseActivity<ActivityDigitizerBinding>(), DrawingPadVi
 
         plugin = KdeConnect.getInstance().getDevicePlugin<DigitizerPlugin>(intent.getStringExtra(EXTRA_DEVICE_ID))
             ?: return finish()
-        binding.root.addDeviceDisconnectedOverlay(plugin.device)
-
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
-        supportActionBar!!.setDisplayShowHomeEnabled(true)
-
         binding.drawingPad.eventListener = this
-
-        @SuppressLint("ClickableViewAccessibility")
-        binding.buttonDraw.setOnTouchListener { _, event ->
-            when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    binding.drawingPad.fingerTouchEventsEnabled = true
-                    true
+        binding.toolBar.setContent {
+            ToolTheme {
+                DrawingBar(binding.drawingPad, { onBackPressedDispatcher.onBackPressed() }, ::enableFullscreen) {
+                    startActivity(PluginSettingsActivity.createIntent(this, plugin.device.deviceId, plugin.pluginKey))
                 }
-                MotionEvent.ACTION_UP -> {
-                    binding.drawingPad.fingerTouchEventsEnabled = false
-                    true
-                }
-                else -> false
             }
         }
-
-        fullscreenBackCallback = onBackPressedDispatcher.addCallback(this) {
+        binding.buttonDraw.setContent {
+            ToolTheme {
+                DrawModifier(touching) { binding.drawingPad.fingerTouchEventsEnabled = it }
+            }
+        }
+        binding.disconnected.setContent { DeviceDisconnectedOverlay(plugin.device) }
+        fullscreenBackCallback = onBackPressedDispatcher.addCallback(this, enabled = false) {
             disableFullscreen()
         }
     }
@@ -72,7 +64,7 @@ class DigitizerActivity : BaseActivity<ActivityDigitizerBinding>(), DrawingPadVi
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
         windowInsetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
 
-        supportActionBar!!.hide()
+        binding.toolBar.visibility = View.GONE
         windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
 
         fullscreenBackCallback.isEnabled = true
@@ -82,15 +74,10 @@ class DigitizerActivity : BaseActivity<ActivityDigitizerBinding>(), DrawingPadVi
         val windowInsetsController = WindowCompat.getInsetsController(window, window.decorView)
         windowInsetsController.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
 
-        supportActionBar!!.show()
+        binding.toolBar.visibility = View.VISIBLE
         windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
 
         fullscreenBackCallback.isEnabled = false
-    }
-
-    override fun onSupportNavigateUp(): Boolean {
-        onBackPressedDispatcher.onBackPressed()
-        return true
     }
 
     override fun onStart() {
@@ -107,9 +94,7 @@ class DigitizerActivity : BaseActivity<ActivityDigitizerBinding>(), DrawingPadVi
         }
 
         val prefHideDrawButton = plugin.preferences.getBoolean(getString(R.string.digitizer_preference_key_hide_draw_button), false)
-        if (prefHideDrawButton) {
-            binding.buttonDraw.visibility = View.GONE
-        }
+        binding.buttonDraw.visibility = if (prefHideDrawButton) View.GONE else View.VISIBLE
 
         binding.buttonDraw.layoutParams = (binding.buttonDraw.layoutParams as FrameLayout.LayoutParams).also {
             @SuppressLint("RtlHardcoded")
@@ -129,32 +114,12 @@ class DigitizerActivity : BaseActivity<ActivityDigitizerBinding>(), DrawingPadVi
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        val inflater = menuInflater
-        inflater.inflate(R.menu.menu_digitizer, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.menu_fullscreen -> {
-                enableFullscreen()
-                true
-            }
-            R.id.menu_open_settings -> {
-                startActivity(PluginSettingsActivity.createIntent(this, plugin.device.deviceId, DigitizerPlugin::class.java.simpleName))
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
-        }
-    }
-
     override fun onToolEvent(event: ToolEvent) {
         plugin.reportEvent(event)
     }
 
     override fun onFingerTouchEvent(touching: Boolean) {
-        binding.buttonDraw.isEnabled = touching
+        this.touching = touching
     }
 
     companion object {

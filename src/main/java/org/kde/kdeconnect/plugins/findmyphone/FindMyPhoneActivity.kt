@@ -1,4 +1,5 @@
 /* SPDX-FileCopyrightText: 2018 Nicolas Fella <nicolas.fella@gmx.de>
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2015 David Edmundson <david@davidedmundson.co.uk>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -8,25 +9,16 @@ package org.kde.kdeconnect.plugins.findmyphone
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import app.plait.connect.ui.*
 import org.kde.kdeconnect.KdeConnect
-import org.kde.kdeconnect.base.BaseActivity
-import org.kde.kdeconnect_tp.databinding.ActivityFindMyPhoneBinding
+import org.kde.kdeconnect_tp.R
 
-class FindMyPhoneActivity : BaseActivity<ActivityFindMyPhoneBinding>() {
+class FindMyPhoneActivity : AppCompatActivity() {
     private lateinit var deviceId: String
-
-    override val binding: ActivityFindMyPhoneBinding by lazy {
-        ActivityFindMyPhoneBinding.inflate(layoutInflater)
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        setSupportActionBar(binding.toolbarLayout.toolbar)
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(true)
-            setDisplayShowHomeEnabled(true)
-        }
 
         deviceId = intent.getStringExtra(EXTRA_DEVICE_ID)
             ?: return finish()
@@ -44,7 +36,7 @@ class FindMyPhoneActivity : BaseActivity<ActivityFindMyPhoneBinding>() {
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
-        binding.bFindMyPhone.setOnClickListener { finish() }
+        tool(R.string.findmyphone_title) { Ringing { finish() } }
     }
 
     override fun onStart() {
