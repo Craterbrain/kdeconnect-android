@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">將鍵盤輸入傳送到主機</string>
   <string name="sendkeystrokes_disabled_toast">傳送鍵盤輸入的功能已停用 - 可在「設定」中啟用</string>
   <string name="sendkeystrokes_wrong_data">無效的 mime 類型 - 必須為「text/x-keystrokes」</string>
-  <string name="sendkeystrokes_sent_text">已將按鍵組合 %1$s 傳送到裝置 %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">此模組允許其他應用程式分享文字片段如同鍵盤輸入，並將其傳送到已連結的主機</string>
   <string name="sendkeystrokes_pref_category_title">傳送鍵盤輸入</string>
   <string name="sendkeystrokes_pref_enabled">啟用鍵盤輸入傳送</string>
@@ -204,7 +203,7 @@
   </string-array>
   <string name="mpris_notifications_explanation">需要通知權限才能在通知欄中顯示遠端媒體</string>
   <string name="mpris_notification_settings_title">顯示媒體控制通知</string>
-  <string name="mpris_notification_settings_summary">無需開啟 KDE Con​​nect 即可控制您的媒體播放器</string>
+  <string name="mpris_notification_settings_summary">無需開啟 Connect 即可控制您的媒體播放器</string>
   <string name="share_to">分享給…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="unreachable_device_url_share_text">若分享網址 (URL) 到無法存取的裝置，將在該裝置變得可存取後再傳送過去。\n\n</string>
@@ -245,7 +244,7 @@
   <string name="sftp_action_mode_menu_delete">刪除</string>
   <string name="sftp_no_storage_locations_configured">未設定存放位置</string>
   <string name="sftp_saf_permission_explanation">要遠端存取檔案，您必須設定存放位置</string>
-  <string name="sftp_manage_storage_permission_explanation">要允許遠端存取此裝置上的檔案，您需要允許 KDE Con​​nect 可以管理儲存空間。</string>
+  <string name="sftp_manage_storage_permission_explanation">要允許遠端存取此裝置上的檔案，您需要允許 Connect 可以管理儲存空間。</string>
   <string name="sftp_missing_permission_error">缺乏權限：檔案系統存取權</string>
   <string name="sftp_could_not_determine_ip">無法判斷本地 IP 位址</string>
   <string name="no_players_connected">沒有找到播放器</string>
@@ -370,7 +369,7 @@
   <string name="empty_trusted_networks_list_text">您尚未加入任何可信任網路</string>
   <string name="allow_all_networks_text">全部允許</string>
   <string name="location_permission_needed_title">需要權限</string>
-  <string name="bluetooth_permission_needed_desc">KDE Con​​nect 需要連線到附近裝置的權限，以便在 KDE Con​​nect 中使用藍牙進行配對。</string>
+  <string name="bluetooth_permission_needed_desc">Connect 需要連線到附近裝置的權限，以便在 Connect 中使用藍牙進行配對。</string>
   <string name="location_permission_needed_desc">Connect 需要背景位置權限，才能在背景執行時也能知道您目前所連線的 WiFi 網路。這是因為您週遭的 WiFi 網路名稱可以被用來推斷您的位置，即使這不是 Connect 在做的事情。</string>
   <string name="mpris_open_url">繼續在此播放</string>
   <string name="cant_open_url">無法開啟 URL 以繼續播放</string>
@@ -419,12 +418,10 @@
   <string name="about">關於</string>
   <string name="authors">作者群</string>
   <string name="thanks_to">感謝</string>
-  <string name="easter_egg">Easter Egg</string>
   <string name="version">版本 %s</string>
   <string name="about_kde">關於 KDE</string>
   <string name="kde_be_free">KDE ─ 擁抱自由！</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">輕點這裡來打字</string>
   <string name="clear_compose">清除</string>
   <string name="send_compose">傳送</string>

@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Enviar teclas al servidor</string>
   <string name="sendkeystrokes_disabled_toast">Enviar teclas está desactivado - activelo en las preferencias</string>
   <string name="sendkeystrokes_wrong_data">Tipo mime inválido - necesita ser «text/x-keystrokes»</string>
-  <string name="sendkeystrokes_sent_text">%1$s enviado al dispositivo %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Este módulo permite que otras aplicaciones envien fragmentos de texto como teclas al dispositivo conectado</string>
   <string name="sendkeystrokes_pref_category_title">Enviar teclas</string>
   <string name="sendkeystrokes_pref_enabled">Activar el envío de pulsaciones de teclas</string>
@@ -427,12 +426,10 @@
   <string name="about">Acerca de</string>
   <string name="authors">Autores</string>
   <string name="thanks_to">Gracias a</string>
-  <string name="easter_egg">Huevo de Pascua</string>
   <string name="version">Versión %s</string>
   <string name="about_kde">Acerca de KDE</string>
   <string name="kde_be_free">KDE - ¡Sea libre!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Pulse para escribir</string>
   <string name="clear_compose">Borrar</string>
   <string name="send_compose">Enviar</string>

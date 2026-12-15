@@ -56,7 +56,7 @@
   <string name="send_ping">Send pingsignal</string>
   <string name="open_mpris_controls">Mediekontroll</string>
   <string name="remotekeyboard_editing_only_title">Handter eksterne tastetrykk berre ved redigering</string>
-  <string name="remotekeyboard_not_connected">Det finst ikkje noko verksamt tastatursamband (må setjast opp i KDE Connect)</string>
+  <string name="remotekeyboard_not_connected">Det finst ikkje noko verksamt tastatursamband (må setjast opp i Connect)</string>
   <string name="remotekeyboard_connected">Eksternt tastatursamband er verksamt</string>
   <string name="remotekeyboard_multiple_connections">Det finst meir enn eitt eksternt tastatursamband (vel eining å setja opp)</string>
   <string name="open_mousepad">Fjernstyring</string>
@@ -104,7 +104,6 @@
   <string name="sendkeystrokes_textbox_hint">Send tastetrykk til verten</string>
   <string name="sendkeystrokes_disabled_toast">Sending av tastetrykk er slått av. Du kan slå det på i innstillingane.</string>
   <string name="sendkeystrokes_wrong_data">Ugyldig MIME-type – må vera «text/x-keystrokes»</string>
-  <string name="sendkeystrokes_sent_text">Sende %1$s til eininga %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Lèt andre appar dela tekstbitar som tastetrykk, som vert sende til den tilkopla verten</string>
   <string name="sendkeystrokes_pref_category_title">Send tastetrykk</string>
   <string name="sendkeystrokes_pref_enabled">Slå på sending av tastetrykk</string>
@@ -209,7 +208,7 @@
   </string-array>
   <string name="mpris_notifications_explanation">Varslingsløyvet trengst for å visa medieavspeling i varslingssenteret</string>
   <string name="mpris_notification_settings_title">Vis varsling med avspelingskontrollar</string>
-  <string name="mpris_notification_settings_summary">Tillat å kontrollera mediespelarar utan å opna KDE Connect</string>
+  <string name="mpris_notification_settings_summary">Tillat å kontrollera mediespelarar utan å opna Connect</string>
   <string name="share_to">Del til …</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="unreachable_device_url_share_text">Adresser delte til ei utilgjengeleg eining vert leverte når eininga vert tilgjengeleg att.\n\n</string>
@@ -250,7 +249,7 @@
   <string name="sftp_action_mode_menu_delete">Slett</string>
   <string name="sftp_no_storage_locations_configured">Ingen lagringsområde er sette opp</string>
   <string name="sftp_saf_permission_explanation">For å få tilgang til filer over nettet må du setja opp lagringsområde.</string>
-  <string name="sftp_manage_storage_permission_explanation">For fjerntilgang til filer på denne eininga må du gje KDE Connect tilgangsløyve til lagringsområdet.</string>
+  <string name="sftp_manage_storage_permission_explanation">For fjerntilgang til filer på denne eininga må du gje Connect tilgangsløyve til lagringsområdet.</string>
   <string name="sftp_missing_permission_error">Manglar løyve: filsystem-tilgang</string>
   <string name="no_players_connected">Fann ingen spelarar</string>
   <string name="send_files">Send filer</string>
@@ -365,7 +364,7 @@
   <string name="allow_all_networks_text">Tillat alle</string>
   <string name="location_permission_needed_title">Krev utvida løyve</string>
   <string name="bluetooth_permission_needed_desc">Connect treng løyve til å kopla til nærliggjande einingar for å kunna para med einingar via Bluetooth.</string>
-  <string name="location_permission_needed_desc">Connect treng bakgrunns­løyve til sjå den geografiske posisjonen din. Det er for å kunna veta kva Wi-Fi-nettverk du er kopla til sjølv når appen er i bakgrunnen. Ein treng dette løyvet fordi namna på Wi-Fi-nettverk rundt deg òg kan brukast til å finna posisjonen din, sjølv om dette ikkje er det KDE Connect gjer.</string>
+  <string name="location_permission_needed_desc">Connect treng bakgrunns­løyve til sjå den geografiske posisjonen din. Det er for å kunna veta kva Wi-Fi-nettverk du er kopla til sjølv når appen er i bakgrunnen. Ein treng dette løyvet fordi namna på Wi-Fi-nettverk rundt deg òg kan brukast til å finna posisjonen din, sjølv om dette ikkje er det Connect gjer.</string>
   <string name="mpris_open_url">Hald fram avspeling her</string>
   <string name="cant_open_url">Kan ikkje opna adressa for framhald av avspeling</string>
   <string name="bigscreen_home">Heim</string>
@@ -413,12 +412,10 @@
   <string name="about">Om</string>
   <string name="authors">Opphavspersonar</string>
   <string name="thanks_to">Takk til</string>
-  <string name="easter_egg">Påskeegg</string>
   <string name="version">Versjon %s</string>
   <string name="about_kde">Om KDE</string>
   <string name="kde_be_free">KDE – ver fri!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Trykk her for å skriva</string>
   <string name="clear_compose">Tøm</string>
   <string name="send_compose">Send</string>

@@ -96,7 +96,6 @@
   <string name="sendkeystrokes_textbox_hint">Tasteneingaben an Rechner senden</string>
   <string name="sendkeystrokes_disabled_toast">Das Senden von Tasteneingaben ist deaktiviert – aktivieren Sie es in den Einstellungen</string>
   <string name="sendkeystrokes_wrong_data">Ungültiger MIME-Typ – muss „text/x-keystrokes“ sein</string>
-  <string name="sendkeystrokes_sent_text">%1$s an Gerät %2$s gesendet</string>
   <string name="sendkeystrokes_pref_category_summary">Mit diesem Modul können andere Anwendungen Textsegmente als Tastendrücke teilen, die an den verbundenen Rechner gesendet werden</string>
   <string name="sendkeystrokes_pref_category_title">Tasteneingaben senden</string>
   <string name="sendkeystrokes_pref_enabled">Senden von Tasteneingaben aktivieren</string>
@@ -400,12 +399,10 @@
   <string name="about">Über</string>
   <string name="authors">Autoren</string>
   <string name="thanks_to">Dank an</string>
-  <string name="easter_egg">Osterei</string>
   <string name="version">Version %s</string>
   <string name="about_kde">Über KDE</string>
   <string name="kde_be_free">KDE – Freiheit genießen!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Hier tippen, um zu schreiben</string>
   <string name="clear_compose">Leeren</string>
   <string name="send_compose">Senden</string>

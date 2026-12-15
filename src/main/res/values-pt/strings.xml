@@ -82,7 +82,6 @@
   <string name="sendkeystrokes_textbox_hint">Enviar os eventos de teclado para a máquina</string>
   <string name="sendkeystrokes_disabled_toast">O envio de eventos de teclado está desactivado - active-o na configuração</string>
   <string name="sendkeystrokes_wrong_data">O tipo MIME é inválido - precisa de ser \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Foi enviado o %1$s para o dispositivo %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Este módulo permite a outras aplicações partilharem segmentos de texto como eventos de teclado que serão enviados para a máquina ligada</string>
   <string name="sendkeystrokes_pref_category_title">Enviar os Eventos de Teclado</string>
   <string name="sendkeystrokes_pref_enabled">Activar o Envio de Eventos de Teclado</string>
@@ -348,12 +347,10 @@
   <string name="about">Acerca</string>
   <string name="authors">Autores</string>
   <string name="thanks_to">Agradecimentos</string>
-  <string name="easter_egg">Truque Escondido</string>
   <string name="version">Versão %s</string>
   <string name="about_kde">Acerca do KDE</string>
   <string name="kde_be_free">KDE - Seja Livre!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Toque aqui para abrir</string>
   <string name="clear_compose">Limpar</string>
   <string name="send_compose">Enviar</string>

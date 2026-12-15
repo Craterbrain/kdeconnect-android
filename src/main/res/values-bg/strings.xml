@@ -87,7 +87,6 @@
   <string name="sendkeystrokes_textbox_hint">Изпращане на клавишни комбинации към хост</string>
   <string name="sendkeystrokes_disabled_toast">Изпращането на натискания на клавиши е деактивирано - разрешете го в настройките</string>
   <string name="sendkeystrokes_wrong_data">Невалиден тип mime - трябва да бъде \"text/x-keystrokes\"</string>
-  <string name="sendkeystrokes_sent_text">Изпратени %1$s до устройство %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Този модул позволява на други приложения да споделят текстови сегменти като натискания на клавиши, коитоще се изпраща до свързания хост</string>
   <string name="sendkeystrokes_pref_category_title">Изпращане клавишни набирания</string>
   <string name="sendkeystrokes_pref_enabled">Активиране на изпращане на клавишни набирания</string>
@@ -378,12 +377,10 @@
   <string name="about">За програмата</string>
   <string name="authors">Автори</string>
   <string name="thanks_to">Благодарности на</string>
-  <string name="easter_egg">Великденско яйце</string>
   <string name="version">Версия %s</string>
   <string name="about_kde">Относно KDE</string>
   <string name="kde_be_free">KDE - Бъдете свободни!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Докоснете тук, за да въведете</string>
   <string name="clear_compose">Изчистване</string>
   <string name="send_compose">Изпращане</string>

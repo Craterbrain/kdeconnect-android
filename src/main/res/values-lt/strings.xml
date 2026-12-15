@@ -78,7 +78,6 @@
   <string name="sendkeystrokes_textbox_hint">Siųsti klavišų paspaudimus į serverį</string>
   <string name="sendkeystrokes_disabled_toast">Klavišų paspaudimų siuntimas yra išjungtas - įjunkite jį nuostatose</string>
   <string name="sendkeystrokes_wrong_data">Neteisingas mime tipas - turi būti \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">%1$s išsiųstas į įrenginį %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Šis modulis leidžia kitoms programėlėms bendrinti teksto segmentus kaip klavišų paspaudimus, kurie bus išsiųsti į prijungtą serverį</string>
   <string name="sendkeystrokes_pref_category_title">Siųsti klavišų paspaudimus</string>
   <string name="sendkeystrokes_pref_enabled">Įjungti klavišų paspaudimų siuntimą</string>
@@ -354,12 +353,10 @@
   <string name="about">Apie</string>
   <string name="authors">Autoriai</string>
   <string name="thanks_to">Dėkojame</string>
-  <string name="easter_egg">Velykų kiaušinis</string>
   <string name="version">Versija %s</string>
   <string name="about_kde">Apie KDE</string>
   <string name="kde_be_free">KDE – būkite laisvi!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Bakstelėkite čia, norėdami rašyti</string>
   <string name="clear_compose">Išvalyti</string>
   <string name="send_compose">Siųsti</string>

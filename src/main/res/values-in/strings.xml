@@ -81,7 +81,6 @@
   <string name="sendkeystrokes_textbox_hint">Kirimkan penekanan tombol ke hos</string>
   <string name="sendkeystrokes_disabled_toast">Mengirim penekanan tombol dinonaktifkan - aktifkan di pengaturan</string>
   <string name="sendkeystrokes_wrong_data">Tipe mime tidak sah - harus \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Terkirim %1$s ke peranti %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Modul ini mengizinkan aplikasi lain untuk membagikan segmen teks sebagai penekanan tombol yang akan terkirim ke host yang terhubung</string>
   <string name="sendkeystrokes_pref_category_title">Kirimkan Penekanan Tombol</string>
   <string name="sendkeystrokes_pref_enabled">Aktifkan pengiriman Penekanan Tombol</string>
@@ -333,12 +332,10 @@
   <string name="about">Tentang</string>
   <string name="authors">Penulis</string>
   <string name="thanks_to">Terima Kasih Kepada</string>
-  <string name="easter_egg">Easter Egg</string>
   <string name="version">Versi %s</string>
   <string name="about_kde">Tentang KDE</string>
   <string name="kde_be_free">KDE - Bebas!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Ketuk di sini untuk mengetik</string>
   <string name="clear_compose">Hapus</string>
   <string name="send_compose">Kirim</string>

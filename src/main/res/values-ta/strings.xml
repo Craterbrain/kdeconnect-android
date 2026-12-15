@@ -83,7 +83,6 @@
   <string name="sendkeystrokes_textbox_hint">விசைகளை புரவனுக்கு அனுப்பு</string>
   <string name="sendkeystrokes_disabled_toast">விசைகளை அனுப்புதல் முடங்கியுள்ளது - அமைப்புகளில் இதை இயக்குங்கள்</string>
   <string name="sendkeystrokes_wrong_data">செல்லுபடியாகாத மைம் வகை - \'text/x-keystrokes\'-ஆக இருக்க வேண்டும்</string>
-  <string name="sendkeystrokes_sent_text">%2$s என்ற சாதனத்துக்கு %1$s அனுப்பப்பட்டது</string>
   <string name="sendkeystrokes_pref_category_summary">மற்ற செயலிகள் பகிரும் சொற்றொடர்களை இணைக்கப்பட்ட புரவனுக்கு விசைகளாக இந்த கூறு அனுப்பும்</string>
   <string name="sendkeystrokes_pref_category_title">விசைகளை அனுப்பு</string>
   <string name="sendkeystrokes_pref_enabled">விசைகள் அனுப்புதலை இயக்கு</string>
@@ -358,7 +357,6 @@
   <string name="about">இதுபற்றி</string>
   <string name="authors">இயற்றியவர்கள்</string>
   <string name="thanks_to">இவர்களுக்கு நன்றி</string>
-  <string name="easter_egg">எதிர்பார்க்கப்படா வேடிக்கையம்சங்கள்</string>
   <string name="version">பதிப்பு %s</string>
   <string name="about_kde">கே.டீ.யீ. பற்றி</string>
   <string name="kde_be_free">கே.டீ.யீ. — சுதந்திரமாக இரு!</string>

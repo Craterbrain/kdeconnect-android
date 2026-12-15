@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Toetsaanslagen verzenden naar host</string>
   <string name="sendkeystrokes_disabled_toast">Verzenden van toetsaanslagen is uitgeschakeld - schakel het in in de instellingen</string>
   <string name="sendkeystrokes_wrong_data">Ongeldig mime-type - moet \'text/x-keystrokes\' zijn</string>
-  <string name="sendkeystrokes_sent_text">%1$s verzenden naar apparaat %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Deze module biedt andere toepassingen om tekstsegmenten als toetsaanslagen te delen die verzonden gaan worden naar de verbonden host</string>
   <string name="sendkeystrokes_pref_category_title">Toetsaanslagen verzenden</string>
   <string name="sendkeystrokes_pref_enabled">Toetsaanslagen verzenden inschakelen</string>
@@ -427,12 +426,10 @@
   <string name="about">Info over</string>
   <string name="authors">Auteurs</string>
   <string name="thanks_to">Met dank aan</string>
-  <string name="easter_egg">Paasei</string>
   <string name="version">Versie %s</string>
   <string name="about_kde">Over KDE</string>
   <string name="kde_be_free">KDE - Wees vrij!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tik hier om te typen</string>
   <string name="clear_compose">Wissen</string>
   <string name="send_compose">Verzenden</string>

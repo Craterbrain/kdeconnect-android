@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect fork merge ledger
 
-Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M6. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
+Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M7. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
 
 ## M2 upstream changes
 
@@ -182,7 +182,7 @@ Paths below are relative to `src/main/java/org/kde/kdeconnect/` except the root 
 - `app/plait/connect/ui/Preferences.kt` renders the AndroidX preference objects in a ComposeView. The framework initializes a detached list for preference dependency and adapter callbacks. Only Plait controls join the window. Check change listeners, XML types and scopes again when merging. The descriptions are on the plugin list. The detail heading identifies the plugin and the scope label identifies the peer or all devices.
 - `NetworkSettings.kt`, `PluginOptions.kt` and `About.kt` implement discovery settings, specialist controls and credits. Compare the URI checks against Plugin.sharedPreferencesName and the share destination key on upgrades. Keep grants used by another peer or by Share.
 - `src/test/java/app/plait/connect/ui/PreferenceXmlTest.kt` flags new XML control types. All 14 preference XMLs and the Share and ringtone picker contracts remain in place. No new dependencies or glyphs. The six explicit PlaitIcon names were checked against the design catalogue.
-- Remove unused layouts, preference view holders, old Compose routes and easter egg activity in M7. No temporary capture hooks belong in production.
+- M7 removed the unused layouts, preference view holders, old Compose routes and easter egg activity. No temporary capture hooks belong in production.
 
 ### M5 verification
 
@@ -228,10 +228,647 @@ Fork additions include `src/main/java/app/plait/connect/ui/ExternalTools.kt` for
 
 - Saved a command in Android device controls and verified the marker changed on tap after a cold boot. SystemUI uses a dark picker in both themes and renders the terminal glyph at low contrast even with explicit tinting. Restored the original launcher, keyboard, tiles, accessibility state and desktop connection. The installed APK matched the final build by SHA-256.
 
+## M7 cleanup and final checks
+
+The [surface register](PLAIT-UI-PLAN.md#surface-register) now records a check for each of 150 rows. Of these, 148 have a replacement or retained Android boundary and two were deliberately removed. The review used source, previous milestone tests and captures, and a fresh release walkthrough. Conditional errors and platform-specific branches with only a source check are marked in the register. The M6 mirrored notification used a fixture. No app-owned screen with the upstream look was found. Android still draws permissions, pickers, notification and tile chrome, text toasts, controls and launcher widgets. SystemUI’s low-contrast terminal icon on the controls picker remains a known limitation.
+
+### Cleanup rationale
+
+- Checked Kotlin and Java references, generated binding names, XML references and the manifest before removing the hidden About activity, legacy screens and lists, old SFTP dialog and view holder code, volume row helpers, toolbar, menus, keyboard XML, artwork and styles. Removed the unused strings for the easter egg and the old keystroke confirmation. The current confirmation uses `tool_sent`.
+- `ui/MainActivity.kt` and `layout/activity_main.xml` use a single fragment container. `values/connect.xml` preserves the programmatic fragment and pager IDs. The seven remaining layouts serve the main container, discovery and device Compose hosts, digitizer pointer dispatch, cursor, widget and widget rows. The four slide animations remain referenced by `PluginSettingsActivity`.
+- `ui/ThemeUtil.kt` retains AppCompat night-mode selection. `values/styles.xml` supplies the AppCompat window and transparent focus host. PlaitTheme supplies wallpaper colours. Under `ui/compose`, only the discovery and custom-device models, device mapping and Plait disconnect overlay remain. The digitizer still calls the overlay. Its obsolete view-based app-bar attachment is gone.
+- `plugins/sftp/StoragePreference.kt` remains an XML-inflated preference. `xml/sftpplugin_preferences.xml` uses the Design add glyph. Folder management lives in StorageFolders. No tree grants, settings keys or serializers changed.
+- Kept upstream device and plugin action resource names as drawable aliases to Design glyphs in `values/connect.xml`. The adapter compares resource IDs when resolving actions. The only remaining local drawable files are the two widget backgrounds. No backend file changed in M7.
+- Checked both launcher variants, service and notification labels, shortcuts and localized resources. Replaced translated app names in Esperanto, Icelandic, Norwegian Nynorsk, Swedish and Traditional Chinese, including nonbreaking spaces and zero-width characters. Remaining product references identify the desktop, peer software, contributors or compatibility. About keeps “Works with KDE Connect” and the KDE credits. Bluetooth service identifiers and certificate organization fields stay upstream.
+
+### Runtime dependencies
+
+Reviewed `./gradlew dependencies --configuration debugRuntimeClasspath` and the matching `releaseRuntimeClasspath` report. Removed these direct declarations from `build.gradle.kts` and their catalogue entries from `gradle/libs.versions.toml`. None of the eight removed modules survived transitively in either runtime graph.
+
+- `androidx.compose.material:material-icons-core`, `androidx.constraintlayout:constraintlayout-compose`, `com.google.android.material:material`
+- `androidx.compose.ui:ui-tooling-preview`, debug `androidx.compose.ui:ui-tooling`, `androidx.lifecycle:lifecycle-viewmodel-compose`
+- `androidx.gridlayout:gridlayout`, `androidx.swiperefreshlayout:swiperefreshlayout`
+
+Compose Material 3 stays direct for Plait. Its transitive `androidx.compose.material:material-ripple` remains. The media pager now depends explicitly on `androidx.viewpager2:viewpager2`, previously supplied by Material Views. Both graphs resolve the inherited 1.0.0 request to 1.1.0-beta02. RecyclerView still serves the AndroidX preference adapter.
+
+The local Design AAR carries no Gradle metadata. Mirror Design’s Compose BOM (2026.03.01) when updating the sibling. Removing preview tooling initially let Compose UI fall to 1.9.2 and caused a runtime NoSuchMethodError in PlaitTopBar. Both graphs now resolve UI and Foundation 1.10.6. Both variants launched after alignment.
+
+### Release evidence
+
+- `assembleDebug`, `assembleRelease` and `testDebugUnitTest --rerun-tasks` passed. All 154 tests ran with zero skips. Both merged manifests use ConnectTheme, the Connect label and icon, variant-specific provider authorities, nine services and eight receivers. Release has 20 activities. Debug adds QuitActivity. Neither declares the easter egg.
+- Release ran R8 and resource shrinking. The upstream keep rule covers PluginFactory and the KDE package. Compared the release KSP index against `dexdump -l xml` of the final APK. All 24 indexed classes retained public zero-argument constructors and PluginFactory survived. Logcat reported 24 loaded on startup. The SFTP desugaring lookup below API 24 is unreachable at minSdk 24. Added a field keep rule in `proguard-rules.pro` for the media adapter’s reflective access to `FragmentStateAdapter.mFragments`. Checked the R8 seeds and exercised the output tab and volume key.
+- `build/outputs/apk/release/kdeconnect-android-release-unsigned.apk` remained unsigned. Used the workstation’s existing Android SDK debug certificate to sign a separate temporary copy for Android installation. No repository key or release signing configuration was used for this copy. The installed APK matched that copy by SHA-256.
+- On plait36, paired the release with an isolated real KDE Connect desktop named Studio. Sent a 43-byte test document through Android’s picker and compared SHA-256 on both ends (`1a4213c97ffdf4ef26f2d36426be3a9464ce932df0154ceb8040164056c43ef2`). Tapping Check connection created the expected marker on the desktop. Reviewed [nine light and dark pairs](shots/m7/). Removed the test pairing and temporary installation so it cannot block a production-signed install. Restored the debug connection to the original desktop.
+
 ## Merging the next upstream tag
 
-1. Start from a clean reviewed checkout on an integration branch. Fetch with `git fetch upstream --tags` and verify the intended upstream tag and commit.
-2. Inspect `git diff --stat v1.37.6 <new-tag>`, then review changes to manifests, build dependencies, plugins, permissions, notifications, preference contracts and resources. Inventory new surfaces before merging.
-3. Run `git merge --no-commit <new-tag>`. Preserve upstream security and protocol behavior. Reapply the identity, host and UI changes above only where still needed. Check new package literals and FileProvider references. Keep release signing external.
-4. Compare the result to the new tag with `git diff --name-status <new-tag>` and check untracked additions. Update this ledger and the register, including new upstream paths and retired exceptions.
-5. Run `./gradlew assembleDebug` and `./gradlew testDebugUnitTest`. Inspect the merged manifest, licence output and dependency graph. Install on plait36, repeat the light/dark and peer tests, record exceptions and submit for review before committing.
+1. Start from a clean, reviewed fork. Run `git fetch upstream --tags`, identify the new tag, inspect its commit and verify its signature if available. Create a fresh integration branch from `plait` with `git switch -c merge-connect-<version> plait`.
+2. Review `git diff --name-status v1.37.6 <new-tag>` and the upstream release notes. Compare plugin registration, permissions, intent filters, notification IDs, settings keys and defaults, tool callbacks, signing, SDK levels and build plugins. Add new UI surfaces to the register.
+3. Run `git merge --no-commit --no-ff <new-tag>`. Preserve upstream transport, security, protocol and packet fixes. Resolve modified/deleted UI files individually. Port new functionality into Plait hosts before retiring upstream presentation. Preserve the Connect identity, variant-specific authorities, self filter, action IDs, plugin index and GPL notices.
+4. Check the Design composite and BOM together. Compare both runtime dependency graphs, generated licence notices and merged manifests. Scan translated names including Unicode spacing, legacy icons, newly added Android entry points and preference types. Check for references to deleted resources and regenerated files.
+5. Run `./gradlew assembleDebug testDebugUnitTest assembleRelease`. Verify the release is unsigned, inspect R8 seeds and DEX constructors against the generated index and compare the plugin count at startup. Use an independently test-signed copy on plait36. Repeat pairing, file transfer, a desktop command, disconnect and the register checks. Capture and inspect changed surfaces in both themes.
+6. Run `git diff --check`, `git diff --cached --check`, `git diff --name-status <new-tag>` and `git ls-files --others --exclude-standard`. Reconcile the paths below, update the baseline tag and record exceptions. Submit the integration branch for review before committing.
+
+## Reconciled paths
+
+Compared with `git diff --name-status 46dcdb12` plus `git ls-files --others --exclude-standard`. Untracked captures count as additions. Each directory is followed by literal basenames. Git detected the cursor colour selector as a 50% rename of an obsolete drawer selector due to similar XML. The cursor uses new pressed-state roles.
+
+### Modified (117)
+
+- `build.gradle.kts`, `proguard-rules.pro`, `settings.gradle.kts`
+
+**`gradle/`**
+
+- `libs.versions.toml`
+
+**`src/debug/res/values/`**
+
+- `strings.xml`
+
+**`src/debug/res/values-en-rGB/`**
+
+- `strings.xml`
+
+**`src/debug/res/xml/`**
+
+- `shortcuts.xml`
+
+**`src/main/`**
+
+- `AndroidManifest.xml`
+
+**`src/main/java/org/kde/kdeconnect/`**
+
+- `BackgroundService.kt`, `Device.kt`, `KdeConnectAccessibilityService.kt`
+
+**`src/main/java/org/kde/kdeconnect/helpers/`**
+
+- `IntentHelper.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/clipboard/`**
+
+- `ClipboardFloatingActivity.kt`, `ClipboardPlugin.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/digitizer/`**
+
+- `DigitizerActivity.kt`, `DrawingPadView.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/findmyphone/`**
+
+- `FindMyPhoneActivity.kt`, `FindMyPhonePlugin.kt`, `FindMyPhoneSettingsFragment.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/mousepad/`**
+
+- `BigscreenActivity.kt`, `ComposeSendActivity.kt`, `MousePadActivity.kt`, `SendKeystrokesToHostActivity.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/mpris/`**
+
+- `MprisActivity.kt`, `MprisMediaSession.kt`, `MprisNowPlayingFragment.kt`, `MprisPlugin.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/notifications/`**
+
+- `NotificationsPlugin.kt`, `NotificationsSettingsFragment.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/ping/`**
+
+- `PingPlugin.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/presenter/`**
+
+- `PresenterActivity.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/receivenotifications/`**
+
+- `ReceiveNotificationsPlugin.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/remotekeyboardime/`**
+
+- `RemoteKeyboardService.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/runcommand/`**
+
+- `RunCommandActivity.kt`, `RunCommandControlsProviderService.kt`, `RunCommandPlugin.kt`, `RunCommandUrlActivity.kt`, `RunCommandWidgetConfigActivity.kt`, `RunCommandWidgetDataProvider.kt`
+- `RunCommandWidgetProvider.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/sftp/`**
+
+- `SftpSettingsFragment.kt`, `StoragePreference.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/share/`**
+
+- `CompositeReceiveFileJob.kt`, `ReceiveNotification.kt`, `SendFileActivity.kt`, `ShareActivity.kt`, `ShareChooserTargetService.kt`, `SharePlugin.kt`
+- `UploadNotification.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/systemvolume/`**
+
+- `SystemVolumeFragment.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/`**
+
+- `AlertDialogFragment.kt`, `CustomDevicesActivity.kt`, `DeviceFragment.kt`, `MainActivity.kt`, `PairingFragment.kt`, `PluginSettingsActivity.kt`
+- `PluginSettingsFragment.kt`, `PluginSettingsListFragment.kt`, `SettingsFragment.kt`, `ThemeUtil.kt`, `TrustedNetworksActivity.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/about/`**
+
+- `AboutFragment.kt`, `AboutKDEActivity.kt`, `LicensesActivity.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/components/`**
+
+- `DeviceDisconnectedOverlay.kt`
+
+**`src/main/res/layout/`**
+
+- `activity_digitizer.xml`, `activity_main.xml`, `list_item_entry.xml`, `mouse_receiver_cursor.xml`, `widget_remotecommandplugin.xml`
+
+**`src/main/res/values/`**
+
+- `strings.xml`, `styles.xml`
+
+**`src/main/res/values-ar/`**
+
+- `strings.xml`
+
+**`src/main/res/values-az/`**
+
+- `strings.xml`
+
+**`src/main/res/values-bg/`**
+
+- `strings.xml`
+
+**`src/main/res/values-ca/`**
+
+- `strings.xml`
+
+**`src/main/res/values-cs/`**
+
+- `strings.xml`
+
+**`src/main/res/values-da/`**
+
+- `strings.xml`
+
+**`src/main/res/values-de/`**
+
+- `strings.xml`
+
+**`src/main/res/values-el/`**
+
+- `strings.xml`
+
+**`src/main/res/values-en-rGB/`**
+
+- `strings.xml`
+
+**`src/main/res/values-eo/`**
+
+- `strings.xml`
+
+**`src/main/res/values-es/`**
+
+- `strings.xml`
+
+**`src/main/res/values-et/`**
+
+- `strings.xml`
+
+**`src/main/res/values-eu/`**
+
+- `strings.xml`
+
+**`src/main/res/values-fi/`**
+
+- `strings.xml`
+
+**`src/main/res/values-fr/`**
+
+- `strings.xml`
+
+**`src/main/res/values-gl/`**
+
+- `strings.xml`
+
+**`src/main/res/values-hu/`**
+
+- `strings.xml`
+
+**`src/main/res/values-ia/`**
+
+- `strings.xml`
+
+**`src/main/res/values-in/`**
+
+- `strings.xml`
+
+**`src/main/res/values-is/`**
+
+- `strings.xml`
+
+**`src/main/res/values-it/`**
+
+- `strings.xml`
+
+**`src/main/res/values-iw/`**
+
+- `strings.xml`
+
+**`src/main/res/values-ja/`**
+
+- `strings.xml`
+
+**`src/main/res/values-ka/`**
+
+- `strings.xml`
+
+**`src/main/res/values-ko/`**
+
+- `strings.xml`
+
+**`src/main/res/values-lt/`**
+
+- `strings.xml`
+
+**`src/main/res/values-nl/`**
+
+- `strings.xml`
+
+**`src/main/res/values-nn/`**
+
+- `strings.xml`
+
+**`src/main/res/values-pl/`**
+
+- `strings.xml`
+
+**`src/main/res/values-pt/`**
+
+- `strings.xml`
+
+**`src/main/res/values-pt-rBR/`**
+
+- `strings.xml`
+
+**`src/main/res/values-ro/`**
+
+- `strings.xml`
+
+**`src/main/res/values-ru/`**
+
+- `strings.xml`
+
+**`src/main/res/values-sk/`**
+
+- `strings.xml`
+
+**`src/main/res/values-sl/`**
+
+- `strings.xml`
+
+**`src/main/res/values-sr/`**
+
+- `strings.xml`
+
+**`src/main/res/values-sv/`**
+
+- `strings.xml`
+
+**`src/main/res/values-ta/`**
+
+- `strings.xml`
+
+**`src/main/res/values-tg/`**
+
+- `strings.xml`
+
+**`src/main/res/values-tr/`**
+
+- `strings.xml`
+
+**`src/main/res/values-uk/`**
+
+- `strings.xml`
+
+**`src/main/res/values-zh-rCN/`**
+
+- `strings.xml`
+
+**`src/main/res/values-zh-rTW/`**
+
+- `strings.xml`
+
+**`src/main/res/xml/`**
+
+- `remotecommandplugin_widget.xml`, `sftpplugin_preferences.xml`
+
+### Removed (212)
+
+**`src/debug/res/drawable/`**
+
+- `ic_quit_shortcut.xml`
+
+**`src/debug/res/mipmap-anydpi-v26/`**
+
+- `ic_launcher.xml`, `ic_launcher_banner.xml`, `ic_launcher_round.xml`
+
+**`src/main/java/org/kde/kdeconnect/plugins/runcommand/`**
+
+- `RunCommandScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/sftp/`**
+
+- `StoragePreferenceDialogFragment.kt`
+
+**`src/main/java/org/kde/kdeconnect/plugins/systemvolume/`**
+
+- `ItemGapDecoration.kt`, `SinkItemCallback.kt`, `SinkItemHolder.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/`**
+
+- `PluginPreference.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/about/`**
+
+- `EasterEggActivity.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/`**
+
+- `Buttons.kt`, `KdeTheme.kt`, `KdeTopAppBar.kt`, `Menus.kt`, `TextFields.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/components/`**
+
+- `Cards.kt`, `KdePreviews.kt`, `SectionHeader.kt`, `Texts.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/screen/about/`**
+
+- `AboutScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/screen/aboutkde/`**
+
+- `AboutKDEScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/screen/customdevices/`**
+
+- `CustomDevicesScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/screen/device/`**
+
+- `DeviceErrorScreen.kt`, `DevicePairingScreen.kt`, `DeviceViewModel.kt`, `PluginsScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/screen/easteregg/`**
+
+- `EasterEggScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/screen/licenses/`**
+
+- `LicensesEvent.kt`, `LicensesScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/screen/pairing/`**
+
+- `PairingScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/compose/screen/share/`**
+
+- `ShareScreen.kt`
+
+**`src/main/java/org/kde/kdeconnect/ui/list/`**
+
+- `DeviceItem.kt`, `ListAdapter.kt`, `SectionItem.kt`
+
+**`src/main/res/drawable/`**
+
+- `button_round.xml`, `ic_accept_pairing_24dp.xml`, `ic_action_content_add_circle_outline_32dp.xml`, `ic_action_image_edit_24dp.xml`, `ic_action_keyboard_24dp.xml`, `ic_action_refresh_24dp.xml`
+- `ic_add.xml`, `ic_album_art_placeholder.xml`, `ic_arrow_back_black_24dp.xml`, `ic_arrow_black.xml`, `ic_arrow_downward_black_24dp.xml`, `ic_arrow_drop_down_24px.xml`
+- `ic_arrow_forward_black_24dp.xml`, `ic_arrow_upward_black_24dp.xml`, `ic_baseline_attach_money_24.xml`, `ic_baseline_bug_report_24.xml`, `ic_baseline_code_24.xml`, `ic_baseline_content_paste_24.xml`
+- `ic_baseline_gavel_24.xml`, `ic_baseline_info_24.xml`, `ic_baseline_send_24.xml`, `ic_baseline_sms_24.xml`, `ic_baseline_web_24.xml`, `ic_close.xml`
+- `ic_delete.xml`, `ic_device_desktop_32dp.xml`, `ic_device_desktop_shortcut.xml`, `ic_device_desktop_shortcut_foreground.xml`, `ic_device_laptop_32dp.xml`, `ic_device_laptop_shortcut.xml`
+- `ic_device_laptop_shortcut_foreground.xml`, `ic_device_phone_32dp.xml`, `ic_device_phone_shortcut.xml`, `ic_device_phone_shortcut_foreground.xml`, `ic_device_tablet_32dp.xml`, `ic_device_tablet_shortcut.xml`
+- `ic_device_tablet_shortcut_foreground.xml`, `ic_device_tv_32dp.xml`, `ic_device_tv_shortcut.xml`, `ic_device_tv_shortcut_foreground.xml`, `ic_draw_24dp.xml`, `ic_edit_note_24dp.xml`
+- `ic_error_outline_48dp.xml`, `ic_fast_forward_black.xml`, `ic_finger_24dp.xml`, `ic_home_black_24dp.xml`, `ic_kde_24dp.xml`, `ic_kde_48dp.xml`
+- `ic_key.xml`, `ic_keyboard_hide_36dp.xml`, `ic_keyboard_return_black_24dp.xml`, `ic_loop_none_black.xml`, `ic_loop_playlist_black.xml`, `ic_loop_track_black.xml`
+- `ic_mic_black.xml`, `ic_next_black.xml`, `ic_next_white.xml`, `ic_open_in_full_24dp.xml`, `ic_pause_black.xml`, `ic_pause_white.xml`
+- `ic_phonelink_36dp.xml`, `ic_phonelink_off_36dp.xml`, `ic_play_black.xml`, `ic_play_white.xml`, `ic_presenter_24dp.xml`, `ic_previous_black.xml`
+- `ic_previous_white.xml`, `ic_reject_pairing_24dp.xml`, `ic_rewind_black.xml`, `ic_search_24.xml`, `ic_settings_24dp.xml`, `ic_settings_white_32dp.xml`
+- `ic_share_white.xml`, `ic_shuffle_off_black.xml`, `ic_shuffle_on_black.xml`, `ic_stop.xml`, `ic_volume.xml`, `ic_volume_mute.xml`
+- `ic_warning.xml`, `ic_wifi.xml`, `konqi.png`, `left_click_48dp.xml`, `list_divider.xml`, `mouse_pointer.xml`
+- `mouse_pointer_clicked.xml`, `mpris_plugin_action_24dp.xml`, `outline_arrow_drop_down_24.xml`, `outline_arrow_drop_up_24.xml`, `outline_arrow_left_24.xml`, `outline_arrow_right_24.xml`
+- `remotecommand_widget_preview.png`, `right_click_48dp.xml`, `run_command_plugin_icon_24dp.xml`, `share_plugin_action_24dp.xml`, `sink_item_background.xml`, `touchpad_plugin_action_24dp.xml`
+- `tv_remote_24px.xml`
+
+**`src/main/res/drawable-anydpi-v26/`**
+
+- `ic_device_desktop_shortcut.xml`, `ic_device_laptop_shortcut.xml`, `ic_device_phone_shortcut.xml`, `ic_device_tablet_shortcut.xml`, `ic_device_tv_shortcut.xml`
+
+**`src/main/res/drawable-hdpi/`**
+
+- `drawer_shadow.9.png`, `ic_notification.png`, `icon.png`
+
+**`src/main/res/drawable-mdpi/`**
+
+- `drawer_shadow.9.png`, `ic_notification.png`, `icon.png`
+
+**`src/main/res/drawable-v24/`**
+
+- `ic_launcher_background.xml`, `ic_launcher_banner_background.xml`, `ic_launcher_banner_foreground.xml`, `ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml`
+
+**`src/main/res/drawable-xhdpi/`**
+
+- `drawer_shadow.9.png`, `ic_notification.png`, `icon.png`
+
+**`src/main/res/drawable-xxhdpi/`**
+
+- `drawer_shadow.9.png`, `ic_notification.png`, `icon.png`
+
+**`src/main/res/drawable-xxxhdpi/`**
+
+- `ic_notification.png`
+
+**`src/main/res/layout/`**
+
+- `activity_bigscreen.xml`, `activity_clipboard_floating.xml`, `activity_find_my_phone.xml`, `activity_mousepad.xml`, `activity_mpris.xml`, `activity_plugin_settings.xml`
+- `activity_sendkeystrokes.xml`, `activity_share.xml`, `fragment_notification_filter.xml`, `fragment_storage_preference_dialog.xml`, `list_item_category.xml`, `list_item_device_entry.xml`
+- `list_item_plugin_header.xml`, `list_item_systemvolume.xml`, `mpris_control.xml`, `mpris_now_playing.xml`, `nav_header.xml`, `popup_notificationsfilter.xml`
+- `preference_checkbox.xml`, `preference_widget_material_switch.xml`, `preference_with_button.xml`, `privacy_options.xml`, `system_volume_fragment.xml`, `toolbar.xml`
+- `trusted_network_list.xml`, `widget_remote_command_plugin_dialog.xml`
+
+**`src/main/res/layout-w820dp/`**
+
+- `activity_main.xml`
+
+**`src/main/res/menu/`**
+
+- `menu_bigscreen.xml`, `menu_digitizer.xml`, `menu_mousepad.xml`, `pairing.xml`, `refresh.xml`, `sftp_settings_action_mode.xml`
+
+**`src/main/res/mipmap-anydpi-v26/`**
+
+- `ic_launcher.xml`, `ic_launcher_banner.xml`, `ic_launcher_round.xml`
+
+**`src/main/res/mipmap-hdpi/`**
+
+- `ic_launcher.png`, `ic_launcher_round.png`
+
+**`src/main/res/mipmap-mdpi/`**
+
+- `ic_launcher.png`, `ic_launcher_round.png`
+
+**`src/main/res/mipmap-xhdpi/`**
+
+- `ic_launcher.png`, `ic_launcher_banner.png`, `ic_launcher_round.png`
+
+**`src/main/res/mipmap-xxhdpi/`**
+
+- `ic_launcher.png`, `ic_launcher_round.png`
+
+**`src/main/res/mipmap-xxxhdpi/`**
+
+- `ic_launcher.png`, `ic_launcher_round.png`
+
+**`src/main/res/values/`**
+
+- `attrs.xml`, `colors.xml`, `consts.xml`, `dimens.xml`
+
+**`src/main/res/values-land/`**
+
+- `consts.xml`
+
+**`src/main/res/values-sw360dp-v13/`**
+
+- `bools.xml`
+
+**`src/main/res/values-v27/`**
+
+- `styles.xml`
+
+**`src/main/res/values-w820dp/`**
+
+- `consts.xml`, `dimens.xml`
+
+**`src/main/res/xml/`**
+
+- `remotekeyboardplugin_keyboard.xml`
+
+### Rename detected by Git (1)
+
+- `src/main/res/color/state_list_drawer_text.xml → src/main/res/color/connect_cursor.xml`
+
+### Added (362)
+
+**`docs/`**
+
+- `PLAIT-UI-PLAN.md`, `UPSTREAM-DIFF.md`
+
+**`docs/shots/m2/`**
+
+- `connected-dark.png`, `connected-light.png`, `drawer-dark.png`, `drawer-light.png`, `empty-dark.png`, `empty-light.png`
+- `incoming-dark.png`, `incoming-light.png`, `launcher-dark.png`, `launcher-light.png`, `nearby-dark.png`, `nearby-light.png`
+- `offline-dark.png`, `offline-light.png`, `pair-dark.png`, `pair-light.png`, `permission-dark.png`, `permission-light.png`
+- `prompt-dark.png`, `prompt-light.png`, `rejected-dark.png`, `rejected-light.png`, `remembered-dark.png`, `remembered-light.png`
+- `searching-dark.png`, `searching-light.png`, `timeout-dark.png`, `timeout-light.png`, `unavailable-dark.png`, `unavailable-light.png`
+- `waiting-dark.png`, `waiting-light.png`
+
+**`docs/shots/m3/`**
+
+- `accessibility-dark.png`, `accessibility-light.png`, `connectivity-dark.png`, `connectivity-light.png`, `consent-dark.png`, `consent-light.png`
+- `contacts-dark.png`, `contacts-light.png`, `device-dark.png`, `device-light.png`, `encryption-dark.png`, `encryption-light.png`
+- `filesystem-dark.png`, `filesystem-light.png`, `fixture-empty-dark.png`, `fixture-empty-light.png`, `fixture-feedback-dark.png`, `fixture-feedback-light.png`
+- `fixture-folders-dark.png`, `fixture-folders-light.png`, `fixture-mic-dark.png`, `fixture-mic-light.png`, `fixture-status-dark.png`, `fixture-status-light.png`
+- `ime-dark.png`, `ime-light.png`, `media-access-dark.png`, `media-access-light.png`, `media-optional-dark.png`, `media-optional-light.png`
+- `menu-dark.png`, `menu-light.png`, `mouse-access-dark.png`, `mouse-access-light.png`, `notifications-dark.png`, `notifications-light.png`
+- `offline-dark.png`, `offline-light.png`, `optional-dark.png`, `optional-light.png`, `permissions-dark.png`, `permissions-light.png`
+- `runtime-dark.png`, `runtime-light.png`, `sharing-optional-dark.png`, `sharing-optional-light.png`, `sms-dark.png`, `sms-light.png`
+- `subset-dark.png`, `subset-light.png`, `telephony-dark.png`, `telephony-light.png`, `tool-offline-dark.png`, `tool-offline-light.png`
+- `unpair-dark.png`, `unpair-light.png`
+
+**`docs/shots/m4/`**
+
+- `command-menu-dark.png`, `command-menu-light.png`, `commands-dark.png`, `commands-empty-dark.png`, `commands-empty-light.png`, `commands-light.png`
+- `compose-dark.png`, `compose-light.png`, `disconnected-dark.png`, `disconnected-light.png`, `fixture-clicks-dark.png`, `fixture-clicks-light.png`
+- `fixture-output-dark.png`, `fixture-output-light.png`, `fixture-pin-dark.png`, `fixture-pin-light.png`, `fixture-voice-dark.png`, `fixture-voice-light.png`
+- `gestures-dark.png`, `gestures-light.png`, `keyboard-dark.png`, `keyboard-light.png`, `keystrokes-dark.png`, `keystrokes-light.png`
+- `link-error-dark.png`, `link-error-light.png`, `media-empty-dark.png`, `media-empty-light.png`, `muted-dark.png`, `muted-light.png`
+- `output-detail-dark.png`, `output-detail-light.png`, `outputs-dark.png`, `outputs-light.png`, `pad-dark.png`, `pad-light.png`
+- `paused-dark.png`, `paused-light.png`, `player-dark.png`, `player-light.png`, `players-dark.png`, `players-light.png`
+- `presenter-dark.png`, `presenter-light.png`, `presenter-menu-dark.png`, `presenter-menu-light.png`, `ring-dark.png`, `ring-light.png`
+- `setup-dark.png`, `setup-light.png`, `tablet-dark.png`, `tablet-full-dark.png`, `tablet-full-light.png`, `tablet-light.png`
+- `timer-dark.png`, `timer-light.png`, `tv-dark.png`, `tv-light.png`, `zoom-dark.png`, `zoom-light.png`
+
+**`docs/shots/m5/`**
+
+- `Clipboard-dark.png`, `Clipboard-light.png`, `Digitizer-dark.png`, `Digitizer-light.png`, `FindMyPhone-dark.png`, `FindMyPhone-light.png`
+- `MousePad-dark.png`, `MousePad-end-dark.png`, `MousePad-end-light.png`, `MousePad-light.png`, `Mpris-dark.png`, `Mpris-light.png`
+- `Notifications-dark.png`, `Notifications-light.png`, `Presenter-dark.png`, `Presenter-light.png`, `RemoteKeyboardIME-dark.png`, `RemoteKeyboardIME-light.png`
+- `RunCommand-dark.png`, `RunCommand-light.png`, `SMS-dark.png`, `SMS-light.png`, `Sftp-dark.png`, `Sftp-light.png`
+- `Share-dark.png`, `Share-light.png`, `TV-dark.png`, `TV-end-dark.png`, `TV-end-light.png`, `TV-light.png`
+- `Telephony-dark.png`, `Telephony-light.png`, `about-dark.png`, `about-light.png`, `acceleration-dark.png`, `acceleration-light.png`
+- `add-dark.png`, `add-light.png`, `authors-dark.png`, `authors-light.png`, `blocked-dark.png`, `blocked-light.png`
+- `bluetooth-dark.png`, `bluetooth-light.png`, `camera-dark.png`, `camera-light.png`, `camera-settings-dark.png`, `camera-settings-light.png`
+- `channels-dark.png`, `channels-light.png`, `devices-dark.png`, `devices-light.png`, `double-dark.png`, `double-light.png`
+- `duplicate-dark.png`, `duplicate-light.png`, `edit-dark.png`, `edit-light.png`, `empty-networks-dark.png`, `empty-networks-light.png`
+- `export-dark.png`, `export-light.png`, `folder-add-dark.png`, `folder-add-light.png`, `folder-delete-dark.png`, `folder-delete-light.png`
+- `folder-edit-dark.png`, `folder-edit-light.png`, `invalid-name-dark.png`, `invalid-name-light.png`, `kde-dark.png`, `kde-light.png`
+- `licenses-dark.png`, `licenses-light.png`, `location-dark.png`, `location-light.png`, `name-dark.png`, `name-light.png`
+- `networks-dark.png`, `networks-light.png`, `no-picker-dark.png`, `no-picker-light.png`, `notices-dark.png`, `notices-light.png`
+- `plugins-dark.png`, `plugins-light.png`, `position-dark.png`, `position-light.png`, `privacy-dark.png`, `privacy-light.png`
+- `remove-dark.png`, `remove-light.png`, `restart-dark.png`, `restart-light.png`, `ringtone-dark.png`, `ringtone-light.png`
+- `seek-dark.png`, `seek-light.png`, `sensitivity-dark.png`, `sensitivity-light.png`, `settings-dark.png`, `settings-light.png`
+- `share-picker-dark.png`, `share-picker-light.png`, `single-dark.png`, `single-light.png`, `stats-dark.png`, `stats-light.png`
+- `theme-dark.png`, `theme-light.png`, `threshold-dark.png`, `threshold-light.png`, `triple-dark.png`, `triple-light.png`
+- `trusted-dark.png`, `trusted-light.png`, `undo-dark.png`, `undo-light.png`
+
+**`docs/shots/m6/`**
+
+- `about-dark.png`, `about-light.png`, `continue-dark.png`, `continue-light.png`, `control-dark.png`, `control-light.png`
+- `controls-dark.png`, `controls-light.png`, `cursor-dark.png`, `cursor-light.png`, `failed-dark.png`, `failed-light.png`
+- `ime-dark.png`, `ime-light.png`, `ime-offline-dark.png`, `ime-offline-light.png`, `licenses-dark.png`, `licenses-light.png`
+- `notices-dark.png`, `notices-light.png`, `offline-dark.png`, `offline-light.png`, `pair-dark.png`, `pair-light.png`
+- `received-dark.png`, `received-light.png`, `resize-dark.png`, `resize-light.png`, `sent-dark.png`, `sent-light.png`
+- `shade-dark.png`, `shade-light.png`, `share-dark.png`, `share-light.png`, `switch-dark.png`, `switch-light.png`
+- `upload-dark.png`, `upload-light.png`, `widget-config-dark.png`, `widget-config-light.png`, `widget-dark.png`, `widget-light.png`
+- `widget-offline-dark.png`, `widget-offline-light.png`, `widget-preview-dark.png`, `widget-preview-light.png`
+
+**`docs/shots/m7/`**
+
+- `about-dark.png`, `about-light.png`, `commands-dark.png`, `commands-light.png`, `device-dark.png`, `device-light.png`
+- `discovery-dark.png`, `discovery-light.png`, `nearby-dark.png`, `nearby-light.png`, `pairing-dark.png`, `pairing-light.png`
+- `plugin-dark.png`, `plugin-light.png`, `plugins-dark.png`, `plugins-light.png`, `settings-dark.png`, `settings-light.png`
+
+**`src/main/java/app/plait/connect/ui/`**
+
+- `About.kt`, `CommandTools.kt`, `ConnectBridge.kt`, `DeviceActions.kt`, `DeviceScreen.kt`, `DiscoveryScreen.kt`
+- `DrawingTools.kt`, `ExternalTools.kt`, `InputTools.kt`, `MediaTools.kt`, `NetworkSettings.kt`, `PluginOptions.kt`
+- `Preferences.kt`, `PresenterTools.kt`, `ToolScreen.kt`
+
+**`src/main/res/drawable/`**
+
+- `connect_command.xml`, `connect_widget.xml`
+
+**`src/main/res/mipmap-anydpi-v26/`**
+
+- `connect.xml`
+
+**`src/main/res/mipmap-anydpi-v31/`**
+
+- `connect.xml`
+
+**`src/main/res/mipmap-night-anydpi-v31/`**
+
+- `connect.xml`
+
+**`src/main/res/values/`**
+
+- `connect.xml`, `connect_remote.xml`, `tools.xml`
+
+**`src/main/res/values-night/`**
+
+- `connect_remote.xml`
+
+**`src/main/res/values-night-v31/`**
+
+- `connect_remote.xml`
+
+**`src/main/res/values-v31/`**
+
+- `connect_remote.xml`
+
+**`src/test/java/app/plait/connect/ui/`**
+
+- `DeviceActionsTest.kt`, `LicenseTextTest.kt`, `PairingTest.kt`, `PreferenceXmlTest.kt`

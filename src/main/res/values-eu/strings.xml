@@ -105,7 +105,6 @@
   <string name="sendkeystrokes_textbox_hint">Bidali tekla-joaldiak ostalarira</string>
   <string name="sendkeystrokes_disabled_toast">Tekla-joaldiak bidaltzea ezgaituta dago - gaitu ezazu ezarpenetan</string>
   <string name="sendkeystrokes_wrong_data">MIME-mota baliogabea - \'text/x-keystrokes\' izan behar da</string>
-  <string name="sendkeystrokes_sent_text">%1$s %2$s gailura bidali da</string>
   <string name="sendkeystrokes_pref_category_summary">Modulu honek, beste aplikazioei, konektatutako ostalarira tekla-joaldi gisa bidaliko diren testu-segmentuak partekatzeko aukera eskaintzen die</string>
   <string name="sendkeystrokes_pref_category_title">Bidali tekla-joaldiak</string>
   <string name="sendkeystrokes_pref_enabled">Gaitu tekla-joaldiak bidaltzea</string>
@@ -415,12 +414,10 @@
   <string name="about">Honi buruz</string>
   <string name="authors">Egileak</string>
   <string name="thanks_to">Eskerrak ondokoei</string>
-  <string name="easter_egg">Pazkoko arrautza</string>
   <string name="version">%s bertsioa</string>
   <string name="about_kde">KDEri buruz</string>
   <string name="kde_be_free">KDE - Izan aske!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tak egin hemen tekleatzeko</string>
   <string name="clear_compose">Garbitu</string>
   <string name="send_compose">Bidali</string>

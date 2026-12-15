@@ -85,7 +85,6 @@
   <string name="sendkeystrokes_textbox_hint">Sendi klavopremojn al gastiganto</string>
   <string name="sendkeystrokes_disabled_toast">Sendi klavopremojn estas malŝaltita - ebligu ĝin en la agordoj</string>
   <string name="sendkeystrokes_wrong_data">Nevalida mimspeco - devas esti \'teksto/x-klavopremoj\'</string>
-  <string name="sendkeystrokes_sent_text">Sendis %1$s al aparato %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Ĉi tiu modulo permesas al aliaj programoj dividi tekstajn segmentojn kiel klavopremojn, kiuj estos senditaj al la konektita gastiganto</string>
   <string name="sendkeystrokes_pref_category_title">Sendi klavopremojn</string>
   <string name="sendkeystrokes_pref_enabled">Ebligi la sendon de klavopremoj</string>
@@ -233,7 +232,7 @@
   </string-array>
   <string name="block_notification_contents">Bloki sciigan enhavon</string>
   <string name="block_notification_images">Bloki sciigajn bildojn</string>
-  <string name="pairing_title">KDE Konekti Aparatojn</string>
+  <string name="pairing_title">Connect Aparatojn</string>
   <string name="pairing_description">Aliaj aparatoj rulantaj KDE Connect en via sama reto devus aperi ĉi tie.</string>
   <string name="device_rename_title">Alinomi la aparaton</string>
   <string name="device_rename_confirm">Alinomi</string>
@@ -316,7 +315,7 @@
   <string name="block_images">Bloki bildojn en sciigoj</string>
   <string name="notification_channel_receivenotification">Sciigoj de aliaj aparatoj</string>
   <string name="no_app_for_opening">Neniu taŭga aplikaĵo trovita por malfermi ĉi tiun dosieron</string>
-  <string name="remote_keyboard_service">KDE Konekti Foran Klavaron</string>
+  <string name="remote_keyboard_service">Connect Foran Klavaron</string>
   <string name="presenter_pointer">Montrilo</string>
   <string name="trusted_networks">Fidindaj retoj</string>
   <string name="trusted_networks_desc">Limigi aŭtomatan malkovron al konataj retoj</string>
@@ -370,12 +369,10 @@
   <string name="about">Pri</string>
   <string name="authors">Aŭtoroj</string>
   <string name="thanks_to">Dankon al</string>
-  <string name="easter_egg">Paska Ovo</string>
   <string name="version">Versio %s</string>
   <string name="about_kde">Pri KDE</string>
   <string name="kde_be_free">KDE - Estu Libera!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konĉja</string>
   <string name="click_here_to_type">Frapetu ĉi tie por tajpi</string>
   <string name="clear_compose">Viŝi</string>
   <string name="send_compose">Sendi</string>

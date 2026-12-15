@@ -81,7 +81,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:theme="@style/KdeConnectTheme.NoActionBar"
+        android:theme="@style/ConnectTheme"
         android:name="org.kde.kdeconnect.KdeConnect"
         android:enableOnBackInvokedCallback="true"
         android:requestLegacyExternalStorage="true"> <!-- requestLegacyExternalStorage is only used in Android 10: https://developer.android.com/training/data-storage/use-cases#opt-out-in-production-app -->
@@ -428,15 +428,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         <activity
             android:name="org.kde.kdeconnect.ui.TrustedNetworksActivity"
             android:label="@string/trusted_networks"
-            android:parentActivityName="org.kde.kdeconnect.ui.MainActivity">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value="org.kde.kdeconnect.ui.MainActivity" />
-        </activity>
-
-        <activity
-            android:name="org.kde.kdeconnect.ui.about.EasterEggActivity"
-            android:label="@string/easter_egg"
             android:parentActivityName="org.kde.kdeconnect.ui.MainActivity">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"

@@ -91,7 +91,6 @@
   <string name="sendkeystrokes_textbox_hint">キー入力をホストに送信</string>
   <string name="sendkeystrokes_disabled_toast">キー入力の送信は無効化されています。設定で有効化してください</string>
   <string name="sendkeystrokes_wrong_data">無効な MIME タイプです。\'text/x-keystrokes\' である必要があります</string>
-  <string name="sendkeystrokes_sent_text">ファイル %1$s をデバイス %2$s へ送信しました</string>
   <string name="sendkeystrokes_pref_category_summary">このモジュールは他のアプリがテキストのセグメントを接続されたホストにキー入力として共有できるようにします</string>
   <string name="sendkeystrokes_pref_category_title">キー入力を送信</string>
   <string name="sendkeystrokes_pref_enabled">キー入力の送信を有効化</string>
@@ -380,12 +379,10 @@
   <string name="about">情報</string>
   <string name="authors">作者</string>
   <string name="thanks_to">感謝</string>
-  <string name="easter_egg">イースターエッグ</string>
   <string name="version">バージョン %s</string>
   <string name="about_kde">KDE について</string>
   <string name="kde_be_free">KDE - Be Free!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">タップしてタイプ</string>
   <string name="clear_compose">クリア</string>
   <string name="send_compose">送信</string>

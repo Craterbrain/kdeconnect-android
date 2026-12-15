@@ -7,14 +7,10 @@
 
 package org.kde.kdeconnect.ui.compose.components
 
-import android.view.ViewGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ComposeView
-import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.android.material.appbar.AppBarLayout
 import org.kde.kdeconnect.Device
 import app.plait.design.PlaitTheme
 import app.plait.connect.ui.Disconnected
@@ -29,24 +25,4 @@ fun DeviceDisconnectedOverlay(device: Device, modifier: Modifier = Modifier) {
     if (isReachable) return
 
     PlaitTheme { Disconnected(device.name, modifier) }
-}
-
-/**
- * Adds a [DeviceDisconnectedOverlay] to a View-based screen, below its app bar.
- */
-fun CoordinatorLayout.addDeviceDisconnectedOverlay(device: Device) {
-    val overlay = ComposeView(context).apply {
-        setContent {
-            DeviceDisconnectedOverlay(device)
-        }
-        // Draw on top of elevated views, like buttons
-        translationZ = resources.displayMetrics.density * 16
-    }
-    val layoutParams = CoordinatorLayout.LayoutParams(
-        ViewGroup.LayoutParams.MATCH_PARENT,
-        ViewGroup.LayoutParams.MATCH_PARENT,
-    ).apply {
-        behavior = AppBarLayout.ScrollingViewBehavior()
-    }
-    addView(overlay, layoutParams)
 }

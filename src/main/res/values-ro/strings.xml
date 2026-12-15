@@ -94,7 +94,6 @@
   <string name="sendkeystrokes_textbox_hint">Trimite apăsări de taste către gazdă</string>
   <string name="sendkeystrokes_disabled_toast">Trimiterea de apăsări de taste e dezactivată – activați-o în configurări</string>
   <string name="sendkeystrokes_wrong_data">Tip MIME nevalid – trebuie să fie „text/x-keystrokes”</string>
-  <string name="sendkeystrokes_sent_text">Trimis %1$s către dispozitivul %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Acest modul permite altor aplicații să partajeze fragmente de text ca apăsări de taste ce vor fi trimise către gazda conectată</string>
   <string name="sendkeystrokes_pref_category_title">Trimite apăsări de taste</string>
   <string name="sendkeystrokes_pref_enabled">Activează trimiterea de apăsări de taste</string>
@@ -407,12 +406,10 @@
   <string name="about">Despre</string>
   <string name="authors">Autori</string>
   <string name="thanks_to">Mulțumiri</string>
-  <string name="easter_egg">Surpriză</string>
   <string name="version">Versiunea %s</string>
   <string name="about_kde">Despre KDE</string>
   <string name="kde_be_free">KDE – Fii liber!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Atingeți aici pentru a tasta</string>
   <string name="clear_compose">Curăță</string>
   <string name="send_compose">Expediază</string>

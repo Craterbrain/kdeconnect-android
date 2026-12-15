@@ -105,7 +105,6 @@
   <string name="sendkeystrokes_textbox_hint">Wyślij naciśnięcia klawiszy do gospodarza</string>
   <string name="sendkeystrokes_disabled_toast">Wysyłanie naciśnięć klawiszy jest wyłączone - włącz je w ustawieniach</string>
   <string name="sendkeystrokes_wrong_data">Nieprawidłowy rodzaj mime - musi być \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Wysłano %1$s na urządzenie %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Ten moduł umożliwia innym programom współdzielenie odcinków tekstu jako naciśnięć klawiszy, które będą wysyłane do podłączonego gospodarza</string>
   <string name="sendkeystrokes_pref_category_title">Wysyłanie klawiszy</string>
   <string name="sendkeystrokes_pref_enabled">Wysyła naciśnięcia klawiszy z tego urządzenia do sterowania innym urządzeniem</string>
@@ -431,12 +430,10 @@
   <string name="about">O programie</string>
   <string name="authors">Autorzy</string>
   <string name="thanks_to">Podziękowania</string>
-  <string name="easter_egg">Jajka wielkanocne</string>
   <string name="version">Wersja %s</string>
   <string name="about_kde">Opis KDE</string>
   <string name="kde_be_free">KDE - Bądź wolny!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Stuknij tutaj, aby wpisać</string>
   <string name="clear_compose">Wyczyść</string>
   <string name="send_compose">Wyślij</string>

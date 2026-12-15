@@ -22,7 +22,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
 import org.kde.kdeconnect.BackgroundService
@@ -61,7 +60,6 @@ class MainActivity : AppCompatActivity(), OnSharedPreferenceChangeListener, app.
         super.onCreate(savedInstanceState)
         DeviceHelper.initializeDeviceId(this)
         setContentView(binding.root)
-        binding.toolbarLayout.root.isVisible = false
         onBackPressedDispatcher.addCallback(this, goHome)
         PreferenceManager.getDefaultSharedPreferences(this).registerOnSharedPreferenceChangeListener(this)
         if (savedInstanceState == null) {

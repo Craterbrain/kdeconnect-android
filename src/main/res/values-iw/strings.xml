@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">שליחת לחיצות מקשים למארח</string>
   <string name="sendkeystrokes_disabled_toast">שליחת לחיצות מקשים מושבתת - יש להפעיל אותה בהגדרות</string>
   <string name="sendkeystrokes_wrong_data">סוג קובץ מדיה שגוי - צריך להיות ‚text/x-keystrokes’</string>
-  <string name="sendkeystrokes_sent_text">%1$s נשלחו למכשיר %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">המודול הזה מאפשר ליישומונים אחרים לשתף מקטעי טקסט כלחיצות מקשים שתישלחנה למארח המחובר</string>
   <string name="sendkeystrokes_pref_category_title">שליחת לחיצות מקשים</string>
   <string name="sendkeystrokes_pref_enabled">הפעלת שליחת לחיצות מקשים</string>
@@ -443,12 +442,10 @@
   <string name="about">על אודות</string>
   <string name="authors">יוצרים</string>
   <string name="thanks_to">תודות</string>
-  <string name="easter_egg">ביצת פסחא</string>
   <string name="version">גרסה %s</string>
   <string name="about_kde">על KDE</string>
   <string name="kde_be_free">KDE - להרגיש את החופש!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">יש לגעת כדי להקליד</string>
   <string name="clear_compose">פינוי</string>
   <string name="send_compose">שליחה</string>

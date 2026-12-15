@@ -8,11 +8,7 @@ package org.kde.kdeconnect.plugins.sftp
 import android.content.Context
 import android.provider.DocumentsContract
 import android.util.AttributeSet
-import android.view.View
-import android.widget.CheckBox
 import androidx.preference.DialogPreference
-import androidx.preference.PreferenceViewHolder
-import org.kde.kdeconnect_tp.R
 
 class StoragePreference(context: Context, attrs: AttributeSet? = null) :
     DialogPreference(
@@ -20,25 +16,8 @@ class StoragePreference(context: Context, attrs: AttributeSet? = null) :
     ) {
     var storageInfo: SftpPlugin.StorageInfo? = null
         private set
-    private var onLongClickListener: OnLongClickListener? = null
-
-    lateinit var checkbox: CheckBox
-    var inSelectionMode: Boolean = false
-        set(value) {
-            if (field != value) {
-                field = value
-                notifyChanged()
-            }
-        }
-
     init {
-        dialogLayoutResource = R.layout.fragment_storage_preference_dialog
-        widgetLayoutResource = R.layout.preference_checkbox
         isPersistent = false
-    }
-
-    fun setOnLongClickListener(listener: OnLongClickListener?) {
-        this.onLongClickListener = listener
     }
 
     fun setStorageInfo(storageInfo: SftpPlugin.StorageInfo) {
@@ -71,30 +50,4 @@ class StoragePreference(context: Context, attrs: AttributeSet? = null) :
         }
     }
 
-    override fun onBindViewHolder(holder: PreferenceViewHolder) {
-        super.onBindViewHolder(holder)
-
-        checkbox = holder.itemView.findViewById<View>(R.id.checkbox) as CheckBox
-        checkbox.visibility = if (inSelectionMode) View.VISIBLE else View.INVISIBLE
-
-        holder.itemView.setOnLongClickListener {
-            onLongClickListener?.let {
-                it.onLongClick(this@StoragePreference)
-                true
-            } ?: false
-        }
-    }
-
-    override fun onClick() {
-        if (inSelectionMode) {
-            checkbox.isChecked = !checkbox.isChecked
-            return
-        }
-
-        super.onClick()
-    }
-
-    interface OnLongClickListener {
-        fun onLongClick(storagePreference: StoragePreference)
-    }
 }

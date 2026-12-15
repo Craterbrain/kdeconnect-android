@@ -58,7 +58,7 @@
   <string name="send_ping">Skicka ping</string>
   <string name="open_mpris_controls">Kontroll av multimedia</string>
   <string name="remotekeyboard_editing_only_title">Hantera bara externa tangenter vid redigering</string>
-  <string name="remotekeyboard_not_connected">Det finns ingen aktiv anslutning till externt tangentbord, upprätta en i KDE-anslut</string>
+  <string name="remotekeyboard_not_connected">Det finns ingen aktiv anslutning till externt tangentbord, upprätta en i Connect</string>
   <string name="remotekeyboard_connected">Anslutning till externt tangentbord är aktiv</string>
   <string name="remotekeyboard_multiple_connections">Det finns mer än en anslutning till externt tangentbord, välj apparat att anpassa</string>
   <string name="open_mousepad">Extern inmatning</string>
@@ -105,7 +105,6 @@
   <string name="sendkeystrokes_textbox_hint">Skicka tangentnedtryckningar till värddator</string>
   <string name="sendkeystrokes_disabled_toast">Skicka tangentnedtryckningar är inaktiverat: aktivera det i inställningarna</string>
   <string name="sendkeystrokes_wrong_data">Ogiltig Mime-type, måste vara \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Skickade %1$s till enhet %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Modulen låter andra program att dela textsegment som tangentnedtryckningar vilka skickas till den anslutna värddatorn</string>
   <string name="sendkeystrokes_pref_category_title">Skicka tangentnedtryckningar</string>
   <string name="sendkeystrokes_pref_enabled">Aktivera skicka tangentnedtryckningar</string>
@@ -343,7 +342,7 @@
   <string name="devices">Apparater</string>
   <string name="settings_rename">Apparatnamn</string>
   <string name="settings_dark_mode">Mörkt tema</string>
-  <string name="settings_export_logs">Exportera loggar från KDE anslut</string>
+  <string name="settings_export_logs">Exportera loggar från Connect</string>
   <string name="settings_export_logs_text">Generera en fil med körinformation som kan hjälpa till att felsöka problem.</string>
   <string name="settings_more_settings_title">Fler inställningar</string>
   <string name="settings_more_settings_text">Inställningar per apparat hittas i \'Insticksprograminställningar\' på apparaten.</string>
@@ -415,12 +414,10 @@
   <string name="about">Om</string>
   <string name="authors">Författare</string>
   <string name="thanks_to">Tack till</string>
-  <string name="easter_egg">Påskägg</string>
   <string name="version">Version %s</string>
   <string name="about_kde">Om KDE</string>
   <string name="kde_be_free">KDE - Lev fri!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Rör här för att skriva</string>
   <string name="clear_compose">Rensa</string>
   <string name="send_compose">Skicka</string>

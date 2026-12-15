@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Ana makineye düğme basımlarını gönder</string>
   <string name="sendkeystrokes_disabled_toast">Düğme basımlarını gönderme devre dışı — ayarlarda etkinleştirin</string>
   <string name="sendkeystrokes_wrong_data">Geçersiz MIME türü — “text/x-keystrokes” olmalı</string>
-  <string name="sendkeystrokes_sent_text">%2$s aygıtına %1$s gönderildi</string>
   <string name="sendkeystrokes_pref_category_summary">Bu modül, diğer uygulamaların metin segmentlerini düğme basımları olarak bağlı olan makineye göndermelerine izin verir.</string>
   <string name="sendkeystrokes_pref_category_title">Düğme Basımları Gönder</string>
   <string name="sendkeystrokes_pref_enabled">Düğme basımı göndermeyi etkinleştir</string>
@@ -427,12 +426,10 @@
   <string name="about">Hakkında</string>
   <string name="authors">Yazarlar</string>
   <string name="thanks_to">Teşekkürler</string>
-  <string name="easter_egg">Sürpriz Yumurta</string>
   <string name="version">Sürüm %s</string>
   <string name="about_kde">KDE Hakkında</string>
   <string name="kde_be_free">KDE — Özgür olun!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Yazmak için buraya dokunun</string>
   <string name="clear_compose">Temiz</string>
   <string name="send_compose">Gönder</string>

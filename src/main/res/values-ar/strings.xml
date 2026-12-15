@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">أرسل ضغطات المفاتيح إلى المضيف</string>
   <string name="sendkeystrokes_disabled_toast">إرسال ضغطات المفاتيح معطل - تمكينه في الإعدادات</string>
   <string name="sendkeystrokes_wrong_data">نوع ملف غير صحيح - يجب أن يكون \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">أرسل %1$s إلى جهاز %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">تسمح هذه الوحدة للتطبيقات الأخرى بمشاركة مقاطع النص على شكل ضغطات مفاتيح والتي ستُرسل إلى المضيف المتصل</string>
   <string name="sendkeystrokes_pref_category_title">أرسل ضغطات المفاتيح</string>
   <string name="sendkeystrokes_pref_enabled">مكّن إرسال ضغطات المفاتيح</string>
@@ -459,12 +458,10 @@
   <string name="about">عن</string>
   <string name="authors">المؤلفون</string>
   <string name="thanks_to">الشكر إلى</string>
-  <string name="easter_egg">بيض الفصح</string>
   <string name="version">الإصدار %s</string>
   <string name="about_kde">عن كِيدِي</string>
   <string name="kde_be_free">كِيدِي- كن حرًّا!</string>
   <string name="kde">كِيدِي</string>
-  <string name="konqi">كوينكي</string>
   <string name="click_here_to_type">اطُرق هنا لتكتب</string>
   <string name="clear_compose">امحُ</string>
   <string name="send_compose">أرسل</string>

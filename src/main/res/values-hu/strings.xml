@@ -77,7 +77,6 @@
   <string name="sendkeystrokes_textbox_hint">Billentyűleütések küldése a gazdagépnek</string>
   <string name="sendkeystrokes_disabled_toast">Billentyűleütések küldése kikapcsolva - kapcsolja be a beállításokban</string>
   <string name="sendkeystrokes_wrong_data">Érvénytelen MIME-típus - „text/x-keystrokes” kell</string>
-  <string name="sendkeystrokes_sent_text">%1$s küldése a(z) %2$s eszköznek</string>
   <string name="sendkeystrokes_pref_category_summary">Ez a modul lehetővé teszi más alkalmazások számára, hogy szövegrészleteket osszanak meg billentyűleütésként, amelyek elküldésre kerülnek a csatlakoztatott gépnek</string>
   <string name="sendkeystrokes_pref_category_title">Billentyűleütések küldése</string>
   <string name="sendkeystrokes_pref_enabled">Billentyleütések küldésének bekapcsolása</string>
@@ -335,12 +334,10 @@
   <string name="about">Névjegy</string>
   <string name="authors">Szerzők</string>
   <string name="thanks_to">Köszönet</string>
-  <string name="easter_egg">Easter Egg</string>
   <string name="version">Verzió: %s</string>
   <string name="about_kde">A KDE névjegye</string>
   <string name="kde_be_free">KDE - Légy szabad!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Koppintson a gépeléshez</string>
   <string name="clear_compose">Törlés</string>
   <string name="send_compose">Küldés</string>

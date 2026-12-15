@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Enviar pressionamento de teclas para o host</string>
   <string name="sendkeystrokes_disabled_toast">O envio de pressionamento de tecla está desabilitado - habilite-o nas configurações</string>
   <string name="sendkeystrokes_wrong_data">Tipo MIME inválido - precisa ser \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Enviar %1$s para o dispositivo %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Este módulo permite a outros aplicativos compartilhar segmentos de texto como pressionamento de teclas que serão enviados para o host conectado</string>
   <string name="sendkeystrokes_pref_category_title">Enviar pressionamento de teclas</string>
   <string name="sendkeystrokes_pref_enabled">Habilitar o envio de pressionamento de teclas</string>
@@ -427,12 +426,10 @@
   <string name="about">Sobre</string>
   <string name="authors">Autores</string>
   <string name="thanks_to">Agradecimentos a</string>
-  <string name="easter_egg">Easter Egg</string>
   <string name="version">Versão %s</string>
   <string name="about_kde">Sobre a KDE</string>
   <string name="kde_be_free">KDE - Seja livre!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Toque aqui para digitar</string>
   <string name="clear_compose">Limpar</string>
   <string name="send_compose">Enviar</string>

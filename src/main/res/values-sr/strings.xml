@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Пошаљи притиске тастера домаћину</string>
   <string name="sendkeystrokes_disabled_toast">Слање притисака тастера је искључено — укључите га у поставкама</string>
   <string name="sendkeystrokes_wrong_data">Лош МИМЕ тип — мора бити „text/x-keystrokes“</string>
-  <string name="sendkeystrokes_sent_text">„%1$s“ послато на уређај %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Овај модул омогућава другим програмима да деле делове текста као притиске тастера, који се шаљу повезаном домаћину</string>
   <string name="sendkeystrokes_pref_category_title">Слање притисака тастера</string>
   <string name="sendkeystrokes_pref_enabled">Укључи слање притисака тастера</string>
@@ -435,12 +434,10 @@
   <string name="about">О програму</string>
   <string name="authors">Аутори</string>
   <string name="thanks_to">Захвалнице</string>
-  <string name="easter_egg">Ускршње јаје</string>
   <string name="version">Верзија %s</string>
   <string name="about_kde">О КДЕ‑у</string>
   <string name="kde_be_free">КДЕ — ка слободи!</string>
   <string name="kde">КДЕ</string>
-  <string name="konqi">Конки</string>
   <string name="click_here_to_type">Тапните овде за куцање</string>
   <string name="clear_compose">Очисти</string>
   <string name="send_compose">Пошаљи</string>

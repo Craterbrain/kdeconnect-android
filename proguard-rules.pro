@@ -30,3 +30,8 @@
 
 # Don't let R8 merge exception classes, or crash reports show the wrong type
 -keep,allowshrinking class * extends java.lang.Throwable
+
+# ExtendedFragmentAdapter reads this field for media volume key dispatch.
+-keepclassmembers class androidx.viewpager2.adapter.FragmentStateAdapter {
+    *** mFragments;
+}

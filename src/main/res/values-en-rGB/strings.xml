@@ -85,7 +85,6 @@
   <string name="sendkeystrokes_textbox_hint">Send keystrokes to host</string>
   <string name="sendkeystrokes_disabled_toast">Sending keystrokes is disabled - enable it in the settings</string>
   <string name="sendkeystrokes_wrong_data">Invalid mime type - needs to be \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Sent %1$s to device %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">This module allows other apps to share text segments as keystrokes which will get send to the connected host</string>
   <string name="sendkeystrokes_pref_category_title">Send Keystrokes</string>
   <string name="sendkeystrokes_pref_enabled">Enable Keystrokes sending</string>
@@ -367,12 +366,10 @@
   <string name="about">About</string>
   <string name="authors">Authors</string>
   <string name="thanks_to">Thanks To</string>
-  <string name="easter_egg">Easter Egg</string>
   <string name="version">Version %s</string>
   <string name="about_kde">About KDE</string>
   <string name="kde_be_free">KDE - Be Free!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tap here to type</string>
   <string name="clear_compose">Clear</string>
   <string name="send_compose">Send</string>

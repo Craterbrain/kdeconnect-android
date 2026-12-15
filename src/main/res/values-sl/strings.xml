@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Pošlji pritiske tipk gostitelju</string>
   <string name="sendkeystrokes_disabled_toast">Pošiljanje pritiskov tipk je onemogočeno - omogočite jih v nastavitvah</string>
   <string name="sendkeystrokes_wrong_data">Neveljavna vrsta mime - mora biti \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Poslano %1$s na napravo %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Ta modul omogoča drugim aplikacijam, da si delijo segmente besedila kot pritiske tipk, ki jih bo prejele za pošiljanje k povezanemu gostitelju</string>
   <string name="sendkeystrokes_pref_category_title">Pošlji pritiske tipk</string>
   <string name="sendkeystrokes_pref_enabled">Omogoči pošiljanje pritiskov tipk</string>
@@ -443,12 +442,10 @@
   <string name="about">O programu</string>
   <string name="authors">Avtorji</string>
   <string name="thanks_to">Zahvale tudi</string>
-  <string name="easter_egg">Velikonočno jajce</string>
   <string name="version">Različica %s</string>
   <string name="about_kde">O KDE</string>
   <string name="kde_be_free">KDE - Bodite svobodni!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Tapkajte, tukaj za tipkanje</string>
   <string name="clear_compose">Očisti</string>
   <string name="send_compose">Pošlji</string>

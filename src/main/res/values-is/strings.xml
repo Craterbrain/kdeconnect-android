@@ -90,7 +90,6 @@
   <string name="sendkeystrokes_textbox_hint">Senda lyklaáslátt til hýsilvélar</string>
   <string name="sendkeystrokes_disabled_toast">Sending lyklaásláttar er ekki virkt, virkjaðu það í stillingunum</string>
   <string name="sendkeystrokes_wrong_data">Ógild mime-tegund - þarf að vera \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Sendi %1$s til tækisins %2$s</string>
   <string name="sendkeystrokes_pref_category_title">Senda lyklaáslátt</string>
   <string name="sendkeystrokes_pref_enabled">Virkja sendingu lyklaásláttar</string>
   <string name="sendkeystrokes_pref_enabled_summary">Hlusta eftir gögnum með MIME-tegund \'text/x-keystrokes\'</string>
@@ -189,7 +188,7 @@
     <item>2 mínútur</item>
   </string-array>
   <string name="mpris_notification_settings_title">Birta tilkynningar fyrir margmiðlunarstýringar</string>
-  <string name="mpris_notification_settings_summary">Gerir kleift að stýra margmiðlunarspilurunum þínum án þess að opna KDE-tengingar</string>
+  <string name="mpris_notification_settings_summary">Gerir kleift að stýra margmiðlunarspilurunum þínum án þess að opna Connect</string>
   <string name="share_to">Deila með…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="protocol_version">Útgáfa samskiptamáta:</string>
@@ -365,12 +364,10 @@
   <string name="about">Um hugbúnaðinn</string>
   <string name="authors">Höfundar</string>
   <string name="thanks_to">Þakkir fá</string>
-  <string name="easter_egg">Páskaegg</string>
   <string name="version">Útgáfa %s</string>
   <string name="about_kde">Um KDE</string>
   <string name="kde_be_free">KDE - Vertu frjáls!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Ýttu hér til að skrifa</string>
   <string name="clear_compose">Hreinsa</string>
   <string name="send_compose">Senda</string>

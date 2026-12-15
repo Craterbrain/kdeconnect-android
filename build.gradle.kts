@@ -272,26 +272,21 @@ dependencies {
         val bundle = design.task(":design:bundle${variant.replaceFirstChar { it.uppercase() }}Aar")
         add("${variant}Implementation", files(aar).builtBy(bundle))
     }
+    // The local AAR cannot export Plait Design’s Compose BOM. Mirror its API constraints.
+    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.constraintlayout.compose)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.androidx.media)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.preference.ktx)
     implementation(libs.androidx.recyclerview)
-    implementation(libs.androidx.swiperefreshlayout)
+    implementation(libs.androidx.viewpager2) // Media tabs previously inherited this from Material Views.
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.lifecycle.viewmodel.ktx) // For ViewModel
     implementation(libs.androidx.lifecycle.livedata.ktx) // For LiveData
     implementation(libs.androidx.lifecycle.process) // For ProcessLifecycleOwner
-    implementation(libs.androidx.gridlayout)
-    implementation(libs.google.android.material)
     implementation(libs.coil.core) //For loading and caching album art
     implementation(libs.coil.network.okhttp)
     implementation(libs.slf4j.api)

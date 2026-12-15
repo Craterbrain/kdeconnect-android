@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Надіслати натискання клавіш на вузол</string>
   <string name="sendkeystrokes_disabled_toast">Надсилання натискань клавіш вимкнено — увімкніть його у параметрах програми</string>
   <string name="sendkeystrokes_wrong_data">Некоректний тип MIME — типом має бути «text/x-keystrokes»</string>
-  <string name="sendkeystrokes_sent_text">%1$s надіслано на пристрій %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">За допомогою цього модуля інші програми можуть спільно використовувати фрагменти тексту як натискання клавіш, які буде надіслано до з\'єднаного вузла мережі</string>
   <string name="sendkeystrokes_pref_category_title">Надсилання натискань клавіш</string>
   <string name="sendkeystrokes_pref_enabled">Увімкнути надсилання натискань клавіш</string>
@@ -443,12 +442,10 @@
   <string name="about">Про програму</string>
   <string name="authors">Автори</string>
   <string name="thanks_to">Подяки</string>
-  <string name="easter_egg">Великоднє яйце</string>
   <string name="version">Версія %s</string>
   <string name="about_kde">Про KDE</string>
   <string name="kde_be_free">KDE — почувайтеся вільно!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Торкніться тут, щоб почати введення</string>
   <string name="clear_compose">Спорожнити</string>
   <string name="send_compose">Надіслати</string>

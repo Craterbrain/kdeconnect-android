@@ -81,7 +81,6 @@
     <item>ძლიერი</item>
     <item>უძლიერესი</item>
   </string-array>
-  <string name="sendkeystrokes_sent_text">%1$s გაგზავნილია მოწყობილობაზე %2$s</string>
   <string name="sendkeystrokes_pref_category_title">სად გაიგზავნება ღილაკის დაჭერა</string>
   <string name="sendkeystrokes_pref_enabled">ღილაკის დაჭერის გაგზავნის ჩართვა</string>
   <string name="mouse_receiver_plugin_name">თაგუნას მიმღები</string>
@@ -297,12 +296,10 @@
   <string name="about">შესახებ</string>
   <string name="authors">ავტორები</string>
   <string name="thanks_to">&amp;მადლობა</string>
-  <string name="easter_egg">სააღდგომო კვერცხი</string>
   <string name="version">ვერისა %s</string>
   <string name="about_kde">KDE-ს შესახებ</string>
   <string name="kde_be_free">KDE - იყავი თავისუფალი!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">ასაკრეფად აქ დაატყაპუნეთ</string>
   <string name="clear_compose">გაწმენდა</string>
   <string name="send_compose">გაგზავნა</string>

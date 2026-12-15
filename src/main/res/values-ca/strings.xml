@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Envia les pulsacions de tecla a la màquina</string>
   <string name="sendkeystrokes_disabled_toast">L\'enviament de les pulsacions de tecla està inhabilitat -habiliteu-lo a la configuració-</string>
   <string name="sendkeystrokes_wrong_data">El tipus MIME no és vàlid -ha de ser «text/x-keystrokes»-</string>
-  <string name="sendkeystrokes_sent_text">Envia %1$s al dispositiu %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Aquest mòdul permet que les altres aplicacions comparteixin segments de text com a pulsacions de tecla que s\'enviaran a la màquina connectada</string>
   <string name="sendkeystrokes_pref_category_title">Envia les pulsacions de tecla</string>
   <string name="sendkeystrokes_pref_enabled">Activa l\'enviament de les pulsacions de tecla</string>
@@ -427,12 +426,10 @@
   <string name="about">Quant al</string>
   <string name="authors">Autors</string>
   <string name="thanks_to">Gràcies a</string>
-  <string name="easter_egg">Ou de Pasqua</string>
   <string name="version">Versió %s</string>
   <string name="about_kde">Quant al KDE</string>
   <string name="kde_be_free">KDE - Sigues lliure!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Toqueu aquí per a teclejar</string>
   <string name="clear_compose">Neteja</string>
   <string name="send_compose">Envia</string>

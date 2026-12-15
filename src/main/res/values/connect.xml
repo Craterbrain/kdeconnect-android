@@ -51,4 +51,26 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="connect_clipboard_sent">Clipboard sent</string>
     <string name="connect_lost">Connection lost</string>
     <string name="connect_lost_body">Check that %1$s is online. Controls will return when it reconnects.</string>
+    <item type="id" name="fragmentPlaceHolder" />
+    <item type="id" name="mpris_pager" />
+    <!-- Preserve upstream device and plugin action IDs without shipping a second icon set. -->
+    <item type="drawable" name="ic_baseline_content_paste_24">@drawable/ps_paste</item>
+    <item type="drawable" name="ic_device_desktop_32dp">@drawable/ps_desktop</item>
+    <item type="drawable" name="ic_device_desktop_shortcut">@drawable/ps_desktop</item>
+    <item type="drawable" name="ic_device_laptop_32dp">@drawable/ps_laptop</item>
+    <item type="drawable" name="ic_device_laptop_shortcut">@drawable/ps_laptop</item>
+    <item type="drawable" name="ic_device_phone_32dp">@drawable/ps_phone_android</item>
+    <item type="drawable" name="ic_device_phone_shortcut">@drawable/ps_phone_android</item>
+    <item type="drawable" name="ic_device_tablet_32dp">@drawable/ps_tablet</item>
+    <item type="drawable" name="ic_device_tablet_shortcut">@drawable/ps_tablet</item>
+    <item type="drawable" name="ic_device_tv_32dp">@drawable/ps_tv</item>
+    <item type="drawable" name="ic_device_tv_shortcut">@drawable/ps_tv</item>
+    <item type="drawable" name="ic_draw_24dp">@drawable/ps_markup</item>
+    <item type="drawable" name="ic_presenter_24dp">@drawable/ps_slideshow</item>
+    <item type="drawable" name="icon">@drawable/ps_devices</item>
+    <item type="drawable" name="mpris_plugin_action_24dp">@drawable/ps_music</item>
+    <item type="drawable" name="run_command_plugin_icon_24dp">@drawable/ps_terminal</item>
+    <item type="drawable" name="share_plugin_action_24dp">@drawable/ps_folder_shared</item>
+    <item type="drawable" name="touchpad_plugin_action_24dp">@drawable/ps_mouse</item>
+    <item type="drawable" name="tv_remote_24px">@drawable/ps_settings_remote</item>
 </resources>

@@ -106,7 +106,6 @@
   <string name="sendkeystrokes_textbox_hint">Odoslať stlačenia klávesov hostiteľovi</string>
   <string name="sendkeystrokes_disabled_toast">Odosielanie klávesových úderov je zakázané - povoľte ho v nastaveniach</string>
   <string name="sendkeystrokes_wrong_data">Neplatný typ MIME - musí byť \'text/x-keystrokes\'</string>
-  <string name="sendkeystrokes_sent_text">Odoslané %1$s do zariadenia %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Tento modul umožňuje iným aplikáciám zdieľať textové segmenty ako klávesové údery, ktoré budú odoslané na pripojený hostiteľ</string>
   <string name="sendkeystrokes_pref_category_title">Odoslať stlačenia klávesov</string>
   <string name="sendkeystrokes_pref_enabled">Povoliť odosielanie stlačení klávesov</string>
@@ -443,12 +442,10 @@
   <string name="about">O aplikácii</string>
   <string name="authors">Tvorcovia</string>
   <string name="thanks_to">Poďakovanie</string>
-  <string name="easter_egg">Veľkonočné vajíčko</string>
   <string name="version">Verzia %s</string>
   <string name="about_kde">O prostredí KDE</string>
   <string name="kde_be_free">KDE - Buďte voľní!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Ťuknutím otvoríte</string>
   <string name="clear_compose">Vyčistiť</string>
   <string name="send_compose">Poslať</string>

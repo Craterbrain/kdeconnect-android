@@ -86,7 +86,6 @@
   <string name="sendkeystrokes_textbox_hint">Enviar as pulsacións de tecla á máquina</string>
   <string name="sendkeystrokes_disabled_toast">O envío de pulsación de teclas está desactivado; actíveo na configuración.</string>
   <string name="sendkeystrokes_wrong_data">Tipo MIME incorrecto, ten que ser «text/x-keystrokes».</string>
-  <string name="sendkeystrokes_sent_text">Enviouse %1$s ao dispositivo %2$s</string>
   <string name="sendkeystrokes_pref_category_summary">Este módulo permite a outras aplicacións compartir segmentos de texto como pulsacións de tecla que se enviarán á máquina conectada</string>
   <string name="sendkeystrokes_pref_category_title">Enviar pulsacións de tecla</string>
   <string name="sendkeystrokes_pref_enabled">Activar o envío de pulsacións de tecla</string>
@@ -376,12 +375,10 @@
   <string name="about">Sobre</string>
   <string name="authors">Autoría</string>
   <string name="thanks_to">Agradecementos</string>
-  <string name="easter_egg">Ovo de Pascua</string>
   <string name="version">Versión %s</string>
   <string name="about_kde">Sobre KDE</string>
   <string name="kde_be_free">KDE — Sexa libre!</string>
   <string name="kde">KDE</string>
-  <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Toque aquí para escribir</string>
   <string name="clear_compose">Baleirar</string>
   <string name="send_compose">Enviar</string>
