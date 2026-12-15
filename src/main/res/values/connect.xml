@@ -1,0 +1,28 @@
+<!--
+SPDX-FileCopyrightText: 2026 PlaitOS contributors
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+<resources>
+    <item type="mipmap" name="connect">@drawable/ps_devices</item>
+    <string name="connect_nearby">Nearby</string>
+    <string name="connect_empty">No devices nearby</string>
+    <string name="connect_hint">Connect both devices to the same Wi-Fi network, then open KDE Connect on the other device.</string>
+    <string name="connect_this_device">This phone · %1$s</string>
+    <string name="connect_pair">Pair with %1$s?</string>
+    <string name="connect_pending">Waiting for %1$s</string>
+    <string name="connect_incoming">Request from %1$s</string>
+    <string name="connect_code">Check that this code matches on both devices. Only pair devices you trust.</string>
+    <string name="connect_code_label">Verification code</string>
+    <string name="connect_wait">Accept the request on the other device.</string>
+    <string name="connect_retry">Try again</string>
+    <string name="connect_timeout">The pairing request timed out. Keep both devices open and try again.</string>
+    <string name="connect_offline">%1$s is offline</string>
+    <string name="connect_unknown">Device unavailable</string>
+    <string name="connect_notification">Allow notifications for pairing requests</string>
+    <string name="connect_network">Allow access to devices on your network</string>
+    <string name="connect_searching">Searching…</string>
+    <string name="connect_consent">Pairing gives these devices access to each other. Only pair devices you trust.</string>
+    <string name="connect_online">Connected</string>
+    <string name="connect_offline_label">Offline</string>
+    <string name="connect_invitation">Pairing request</string>
+</resources>

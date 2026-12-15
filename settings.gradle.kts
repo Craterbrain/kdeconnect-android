@@ -30,3 +30,5 @@ buildscript {
 }
 
 rootProject.name = "kdeconnect-android"
+
+includeBuild("../plait-design")

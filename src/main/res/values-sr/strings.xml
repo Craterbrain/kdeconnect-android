@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">КДЕ‑конекција</string>
+  <string name="kde_connect">Connect</string>
   <string name="manifest_label_share">Пошаљи на уређај</string>
   <string name="foreground_notification_no_devices">Нема повезаних уређаја</string>
   <string name="foreground_notification_devices">Повезани уређаји: %s</string>
@@ -387,7 +387,7 @@
   <string name="allow_all_networks_text">Дозволи све</string>
   <string name="location_permission_needed_title">Потребна је дозвола</string>
   <string name="bluetooth_permission_needed_desc">КДЕ‑конекцији је потребна дозвола за повезивање са оближњим уређајима, како би уређаји упарени преко блутута били доступни у КДЕ‑конекцији.</string>
-  <string name="location_permission_needed_desc">КДЕ‑конекцији је потребна дозвола за локацију у позадини, да би се знало на коју сте вај‑фај мрежу повезани чак и кад је програм у позадини. Разлог је то што имена вај‑фај мрежа око вас могу послужити за утврђивање ваше локације, иако КДЕ‑конекција то не ради.</string>
+  <string name="location_permission_needed_desc">КДЕ‑конекцији је потребна дозвола за локацију у позадини, да би се знало на коју сте вај‑фај мрежу повезани чак и кад је програм у позадини. Разлог је то што имена вај‑фај мрежа око вас могу послужити за утврђивање ваше локације, иако Connect то не ради.</string>
   <string name="mpris_open_url">Настави пуштање овде</string>
   <string name="cant_open_url">Не могу да отворим УРЛ за наставак пуштања</string>
   <string name="bigscreen_home">Домаћи екран</string>

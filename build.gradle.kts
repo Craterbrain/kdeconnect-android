@@ -39,11 +39,11 @@ android {
     namespace = "org.kde.kdeconnect_tp"
     compileSdk = 37
     defaultConfig {
-        applicationId = "org.kde.kdeconnect_tp"
-        minSdk = 23 // https://apilevels.com/
+        applicationId = "app.plait.connect"
+        minSdk = 24 // https://apilevels.com/
         targetSdk = 37
         versionCode = 13706
-        versionName = "1.37.6"
+        versionName = "0.1.0"
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     buildFeatures {
@@ -263,6 +263,15 @@ dependencies {
     coreLibraryDesugaring(libs.android.desugarJdkLibsNio)
 
     // Compose
+    // AGP rejects cross-version Android project variants (Connect 9.5, Design 9.0).
+    // Consume the included build's matching AAR. Its UI, Material 3 and Core dependencies
+    // are already provided here. Keep the upstream compiler, D8 and licence report.
+    val design = gradle.includedBuild("plait-design")
+    for (variant in listOf("debug", "release")) {
+        val aar = design.projectDir.resolve("design/build/outputs/aar/design-$variant.aar")
+        val bundle = design.task(":design:bundle${variant.replaceFirstChar { it.uppercase() }}Aar")
+        add("${variant}Implementation", files(aar).builtBy(bundle))
+    }
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.activity.compose)
@@ -353,6 +362,8 @@ tasks.named("preBuild") {
 }
 
 tasks.withType<Test>().configureEach {
+    // JDK 17 reads stale JAR indexes during Robolectric package discovery.
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
     testLogging {
         exceptionFormat = TestExceptionFormat.FULL
     }

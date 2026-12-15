@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect · Android UI migration
 
-Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. All replacement rows are pending. No runtime or build claims are made here.
+Review baseline · upstream v1.37.6 (`46dcdb12`). M1 is a static source inventory. M2.01–M2.10 implemented. See [the merge ledger](UPSTREAM-DIFF.md) for verification and exceptions. M3–M7 remain pending.
 
 ## Surface register
 
@@ -213,17 +213,15 @@ M6.44 | RemoteKeyboardService | Connected | Status key and isConnected
 2. Retain manifest class names as thin hosts for external intents and upstream plugin references. MainActivity owns the route stack and consumes onCreate/onNewIntent extras once. Use the existing fragment manager for temporary destinations and dialog contracts. Leave untouched destinations reachable until their replacement lands. A single action adapter maps plugin key and action identity to Plait presentation, retains availability/order and invokes the original callback. Never dispatch by translated label. Reuse plugin handlers and teardown for media, sensor, stylus, key and widget lifetimes.
 3. Keep the four upstream dialog builder contracts. Render a shared Plait sheet in their host, preserving callbacks, cancellation, permission results and reload behavior. Resolve peer and plugin again after recreation. Keep PluginSettingsFragment factory signatures and XML IDs as metadata. Read their keys, choices, dependencies, types and defaults into Plait controls without displaying Preference widgets. Use plugin.preferences and sharedPreferencesName as the authority for app, plugin and device scope. Special settings retain destination/storage helpers and existing grant lifetimes. Keep SettingsFragment.KEY_BLUETOOTH_ENABLED and CustomDevicesActivity.getCustomDeviceList, preference key and delimiter because BluetoothLinkProvider and LanLinkProvider import them.
 4. Keep the namespace `org.kde.kdeconnect_tp` for R and BuildConfig and all upstream backend packages. Set applicationId `app.plait.connect`, retain debug suffix `.debug`, versionName `0.1.0` and debug suffix `-debug`. Keep existing debug.keystore confined to debug and release unsigned. New app ID means a separate sandbox and fresh pairing. Never migrate private keys. Preserve protocol identifiers, URL scheme, intent extras, exported flags, channel IDs, preferences and widget keys. Replace two hard-coded package assumptions in M2, using the running package for FileProvider authority and self-notification filtering.
-5. Follow plait-listen's settings substitution and add only `implementation("app.plait:design")`. Plait Design declares minSdk 24 against upstream 23. Propose 24 subject to review. Keep compile/target 37. Do not bypass manifest checks. Keep legacy dependencies during coexistence. In M7 remove material-icons-core and constraintlayout-compose and their catalog entries. Remove google-android-material once Material XML parents, DynamicColors, dialogs, widgets, DrawingPadView and overlay imports are gone. Verify actual debug/release dependency graphs and report direct removals and any transitive survivors. No dependencies removed in M1.
+5. Link the sibling via `includeBuild("../plait-design")`. The original module substitution proposal failed the AGP version check. M2 consumes its matching variant AAR through Gradle instead. See the merge ledger. Plait Design declares minSdk 24 against upstream 23. API 24 approved and implemented. Keep compile/target 37. Do not bypass manifest checks. Keep legacy dependencies during coexistence. In M7 remove material-icons-core and constraintlayout-compose and their catalog entries. Remove google-android-material once Material XML parents, DynamicColors, dialogs, widgets, DrawingPadView and overlay imports are gone. Verify actual debug/release dependency graphs and report direct removals and any transitive survivors. No dependencies removed in M1.
 
 ```kotlin
-includeBuild("../plait-design") {
-    dependencySubstitution { substitute(module("app.plait:design")).using(project(":design")) }
-}
+includeBuild("../plait-design")
 ```
 
 ## Delivery gates
 
-Each milestone ends with `./gradlew assembleDebug` and `./gradlew testDebugUnitTest`, installation on Android 16 AVD `plait36`, and personal review of light and dark screenshots for every changed screen and sheet under `docs/shots/m<n>/`. Include system entry points and transient states where reproducible. Record any unavailable hardware, OS-specific branch or peer scenario explicitly. Use debug-only fixtures for visual states if necessary and identify them separately from real interoperability tests. Report changed paths, results and completed register IDs. Stop for review without committing.
+Before each milestone uses a glyph, check its exact name against `../plait-design/design/icons.txt`. Use text or ask for an addition if missing. Each milestone ends with `./gradlew assembleDebug` and `./gradlew testDebugUnitTest`, installation on Android 16 AVD `plait36`, and personal review of light and dark screenshots for every changed screen and sheet under `docs/shots/m<n>/`. Include system entry points and transient states where reproducible. Record any unavailable hardware, OS-specific branch or peer scenario explicitly. Use debug-only fixtures for visual states if necessary and identify them separately from real interoperability tests. Report changed paths, results and completed register IDs. Stop for review without committing.
 
 Milestone | Buildable increment | Additional checks
 ---|---|---
@@ -240,9 +238,7 @@ Use **Connect** throughout, including debug branding and translated resources. A
 
 ## Review decisions
 
-- QUESTION FOR USER: May Connect raise minSdk from 23 to 24 to match Plait Design? This drops Android 6 support.
-- QUESTION FOR USER: May Plait Design add the Material Symbols glyph `arrow_selector_tool` for the accessibility cursor? The existing `mouse` depicts hardware. Use the same approved pointer with a Plait pressed tint.
-- QUESTION FOR USER: May Plait Design add Material Symbols `volume_off` for muted outputs? A labeled Mute/Unmute control can cover this without a new glyph.
+M2 review approved minSdk 24 and the Material Symbols Rounded glyphs `arrow_selector_tool` for the M6 accessibility cursor and `volume_off` for muted outputs in M4. Both are generated in Plait Design. Neither is used by M2.
 
 ## Expected upstream paths
 

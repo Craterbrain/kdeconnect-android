@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -14,72 +15,39 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import androidx.core.view.MenuProvider
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.plait.connect.ui.ConnectBridge
+import app.plait.connect.ui.DiscoveryScreen
+import app.plait.design.PlaitTheme
 import org.kde.kdeconnect.BackgroundService
-import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.base.BaseFragment
+import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.TrustedNetworkHelper
-import org.kde.kdeconnect.ui.compose.KdeTheme
-import org.kde.kdeconnect.ui.compose.screen.pairing.PairingScreen
 import org.kde.kdeconnect.ui.compose.screen.pairing.PairingViewModel
 import org.kde.kdeconnect_tp.R
 import org.kde.kdeconnect_tp.databinding.DevicesListBinding
 
-/**
- * The view that the user will see when there are no devices paired, or when you choose "add a new device" from the sidebar.
- */
+/** Android permission and discovery lifecycle host for the Plait device list. */
 class PairingFragment : BaseFragment<DevicesListBinding>() {
 
     private val viewModel by viewModels<PairingViewModel>()
 
-    private var listRefreshCalledThisFrame = false
-
     // Single instance so we don't create one observer per updateDeviceList call
     private val connectivityObserver = Observer<Boolean> { updateConnectivityInfoHeader(it) }
-
-    private val menuProvider = object : MenuProvider {
-
-        override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
-            menuInflater.inflate(R.menu.pairing, menu)
-        }
-
-        override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
-            return when (menuItem.itemId) {
-                R.id.menu_refresh -> {
-                    viewModel.onRefresh()
-                    true
-                }
-
-                R.id.menu_custom_device_list -> {
-                    startActivity(Intent(activity, CustomDevicesActivity::class.java))
-                    true
-                }
-
-                R.id.menu_trusted_networks -> {
-                    startActivity(Intent(activity, TrustedNetworksActivity::class.java))
-                    true
-                }
-
-                else -> false
-            }
-        }
-    }
 
     override fun onInflateBinding(
         inflater: LayoutInflater,
@@ -89,21 +57,39 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setActionBarText(getString(R.string.pairing_title))
-
-        activity?.addMenuProvider(menuProvider, viewLifecycleOwner, Lifecycle.State.RESUMED)
-
+        bridge = ConnectBridge(
+            viewModel,
+            savedInstanceState ?: arguments,
+            openPeer = { id, justPaired ->
+                @Suppress("DEPRECATION")
+                if (justPaired) view.announceForAccessibility(getString(R.string.pair_succeeded))
+                (activity as? MainActivity)?.onDeviceSelected(id)
+            }
+        )
+        refreshName()
         createComposeView()
     }
 
-    fun hasRequestedPermission(permission: String): Boolean {
+    private lateinit var bridge: ConnectBridge
+    private var phoneName by mutableStateOf("")
+
+    fun refreshName() {
+        phoneName = DeviceHelper.getDeviceName(requireContext())
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::bridge.isInitialized) bridge.save(outState)
+    }
+
+    private fun hasRequestedPermission(permission: String): Boolean {
         return context
             ?.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             ?.getBoolean(permission, false)
             ?: false
     }
 
-    fun markPermissionRequested(permission: String) {
+    private fun markPermissionRequested(permission: String) {
         context
             ?.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             ?.edit {
@@ -114,16 +100,16 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
     private fun createComposeView() {
         binding.composeView.apply {
             setContent {
-                KdeTheme(context) {
+                PlaitTheme {
                     val state by viewModel.pairingUiState.collectAsStateWithLifecycle()
 
-                    PairingScreen(
+                    DiscoveryScreen(
                         uiState = state,
-                        onClick = { deviceId ->
-                            viewModel.getDeviceById(deviceId)?.let { device ->
-                                deviceClicked(device)
-                            }
-                        },
+                        phoneName = phoneName,
+                        bridge = bridge,
+                        settings = { (activity as MainActivity).openSettings() },
+                        about = { (activity as MainActivity).openAbout() },
+                        trusted = { startActivity(Intent(activity, TrustedNetworksActivity::class.java)) },
                         onWifiSettingsClick = {
                             startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
                         },
@@ -158,7 +144,6 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
         }
     }
 
-
     private val notificationsPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) {
@@ -178,6 +163,8 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
     private val appSettingsLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             updatePermissionsHeader()
+            KdeConnect.getInstance().reloadAllDevicePlugins()
+            BackgroundService.ForceRefreshConnections(requireContext())
         }
 
     private fun openAppDetailsSettings() {
@@ -189,41 +176,19 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
     }
 
     private fun updateDeviceList() {
-        if (!isAdded) {
-            //Fragment is not attached to an activity. We will crash if we try to do anything here.
-            return
-        }
-
-        if (listRefreshCalledThisFrame) {
-            // This makes sure we don't try to call list.getFirstVisiblePosition()
-            // twice per frame, because the second time the list hasn't been drawn
-            // yet and it would always return 0.
-            return
-        }
-        listRefreshCalledThisFrame = true
-
-        //Check if we're on Wi-Fi/Local network. If we still see a device, don't do anything special
+        if (!hasBinding || parentFragmentManager.isStateSaved) return
         val service = BackgroundService.instance
         if (service == null) {
             updateConnectivityInfoHeader(isConnectedToNonCellularNetwork = true)
         } else {
             // Observed here rather than in onViewCreated() because the service may not exist yet at that point
             service.isConnectedToNonCellularNetwork.observe(viewLifecycleOwner, connectivityObserver)
+            updateConnectivityInfoHeader(service.isConnectedToNonCellularNetwork.value ?: true)
         }
 
         updatePermissionsHeader()
 
-        try {
-            val allDevices = KdeConnect.getInstance().devices.values.filter {
-                it.isReachable || it.isPaired
-            }
-
-            viewModel.updateDevices(devices = allDevices)
-        } catch (_: IllegalStateException) {
-            // Ignore: The activity was closed while we were trying to update it
-        } finally {
-            listRefreshCalledThisFrame = false
-        }
+        bridge.update(KdeConnect.getInstance().devices.values.filter { it.isReachable || it.isPaired })
     }
 
     private fun updateConnectivityInfoHeader(isConnectedToNonCellularNetwork: Boolean) {
@@ -249,22 +214,23 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
     override fun onStart() {
         super.onStart()
         KdeConnect.getInstance().addDeviceListChangedCallback("PairingFragment") {
-            activity?.runOnUiThread { this.updateDeviceList() }
+            activity?.runOnUiThread {
+                if (isAdded && lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) updateDeviceList()
+            }
         }
         BackgroundService.ForceRefreshConnections(requireContext()) // force a network re-discover
         updateDeviceList()
     }
 
-    override fun onStop() {
-        KdeConnect.getInstance().removeDeviceListChangedCallback("PairingFragment")
-        super.onStop()
+    override fun onResume() {
+        super.onResume()
+        updateDeviceList()
     }
 
-    fun deviceClicked(device: Device) {
-        (activity as? MainActivity)?.onDeviceSelected(
-            device.deviceId,
-            !device.isPaired || !device.isReachable
-        )
+    override fun onStop() {
+        bridge.stop()
+        KdeConnect.getInstance().removeDeviceListChangedCallback("PairingFragment")
+        super.onStop()
     }
 
     companion object {

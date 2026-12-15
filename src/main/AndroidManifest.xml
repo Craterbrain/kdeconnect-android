@@ -73,10 +73,10 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <uses-permission android:name="android.permission.CAMERA" />
 
     <application
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:icon="@mipmap/connect"
+        android:roundIcon="@mipmap/connect"
         android:label="@string/kde_connect"
-        android:banner="@mipmap/ic_launcher_banner"
+        android:banner="@mipmap/connect"
         android:supportsRtl="true"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

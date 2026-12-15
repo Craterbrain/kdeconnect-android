@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE-anslut</string>
+  <string name="kde_connect">Connect</string>
   <string name="manifest_label_share">Skicka till apparat</string>
   <string name="foreground_notification_no_devices">Inte ansluten till någon apparat</string>
   <string name="foreground_notification_devices">Ansluten till: %s</string>
@@ -53,7 +53,7 @@
   <string name="open_input_settings">Öppna tangentbordsinställningarna</string>
   <string name="no_permissions">Du måste ge rättighet att komma åt underrättelser</string>
   <string name="no_permission_mprisreceiver">För att kunna styra mediaspelare måste du ge tillgång till underrättelser</string>
-  <string name="no_permissions_remotekeyboard_ime">KDE-ansluts fjärrtangentbord måste aktiveras för att ta emot tangentnedtryckningar som en Android-inmatningsmetod</string>
+  <string name="no_permissions_remotekeyboard_ime">Connects fjärrtangentbord måste aktiveras för att ta emot tangentnedtryckningar som en Android-inmatningsmetod</string>
   <string name="no_permissions_remotekeyboard_accessibility">För att ta emot tangentnedtryckningar måste du ge åtkomsträttigheter</string>
   <string name="send_ping">Skicka ping</string>
   <string name="open_mpris_controls">Kontroll av multimedia</string>
@@ -211,7 +211,7 @@
   </string-array>
   <string name="mpris_notifications_explanation">Underrättelserättigheter krävs för att visa fjärrmedia i underrättelselådan</string>
   <string name="mpris_notification_settings_title">Visa underrättelser om mediastyrning</string>
-  <string name="mpris_notification_settings_summary">Tillåt att styra mediaspelare utan att KDE-anslut öppnas</string>
+  <string name="mpris_notification_settings_summary">Tillåt att styra mediaspelare utan att Connect öppnas</string>
   <string name="share_to">Dela med…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="unreachable_device_url_share_text">Webbadress som delas med en apparat som inte kan nås levereras till den när den väl blir möjlig att nå.\n\n</string>
@@ -252,7 +252,7 @@
   <string name="sftp_action_mode_menu_delete">Ta bort</string>
   <string name="sftp_no_storage_locations_configured">Inga lagringsplatser inställda</string>
   <string name="sftp_saf_permission_explanation">För att komma åt filer från en annan apparat måste lagringsplatser ställas in</string>
-  <string name="sftp_manage_storage_permission_explanation">För att tillåta åtkomst av filer på den här apparaten från en annan apparat måste du låta KDE-anslut hantera lagringsenheten.</string>
+  <string name="sftp_manage_storage_permission_explanation">För att tillåta åtkomst av filer på den här apparaten från en annan apparat måste du låta Connect hantera lagringsenheten.</string>
   <string name="sftp_missing_permission_error">Rättigheter saknas: filsystemåtkomst</string>
   <string name="no_players_connected">Inga spelare hittades</string>
   <string name="send_files">Skicka filer</string>
@@ -271,7 +271,7 @@
   </string-array>
   <string name="block_notification_contents">Blockera underrättelseinnehåll</string>
   <string name="block_notification_images">Blockera underrättelsebilder</string>
-  <string name="pairing_title">KDE-anslut apparater</string>
+  <string name="pairing_title">Connect apparater</string>
   <string name="pairing_description">Andra apparater som kör KDE-anslut i samma nätverk ska synas här.</string>
   <string name="device_rename_title">Byt namn på apparat</string>
   <string name="device_rename_confirm">Byt namn</string>
@@ -358,7 +358,7 @@
   <string name="notification_channel_receivenotification">Underrättelser från andra apparater</string>
   <string name="findmyphone_preference_title_flashlight">Blinka med blixtljuset</string>
   <string name="no_app_for_opening">Inget lämpligt program hittades för att öppna filen</string>
-  <string name="remote_keyboard_service">KDE-anslut fjärrtangentbord</string>
+  <string name="remote_keyboard_service">Connect fjärrtangentbord</string>
   <string name="presenter_pointer">Pekare</string>
   <string name="trusted_networks">Pålitliga nätverk</string>
   <string name="trusted_networks_desc">Begränsar automatisk upptäckt till kända nätverk</string>
@@ -366,8 +366,8 @@
   <string name="empty_trusted_networks_list_text">Du har inte lagt till några pålitliga nätverk ännu</string>
   <string name="allow_all_networks_text">Tillåt alla</string>
   <string name="location_permission_needed_title">Rättighet krävs</string>
-  <string name="bluetooth_permission_needed_desc">KDE-anslut behöver behörighet för att ansluta till närliggande apparater för att göra apparater som är parkopplade med Blåtand tillgängliga i KDE-anslut.</string>
-  <string name="location_permission_needed_desc">KDE-anslut behöver rättigheter för bakgrundsplats för att känna till WIFI-nätverket du är ansluten med även när programmet är i bakgrunden. Det beror på att namnen på WIFI-nätverk omkring dig skulle kunna användas för att ta reda på var du befinner dig, även om det inte är vad KDE-anslut gör.</string>
+  <string name="bluetooth_permission_needed_desc">Connect behöver behörighet för att ansluta till närliggande apparater för att göra apparater som är parkopplade med Blåtand tillgängliga i Connect.</string>
+  <string name="location_permission_needed_desc">Connect behöver rättigheter för bakgrundsplats för att känna till WIFI-nätverket du är ansluten med även när programmet är i bakgrunden. Det beror på att namnen på WIFI-nätverk omkring dig skulle kunna användas för att ta reda på var du befinner dig, även om det inte är vad Connect gör.</string>
   <string name="mpris_open_url">Fortsätt spela här</string>
   <string name="cant_open_url">Kan inte öppna webbadress för att sluta spela</string>
   <string name="bigscreen_home">Hem</string>

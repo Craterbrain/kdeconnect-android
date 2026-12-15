@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: 2026 PlaitOS contributors
  * SPDX-FileCopyrightText: 2014 Albert Vaca Cintora <albertvaka@gmail.com>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
@@ -213,6 +214,7 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
 
     override fun onResume() {
         super.onResume()
+        if (device?.let { !it.isPaired || !it.isReachable } == true) refreshUI()
         with(requireView()) {
             isFocusableInTouchMode = true
             requestFocus()
@@ -223,6 +225,14 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
     private fun refreshUI() {
         if (!hasBinding) return // in case onDestroyView has already been called
         val device = device ?: return
+
+        // Return lost or unpaired devices to the same sheet used by discovery.
+        if (!device.isPaired || !device.isReachable) {
+            if (!parentFragmentManager.isStateSaved) {
+                (activity as? MainActivity)?.onDeviceSelected(deviceId)
+            }
+            return
+        }
 
         //Once in-app, there is no point in keep displaying the notification if any
         device.hidePairingNotification()
@@ -353,7 +363,6 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
                 }
             }
         }
-
 
     /**
      * This method tries to display status info (battery and connectivity) for the remote device.
