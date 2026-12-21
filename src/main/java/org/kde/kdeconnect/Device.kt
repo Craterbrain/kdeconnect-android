@@ -327,6 +327,14 @@ class Device : PacketReceiver {
     val isReachable: Boolean
         get() = links.isNotEmpty()
 
+    // Cached DeviceInfo may retain capabilities from an earlier connection.
+    internal fun hasComputerLinks(packet: String): Boolean {
+        val active = links.toList()
+        return active.isNotEmpty() && active.all {
+            it.deviceInfo.declaredComputer && it.deviceInfo.incomingCapabilities?.contains(packet) == true
+        }
+    }
+
     fun addLink(link: BaseLink) {
         var unsent = emptyList<NetworkPacketWithCallback>()
         synchronized(sendChannel) {

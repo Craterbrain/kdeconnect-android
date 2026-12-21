@@ -29,6 +29,7 @@ data class DeviceInfo(
     var protocolVersion: Int = 0,
     var incomingCapabilities: Set<String>? = null,
     var outgoingCapabilities: Set<String>? = null,
+    val declaredComputer: Boolean = false,
 ) {
 
     /**
@@ -100,6 +101,7 @@ data class DeviceInfo(
                     id = getString("deviceId"), // Redundant: We could read this from the certificate instead
                     name = DeviceHelper.filterInvalidCharactersFromDeviceNameAndLimitLength(getString("deviceName", "unknown")),
                     type = DeviceType.fromString(getString("deviceType", "desktop")),
+                    declaredComputer = getString("deviceType", "") in setOf("desktop", "laptop"),
                     certificate = certificate,
                     protocolVersion = getInt("protocolVersion"),
                     incomingCapabilities = getStringSet("incomingCapabilities"),
