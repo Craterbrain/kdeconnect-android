@@ -6,8 +6,8 @@ androidSmsmms = "kdeconnect-1-21-0"
 appcompat = "1.8.0"
 bcpkixJdk18on = "1.87"
 classindexksp = "1.2"
-coil = "3.6.3"
-coreKtx = "1.19.1"
+coil = "3.7.0"
+coreKtx = "1.20.0"
 dependencyLicenseReport = "3.1.6"
 documentfile = "1.1.0"
 jsonassert = "1.5.3"
@@ -19,7 +19,7 @@ kotlinxCoroutinesCore = "1.11.0"
 kotlinxSerializationJson = "1.13.0"
 lifecycle = "2.11.1"
 logger = "1.0.3"
-composeMaterial3 = "1.4.0"
+composeMaterial3 = "1.5.0"
 media = "1.8.0"
 minaCore = "2.2.10"
 mockk = "1.14.13"
@@ -30,7 +30,7 @@ robolectric = "4.18.1"
 rxjava = "2.2.21"
 slf4j = "2.0.20"
 slf4j-handroid = "2.0.20"
-sshdCore = "2.20.1"
+sshdCore = "2.21.0"
 univocityParsers = "2.9.1"
 
 [libraries]
@@ -38,7 +38,7 @@ android-desugarJdkLibsNio = { module = "com.android.tools:desugar_jdk_libs_nio",
 android-smsmms = { module = "org.kde.invent.sredman:android-smsmms", version.ref = "androidSmsmms" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
-androidx-compose-bom = { module = "androidx.compose:compose-bom", version = "2026.03.01" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version = "2026.12.00" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "composeMaterial3" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
 androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "documentfile" }
@@ -49,7 +49,7 @@ androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-view
 androidx-media = { module = "androidx.media:media", version.ref = "media" }
 androidx-preference-ktx = { module = "androidx.preference:preference-ktx", version.ref = "preferenceKtx" }
 androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
-androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version = "1.0.0" }
+androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version = "1.1.0" }
 bcpkix-jdk18on = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bcpkixJdk18on" }
 classindexksp = { module = "com.github.albertvaka:classindexksp", version.ref = "classindexksp" }
 coil-core = { module = "io.coil-kt.coil3:coil-core", version.ref = "coil" }
