@@ -37,12 +37,16 @@ kotlin {
 
 android {
     namespace = "org.kde.kdeconnect_tp"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         applicationId = "app.plait.connect"
         minSdk = 24 // https://apilevels.com/
         targetSdk = 37
-        versionCode = 13706
+        versionCode = 13708
         versionName = "0.1.0"
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }

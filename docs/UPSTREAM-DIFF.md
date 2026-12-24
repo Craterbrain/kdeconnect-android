@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
 # Connect fork merge ledger
 
-Baseline **upstream v1.37.6** (`46dcdb12`). Updated through M7. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
+Baseline **upstream v1.37.8** (`68aa8b7c`, merged 2026-12-24; was v1.37.6 `46dcdb12`). Upstream changes in the fork-rewritten screens (RunCommand, Presenter, MousePad, DeviceFragment, DeviceDisconnectedOverlay, KdeTheme, Black-theme overlay) were not taken: the fork has its own Plait UI. Black theme is treated as dark. Updated through M7. Keep upstream Kotlin packages, resource namespace, protocol identifiers and signing boundaries. The fork has its own Android sandbox, preferences and trust store. No changes to transports, pairing implementation, plugin packet formats, cryptography, keystore, COPYING or LICENSES.
 
 ## M2 upstream changes
 

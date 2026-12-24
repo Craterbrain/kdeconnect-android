@@ -20,14 +20,20 @@ object ThemeUtil {
     @Suppress("MemberVisibilityCanBePrivate")
     const val DARK_MODE: String = "dark"
     const val DEFAULT_MODE: String = "default"
+    const val BLACK_MODE: String = "black"
+
+    /** Black is the dark theme; Plait's own surfaces supply the colors, so no overlay is applied. */
+    var isBlack: Boolean = false
+        private set
 
     fun applyTheme(themePref: String) {
+        isBlack = themePref == BLACK_MODE
         when (themePref) {
             LIGHT_MODE -> {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
             }
 
-            DARK_MODE -> {
+            DARK_MODE, BLACK_MODE -> {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
             }
 
